@@ -114,6 +114,31 @@ TILES = {
               '..kwwwbwwwwgwk..', '..kwwwbwwwgwwk..', '..kbbbbbbbbbbk..', '..kwwwbwwwwwwk..',
               '..kwrwbwwwwwwk..', '..kwwwbwwwwwwk..', '..kwwwbbbbbbbk..', '..kwwwbwwwwwwk..',
               '..kkkkkkkkkkkk..', '................', '................', '................'],
+    # 16 : passerelle en bois sur le fleuve
+    'puente': ['MmmmmmmmmmmmmmmM', 'MmmmmmmmmmmmmmmM', 'MMMMMMMMMMMMMMMM', 'MmmmmmmmmmmmmmmM',
+               'MmmmmmmmmmmmmmmM', 'MMMMMMMMMMMMMMMM', 'MmmmmmmmmmmmmmmM', 'MmmmmmmmmmmmmmmM',
+               'MMMMMMMMMMMMMMMM', 'MmmmmmmmmmmmmmmM', 'MmmmmmmmmmmmmmmM', 'MMMMMMMMMMMMMMMM',
+               'MmmmmmmmmmmmmmmM', 'MmmmmmmmmmmmmmmM', 'MMMMMMMMMMMMMMMM', 'MmmmmmmmmmmmmmmM'],
+    # 17 : haute tour de pierre ocre, fenêtres en arc (une tour inventée, pas un monument réel)
+    'torre': ['YyyyyyyyyyyyyyyY', 'YyyyyykkkkyyyyyY', 'YyyyykBBBBkyyyyY', 'YyyyykBBBBkyyyyY',
+              'YyyyykBBBBkyyyyY', 'YyyyykkkkkkyyyyY', 'YYYYYYYYYYYYYYYY', 'YyyyyyyyyyyyyyyY',
+              'YykkkyyyyyykkkyY', 'YkBBBkyyyykBBBkY', 'YkBBBkyyyykBBBkY', 'YkkkkkyyyykkkkkY',
+              'YyyyyyyyyyyyyyyY', 'YYYYYYYYYYYYYYYY', 'YyyyyyyyyyyyyyyY', 'YyyyyyyyyyyyyyyY'],
+    # 18 : façade de la gare, avec son horloge
+    'reloj': ['wwwwwkkkkkkwwwww', 'wwwwkwwwwwwkwwww', 'wwwkwwwkwwwwkwww', 'wwwkwwwkwwwwkwww',
+              'wwwkwwwkkkwwkwww', 'wwwkwwwwwwwwkwww', 'wwwwkwwwwwwkwwww', 'wwwwwkkkkkkwwwww',
+              'wwwwwwwwwwwwwwww', 'wwwwwwwwwwwwwwww', 'WWWWWWWWWWWWWWWW', 'yyyyyyyyyyyyyyyy',
+              'yyyyyyyyyyyyyyyy', 'YYYYYYYYYYYYYYYY', 'YYYYYYYYYYYYYYYY', 'YYYYYYYYYYYYYYYY'],
+    # 19 : arcs bicolores (rouge et blanc), pour évoquer Córdoba sans reproduire un monument
+    'arco': ['wwwwwwwwwwwwwwww', 'wwwwwrrwwrrwwwww', 'wwwrrwwrrwwrrwww', 'wwrwwkkkkkkwwrww',
+             'wrwkkkkkkkkkkwrw', 'wwkkkkkkkkkkkkww', 'wrkkkkkkkkkkkkrw', 'wwkkkkkkkkkkkkww',
+             'dDkkkkkkkkkkkkDd', 'dDkkkkkkkkkkkkDd', 'dDkkkkkkkkkkkkDd', 'dDkkkkkkkkkkkkDd',
+             'dDkkkkkkkkkkkkDd', 'dDkkkkkkkkkkkkDd', 'DDDDDDDDDDDDDDDD', 'dddddddddddddddd'],
+    # 20 : muraille rouge du palais sur la colline (Granada)
+    'muralla': ['rRrRrRrRrRrRrRrR', 'RRRRRRRRRRRRRRRR', 'rrrrRrrrrrrrRrrr', 'rrrrRrrrrrrrRrrr',
+                'RRRRRRRRRRRRRRRR', 'rrRrrrrrrRrrrrrr', 'rrRrrrrrrRrrrrrr', 'RRRRRRRRRRRRRRRR',
+                'rrrrRrrrrrrrRrrr', 'rrrrRrrrrrrrRrrr', 'RRRRRRRRRRRRRRRR', 'rrRrrrrrrRrrrrrr',
+                'rrRrrrrrrRrrrrrr', 'RRRRRRRRRRRRRRRR', 'rrrrRrrrrrrrRrrr', 'RRRRRRRRRRRRRRRR'],
 }
 # corrige deux lignes trop courtes ou trop longues, plus lisible que de recompter à la main
 TILES['farola'][0] = 'ssssssskkkksssss'
@@ -169,7 +194,17 @@ CAST = {
     'florista': {'H': 'Z', 'F': 'F', 'T': 'p', 'L': 'r', 'E': 'k', 'C': 'k'},
     'guia': {'H': 'O', 'F': 'f', 'T': 'y', 'L': 'G', 'E': 'k', 'C': 'M'},
     'abuelo': {'H': 'W', 'F': 'F', 'T': 'g', 'L': 'z', 'E': 'k', 'C': 'k'},
+    'turista': {'H': 'y', 'F': 'f', 'T': 'c', 'L': 'b', 'E': 'k', 'C': 'w'},
+    'taquillera': {'H': 'n', 'F': 'F', 'T': 'r', 'L': 'k', 'E': 'k', 'C': 'k'},
+    'vecina': {'H': 'Z', 'F': 'f', 'T': 'g', 'L': 'p', 'E': 'k', 'C': 'M'},
+    'jardinero': {'H': 'M', 'F': 'F', 'T': 'G', 'L': 'm', 'E': 'k', 'C': 'k'},
 }
+
+# le Silencio : une brume grise sans visage, qui flotte
+SILENCIO = ['................', '.....DDDDDD.....', '...DDddddddDD...', '..DddddddddddD..',
+            '.DdddkddddkdddD.', '.DddddddddddddD.', 'DddddddddddddddD', 'DddddddddddddddD',
+            'DddddddddddddddD', '.DdddddddddddddD', '.DddddddddddddD.', 'DdddddddddddddD.',
+            '.DddD.DddD.DddD.', '..DD...DD...DD..', '................', '................']
 
 
 def recolor(rows, mapping):
@@ -196,13 +231,21 @@ def main():
         sheet.paste(tile(TILES[name]), (i * T, 0))
     sheet.save(OUT / 'teselas.png')
 
-    cast = list(CAST) + ['totopo']
+    cast = list(CAST) + ['totopo', 'silencio']
     chars = Image.new('RGBA', (T * 8, T * len(cast)), (0, 0, 0, 0))
     for r, who in enumerate(cast):
-        fr = frames(DOG, {'E': 'y'}) if who == 'totopo' else frames(HUMAN, CAST[who])
+        if who == 'silencio':
+            fr = [SILENCIO, walk(SILENCIO)] * 4
+        else:
+            fr = frames(DOG, {'E': 'y'}) if who == 'totopo' else frames(HUMAN, CAST[who])
         for c, f in enumerate(fr):
             chars.paste(tile(f), (c * T, r * T))
     chars.save(OUT / 'personajes.png')
+    # le jeu lit l'ordre des tuiles et des personnages dans ce fichier généré : une seule source
+    (OUT.parent.parent / 'src' / 'world' / 'graficos.ts').write_text(
+        '/** Fichier généré par scripts/dibujar.py : ordre des tuiles et des personnages dans les images. Ne pas modifier à la main. */\n'
+        f'export const TESELAS = {TILE_ORDER!r};\n'
+        + f'export const PERSONAJES = {cast!r};\n')
     print('tuiles :', ', '.join(f'{i + 1}={n}' for i, n in enumerate(TILE_ORDER)))
     print('personnages (lignes) :', ', '.join(cast))
 

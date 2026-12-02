@@ -29,6 +29,12 @@ export class Bank {
     this.missed = (saved.missed ?? []).filter(id => this.byId.has(id));
   }
 
+  /** Une question précise (étape « responder » d'une mission). */
+  pickId(id: string): Asked | null {
+    const q = this.byId.get(id);
+    return q ? this.asked(q, this.missed.includes(id)) : null;
+  }
+
   /** Questions ratées sur ces notions, à reposer en priorité. */
   missedFor(notions: string[]): string[] {
     return this.missed.filter(id => this.byId.get(id)!.notions.some(n => notions.includes(n)));

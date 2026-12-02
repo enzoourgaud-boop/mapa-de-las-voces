@@ -1,21 +1,24 @@
 /**
- * L'interface au-dessus du monde : profils, conversations, questions, missions, aide de Totopo, options.
+ * L'interface au-dessus du monde : profils, conversations, questions, missions, voyages, aide de Totopo, code de sauvegarde.
  * Tout ce qui se lit est du texte HTML (police dyslexie, lecteur d'écran, zoom) ; Phaser ne dessine que le monde.
  */
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import quartierRaw from '../../content/4e/sevilla/quartier.json';
 import questionsRaw from '../../content/4e/sevilla/questions.json';
-import mapRaw from '../../content/4e/sevilla/mapa.tmj?raw';
 import { autoHint, type Verdict } from '../engine/answer';
 import { type Asked, Bank } from '../engine/bank';
-import { Progress, readSave } from '../engine/progress';
+import { decodeCodigo, encodeCodigo, saveFromBilan } from '../engine/codigo';
+import { type Avance, Progress, readSave } from '../engine/progress';
 import { isChoice } from '../engine/questions';
-import { type Linea, type Loaded, parseQuartier } from '../engine/quartier';
+import { type Linea, type Loaded, objetoIds, parseQuartier } from '../engine/quartier';
 import { Rng } from '../engine/rng';
 import { Grid, type Dir } from '../world/grid';
 import { type Controls, startWorld, type WorldApi } from '../world/World';
 import { QuizView } from './Answer';
+import { Profesor } from './Profesor';
 
+const mapFiles = import.meta.glob('../../content/4e/sevilla/mapas/*.tmj', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const maps = Object.fromEntries(Object.entries(mapFiles).map(([f, raw]) => [f.split('/').pop()!.slice(0, -4), JSON.parse(raw)]));
 const NO_SCENES = { decors: [], objects: [] };
 const VOICES = ['es-ES', 'es-MX', 'es'];
 
@@ -52,7 +55,13 @@ interface Perfil {
 }
 
 export function App() {
-  const loaded = useMemo(() => parseQuartier({ quartier: quartierRaw, questions: questionsRaw, map: JSON.parse(mapRaw) }), []);
+  const loaded = useMemo(() => parseQuartier({ quartier: quartierRaw, questions: questionsRaw, maps }), []);
+  const [hash, setHash] = useState(() => location.hash);
+  useEffect(() => {
+    const on = () => setHash(location.hash);
+    addEventListener('hashchange', on);
+    return () => removeEventListener('hashchange', on);
+  }, []);
   const [perfil, setPerfil] = useState<Perfil | null>(() => {
     const id = store.get<string | null>('perfil', null);
     return store.get<Perfil[]>('perfiles', []).find(p => p.id === id) ?? null;
@@ -65,6 +74,7 @@ export function App() {
       </main>
     );
   }
+  if (hash === '#prof') return <Profesor data={loaded.data} />;
   if (!perfil) return <Perfiles onPick={p => { store.set('perfil', p.id); setPerfil(p); }} />;
   return <Mundo key={perfil.id} data={loaded.data} perfil={perfil} onSalir={() => { store.set('perfil', null); setPerfil(null); }} />;
 }
@@ -102,6 +112,9 @@ function Perfiles({ onPick }: { onPick: (p: Perfil) => void }) {
         </button>
       </form>
       <p class="muted">Conseil : choisis un surnom plutôt que ton vrai nom. Ta progression reste sur cet appareil, rien n'est envoyé.</p>
+      <p class="muted">
+        <a href="#prof">Espace professeur</a>
+      </p>
     </main>
   );
 }
@@ -110,16 +123,20 @@ function Perfiles({ onPick }: { onPick: (p: Perfil) => void }) {
 type Beat =
   | ({ t: 'line' } & Linea)
   | { t: 'totopo'; text: string }
-  | { t: 'quiz'; notions: string[]; review: boolean };
+  | { t: 'quiz'; notions: string[]; review?: boolean; id?: string };
+
+/** Ce que la conversation fait avancer : rendre une voix, résoudre une étape « responder », gagner une épreuve. */
+type Goal = { k: 'voz' } | { k: 'responder'; mision: string } | { k: 'prueba'; mision: string; aciertos: number; need: number } | null;
 
 interface Talk {
   title: string;
-  /** Habitant concerné (null : un objet). */
+  /** Habitant concerné (null : Totopo, un objet, un lieu). */
   npc: string | null;
   beats: Beat[];
   i: number;
   /** Réponse choisie dans une réplique à choix. */
   picked: number | null;
+  goal: Goal;
   quiz: { asked: Asked; fb: { verdict: Verdict; given: string } | null; hidden: string[]; help: string | null } | null;
 }
 
@@ -128,7 +145,9 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
   const key = `save:${perfil.id}:${quartier.id}`;
   const prog = useMemo(() => new Progress(quartier, readSave(store.get(key, null))), []);
   const bank = useMemo(() => new Bank(quartier, data.questions, new Rng(`${Date.now()}`), prog.s), []);
-  const grid = useMemo(() => new Grid(data.map), []);
+  const objetos = useMemo(() => objetoIds(data), []);
+  const [mapa, setMapa] = useState(prog.s.mapa!);
+  const grid = useMemo(() => new Grid(data.maps[mapa]), [mapa]);
   const [, rerender] = useState(0);
   const save = () => {
     prog.s.done = [...bank.done];
@@ -136,25 +155,28 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
     store.set(key, prog.s);
     rerender(x => x + 1);
   };
-  const [intro, setIntro] = useState(() => !prog.s.pos);
+  const [intro, setIntro] = useState(() => !prog.s.pos && !Object.keys(prog.s.misiones).length);
   const [talk, setTalk] = useState<Talk | null>(null);
   const [fr, setFr] = useState(false);
-  const [panel, setPanel] = useState<'misiones' | 'opciones' | null>(null);
+  const [panel, setPanel] = useState<'misiones' | 'opciones' | 'viaje' | null>(null);
   const [flair, setFlair] = useState<string | null>(null);
   const [opts, setOpts] = useState(() => store.get('opciones', { dys: false, reduit: false }));
   const [pos, setPos] = useState('');
+  const [zona, setZona] = useState<string | null>(null);
   const worldRef = useRef<HTMLDivElement>(null);
   const world = useRef<WorldApi | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
   const busy = useRef(true);
   busy.current = intro || !!talk || !!panel;
-  const onTalk = useRef<(w: { kind: 'npc' | 'objeto'; id: string }) => void>(() => {});
+  const onTalk = useRef<(w: { kind: 'npc' | 'objeto' | 'estacion'; id: string }) => void>(() => {});
+  const onStep = useRef<(x: number, y: number) => void>(() => {});
 
+  // une carte = un monde Phaser ; changer de ville relance le monde sur la nouvelle carte
   useEffect(() => {
     const w = startWorld({
       parent: worldRef.current!,
       quartier,
-      map: data.map,
+      map: data.maps[mapa],
       start: prog.s.pos,
       gone: prog.s.cogidos,
       paused: () => busy.current,
@@ -163,11 +185,12 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
         setPos(`${x},${y},${d}`);
         prog.s.pos = { x, y };
         store.set(key, prog.s);
+        onStep.current(x, y);
       },
     });
     world.current = w;
     return () => w.destroy();
-  }, []);
+  }, [mapa]);
   useEffect(() => {
     document.documentElement.classList.toggle('dys', opts.dys);
     document.documentElement.classList.toggle('reduit', opts.reduit);
@@ -178,16 +201,39 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
   const enter = (t: Talk): Talk => {
     const b = t.beats[t.i];
     if (b?.t !== 'quiz') return { ...t, quiz: null };
-    const asked = (b.review ? bank.pickMissed(b.notions) : null) ?? bank.pick(b.notions);
+    const asked = (b.id ? bank.pickId(b.id) : null) ?? (b.review ? bank.pickMissed(b.notions) : null) ?? bank.pick(b.notions);
     return { ...t, quiz: { asked, fb: null, hidden: [], help: null } };
   };
-  const open = (t: Pick<Talk, 'title' | 'npc' | 'beats'>) => {
+  const open = (t: Pick<Talk, 'title' | 'npc' | 'beats'> & { goal?: Goal }) => {
     setFr(false);
     setFlair(null);
-    setTalk(enter({ ...t, i: 0, picked: null, quiz: null }));
+    setTalk(enter({ goal: null, ...t, i: 0, picked: null, quiz: null }));
+  };
+  const nombre = (npc: string) => quartier.npcs[npc].nombre;
+  /** Ce qu'une étape franchie fait dire : la suite de l'itinéraire, la récompense, les villes qui s'ouvrent. */
+  const said = (av: Avance, npc: string | null): Beat[] => {
+    const out: Beat[] = [];
+    if (av.pista && (!av.quien || av.quien === npc)) out.push({ t: 'line', ...av.pista });
+    else if (av.quien && av.quien !== npc) out.push({ t: 'totopo', text: `Va parler à ${nombre(av.quien)}.` });
+    if (av.fin) out.push({ t: 'totopo', text: `Mission accomplie : ${av.mision.titulo} !${av.huesos ? ` +${av.huesos} 🦴` : ''}` });
+    if (av.abre.length) out.push({ t: 'totopo', text: `Nouveau : le train t'emmène à ${av.abre.map(a => quartier.mapas.find(m => m.id === a)!.nombre).join(' et à ')}. Va à la gare !` });
+    return out;
+  };
+
+  onStep.current = (x, y) => {
+    setZona(grid.zonaAt(x, y));
+    const lugar = grid.lugarAt(x, y);
+    const r = lugar && prog.llegar(lugar);
+    if (!r) return;
+    save();
+    open({ title: r.avance.mision.titulo, npc: null, beats: [{ t: 'line', ...r.llegada }, ...said(r.avance, null)] });
   };
 
   onTalk.current = what => {
+    if (what.kind === 'estacion') {
+      if (prog.s.abiertos.length > 1) return setPanel('viaje');
+      return open({ title: 'Totopo', npc: null, beats: [{ t: 'totopo', text: 'La gare est fermée. Il te faut un billet : parle à Carmen, la taquillera.' }] });
+    }
     if (what.kind === 'objeto') {
       const thing = grid.objetos.get(what.id)!;
       const name = thing.tesela === 'cesta' ? 'un panier de fleurs' : thing.tesela === 'plano' ? 'un plan de la ville' : 'un objet';
@@ -196,7 +242,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
         world.current?.remove(what.id);
         save();
         const owner = r.mision!.pasos.find(p => p.tipo === 'volver');
-        return open({ title: 'Totopo', npc: null, beats: [{ t: 'totopo', text: `Ouaf ! C'est bien ça : tu as trouvé ${name}.${owner?.tipo === 'volver' ? ` Rapporte-le à ${quartier.npcs[owner.npc].nombre}.` : ''}` }] });
+        return open({ title: 'Totopo', npc: null, beats: [{ t: 'totopo', text: `Ouaf ! C'est bien ça : tu as trouvé ${name}.${owner?.tipo === 'volver' ? ` Rapporte-le à ${nombre(owner.npc)}.` : ''}` }] });
       }
       const pista = r.mision && prog.paso(r.mision);
       return open({
@@ -209,18 +255,32 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
     const back = prog.volver(id);
     if (back) {
       save();
-      return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...back.texto }, ...(back.huesos ? [{ t: 'totopo' as const, text: `Mission accomplie ! +${back.huesos} 🦴` }] : [])] });
+      return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...back.texto }, ...said(back.avance, id)] });
     }
-    if (!prog.s.voces.includes(id)) {
-      return open({ title: npc.nombre, npc: id, beats: [...npc.dialogo.map(l => ({ t: 'line' as const, ...l })), ...(npc.pregunta ? [{ t: 'quiz' as const, notions: npc.pregunta.notions, review: false }] : [])] });
+    const pend = prog.pendiente(id);
+    if (pend?.paso.tipo === 'responder') {
+      return open({ title: npc.nombre, npc: id, goal: { k: 'responder', mision: pend.m.id }, beats: [{ t: 'line', ...pend.paso.texto }, { t: 'quiz', notions: [], id: pend.paso.pregunta }] });
     }
-    // voix déjà rendue : révision des almas pendientes, sinon rappel de ce qu'il attend
+    if (pend?.paso.tipo === 'prueba') {
+      const p = pend.paso;
+      return open({
+        title: npc.nombre,
+        npc: id,
+        goal: { k: 'prueba', mision: pend.m.id, aciertos: 0, need: p.aciertos },
+        beats: [{ t: 'line', ...p.texto }, { t: 'totopo', text: `L'épreuve du Silencio : ${p.preguntas} questions, il faut ${p.aciertos} bonnes réponses.` }, ...Array.from({ length: p.preguntas }, () => ({ t: 'quiz' as const, notions: p.notions }))],
+      });
+    }
+    if (npc.pregunta && !prog.s.voces.includes(id)) {
+      return open({ title: npc.nombre, npc: id, goal: { k: 'voz' }, beats: [...npc.dialogo.map(l => ({ t: 'line' as const, ...l })), { t: 'quiz', notions: npc.pregunta.notions }] });
+    }
+    // voix déjà rendue (ou pas de voix à rendre) : révision des almas pendientes, sinon rappel de ce qu'il attend
     if (npc.pregunta && bank.missedFor(npc.pregunta.notions).length) {
       return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', es: '¿Repasamos? Tengo una pregunta para ti.', fr: 'On révise ? J’ai une question pour toi.' }, { t: 'quiz', notions: npc.pregunta.notions, review: true }] });
     }
-    const waiting = prog.misiones().find(x => x.paso?.tipo === 'buscar' && x.m.pasos.some(p => p.tipo === 'volver' && p.npc === id));
-    const line = waiting?.paso?.tipo === 'buscar' ? waiting.paso.pista : npc.gracias ?? npc.dialogo[npc.dialogo.length - 1];
-    open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...line }] });
+    const waiting = prog.misiones().find(x => (x.paso?.tipo === 'buscar' || x.paso?.tipo === 'ir') && x.m.pasos.some(p => 'npc' in p && p.npc === id));
+    if (waiting?.paso?.tipo === 'buscar' || waiting?.paso?.tipo === 'ir') return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...waiting.paso.pista }] });
+    if (!npc.pregunta) return open({ title: npc.nombre, npc: id, beats: npc.dialogo.map(l => ({ t: 'line' as const, ...l })) });
+    open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...(npc.gracias ?? npc.dialogo[npc.dialogo.length - 1]) }] });
   };
 
   const close = () => {
@@ -240,26 +300,52 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
     setTalk({ ...talk, quiz: { ...talk.quiz, fb: { verdict, given: v } } });
     save();
   };
-  /** Après la correction : la suite dépend de la réponse. */
+  /** Après la correction : la suite dépend de la réponse et de ce que vise la conversation. */
   const afterQuiz = () => {
     if (!talk?.quiz?.fb) return;
     const ok = talk.quiz.fb.verdict !== 'ko';
     const npc = talk.npc ? quartier.npcs[talk.npc] : null;
-    const review = (talk.beats[talk.i] as { review?: boolean }).review;
+    let goal = talk.goal;
+    let rest = talk.beats.slice(talk.i + 1);
     const more: Beat[] = [];
     if (ok && talk.quiz.asked.again) more.push({ t: 'totopo', text: '👻 Alma liberada : tu avais raté cette question, tu l’as réussie !' });
-    if (talk.npc && npc && !review) {
+    if (goal?.k === 'voz' && talk.npc && npc) {
       if (ok) {
-        const pistas = prog.voz(talk.npc);
+        const avances = prog.voz(talk.npc);
         if (npc.gracias) more.push({ t: 'line', ...npc.gracias });
-        more.push(...pistas.map(p => ({ t: 'line' as const, ...p })));
+        for (const a of avances) more.push(...said(a, talk.npc));
         more.push({ t: 'totopo', text: `${npc.nombre.split(',')[0]} a retrouvé sa voix ! +1 🦴` });
       } else more.push({ t: 'line', es: 'Hmm… Vuelve más tarde, por favor.', fr: 'Hmm… Reviens plus tard, s’il te plaît.' });
+    } else if (goal?.k === 'responder' && talk.npc) {
+      const p = prog.pendiente(talk.npc)?.paso;
+      const mision = goal.mision;
+      if (ok && p?.tipo === 'responder') {
+        const m = quartier.misiones.find(x => x.id === mision)!;
+        more.push({ t: 'line', ...p.gracias }, ...said(prog.resuelto(m), talk.npc));
+      } else more.push({ t: 'line', es: 'Perdona, no te entiendo. ¿Lo intentas otra vez?', fr: 'Pardon, je ne te comprends pas. Tu réessaies ?' });
+    } else if (goal?.k === 'prueba' && talk.npc) {
+      const mision = goal.mision;
+      goal = { ...goal, aciertos: goal.aciertos + (ok ? 1 : 0) };
+      const left = rest.filter(b => b.t === 'quiz').length;
+      if (goal.aciertos >= goal.need) {
+        // épreuve gagnée : les questions restantes ne sont plus posées
+        const p = prog.pendiente(talk.npc)?.paso;
+        const m = quartier.misiones.find(x => x.id === mision)!;
+        const victoria = p?.tipo === 'prueba' ? p.victoria : null;
+        const av = prog.resuelto(m);
+        world.current?.remove(talk.npc);
+        rest = [];
+        if (victoria) more.push({ t: 'line', ...victoria });
+        more.push({ t: 'totopo', text: 'Le Silencio s’est dissipé !' }, ...said(av, null));
+      } else if (goal.aciertos + left < goal.need) {
+        rest = [];
+        more.push({ t: 'line', es: 'Shhh… Vuelve cuando sepas más.', fr: 'Chut… Reviens quand tu en sauras plus.' }, { t: 'totopo', text: `Il fallait ${goal.need} bonnes réponses. Révise un peu et retente ta chance : les questions ratées reviendront.` });
+      } else if (!ok) more.push({ t: 'totopo', text: 'Raté… mais l’épreuve continue !' });
     } else if (!ok) more.push({ t: 'totopo', text: 'Pas grave : cette question reviendra plus tard.' });
     save();
-    const beats = [...talk.beats.slice(0, talk.i + 1), ...more, ...talk.beats.slice(talk.i + 1)];
+    const beats = [...talk.beats.slice(0, talk.i + 1), ...more, ...rest];
     if (talk.i + 1 >= beats.length) return close();
-    setTalk(enter({ ...talk, beats, i: talk.i + 1, picked: null }));
+    setTalk(enter({ ...talk, goal, beats, i: talk.i + 1, picked: null }));
   };
   /** Totopo aide pendant une question, contre un os : deux mauvaises réponses en moins, ou un indice. */
   const totopoHelp = () => {
@@ -274,45 +360,55 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
     setTalk({ ...talk, quiz: { ...talk.quiz, hidden, help } });
     save();
   };
-  /** Totopo flaire l'objet recherché et montre la direction. */
+  /** Totopo flaire l'objet ou le lieu recherché et montre la direction. */
   const sniff = () => {
-    const id = prog.buscado();
-    if (!id || !prog.gastarHueso()) return;
-    const o = grid.objetos.get(id)!;
+    const b = prog.buscado();
+    const c = b && (b.tipo === 'objeto' ? grid.objetos.get(b.id) : grid.lugares.get(b.id));
+    if (!c) return setFlair('Totopo renifle… Ce n’est pas dans cette ville !');
+    if (!prog.gastarHueso()) return;
     const [x, y] = pos.split(',').map(Number);
-    const h = o.x > x ? 'la droite' : o.x < x ? 'la gauche' : '';
-    const v = o.y > y ? 'le bas' : o.y < y ? 'le haut' : '';
-    setFlair(`Totopo tire vers ${[h, v].filter(Boolean).join(' et vers ') || 'toi : c’est juste à côté'} !`);
+    const h = c.x > x ? 'la droite' : c.x < x ? 'la gauche' : '';
+    const v = c.y > y ? 'le bas' : c.y < y ? 'le haut' : '';
+    setFlair(`Totopo tire vers ${[h, v].filter(Boolean).join(' et vers ') || 'toi : c’est juste ici'} (sur l'écran) !`);
     save();
+  };
+  const viajar = (id: string) => {
+    if (!prog.viajar(id)) return;
+    save();
+    setPanel(null);
+    setZona(null);
+    setMapa(id);
   };
 
   const beat = talk?.beats[talk.i];
   const q = talk?.quiz ? bank.get(talk.quiz.asked.id) : null;
   const total = Object.values(quartier.npcs).filter(n => n.pregunta).length;
   const almas = bank.missed.length;
-  // une mission apparaît dans le journal dès que sa première étape est faite
-  const misiones = prog.misiones().filter(x => x.n > 0);
+  const misiones = prog.misiones();
   const choosing = beat?.t === 'line' && !!beat.opciones && talk!.picked === null;
+  const ciudad = quartier.mapas.find(m => m.id === mapa)!.nombre;
   const frBtn = (
     <button class="btn sec" onClick={() => { setFr(!fr); nextRef.current?.focus(); }} aria-pressed={fr} title="Totopo flaire les mots : traduction en français">
       🐾 {fr ? 'Cacher la traduction' : 'Traduire'}
     </button>
   );
+  const pruebaInfo = talk?.goal?.k === 'prueba' ? talk.goal : null;
 
   return (
     <main id="app" class="mundo">
       <header class="barra">
         <span class="lugar">
-          {quartier.nombre} <small>· {quartier.nivel}</small>
+          {ciudad} <small>· {quartier.nivel}</small>
         </span>
         <span class="chip voces" aria-label={`Voix retrouvées : ${prog.s.voces.length} sur ${total}`} title="Voix retrouvées">🗣️ {prog.s.voces.length}/{total}</span>
         <span class="chip huesos" aria-label={`${prog.s.huesos} os pour Totopo`} title="Os : Totopo t'aide contre un os">🦴 {prog.s.huesos}</span>
         {almas > 0 && <span class="chip almas" aria-label={`${almas} almas pendientes`} title="Almas pendientes : des questions ratées qui reviendront">👻 {almas}</span>}
         <button class="btn sec diario" onClick={() => setPanel('misiones')}>📜 Misiones</button>
-        <button class="btn-opciones" onClick={() => setPanel('opciones')} aria-label="Options">⚙️</button>
+        <button class="btn-opciones" onClick={() => setPanel('opciones')} aria-label="Options et code de sauvegarde">⚙️</button>
       </header>
 
-      <div class="lienzo" ref={worldRef} data-pos={pos} aria-label="Le monde : déplace-toi avec les flèches, parle avec Espace" role="application" />
+      <div class="lienzo" ref={worldRef} data-pos={pos} data-mapa={mapa} aria-label="Le monde : déplace-toi avec les flèches, parle avec Espace" role="application" />
+      <p class="zona" aria-live="polite">{zona ? `📍 ${zona}` : ' '}</p>
 
       <Pad world={world} disabled={busy.current} />
 
@@ -328,6 +424,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
       {talk && beat && (
         <div class="panel dialogo-mundo" role="dialog" aria-modal="true" aria-labelledby="npc-t">
           <h2 id="npc-t">{beat.t === 'totopo' ? 'Totopo' : talk.title}</h2>
+          {pruebaInfo && <p class="prueba" aria-label={`Épreuve : ${pruebaInfo.aciertos} bonnes réponses sur ${pruebaInfo.need} nécessaires`}>{'🔊'.repeat(pruebaInfo.aciertos)}{'·'.repeat(Math.max(0, pruebaInfo.need - pruebaInfo.aciertos))} {pruebaInfo.aciertos}/{pruebaInfo.need}</p>}
           {beat.t === 'totopo' && <p class="totopo" role="status">🐾 {beat.text}</p>}
           {beat.t === 'line' && (
             <>
@@ -387,48 +484,104 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
       {panel === 'misiones' && (
         <div class="panel" role="dialog" aria-modal="true" aria-labelledby="mis-t" onKeyDown={e => e.key === 'Escape' && setPanel(null)}>
           <h2 id="mis-t">Misiones</h2>
-          {!misiones.length && <p class="muted">Aucune mission pour l'instant. Parle aux habitants : ils ont besoin d'aide.</p>}
           <ul class="misiones">
             {misiones.map(({ m, paso }) => (
               <li key={m.id} class={paso ? '' : 'hecha'}>
                 <b>{m.titulo}</b>
                 {!paso && <span> ✔ terminée</span>}
-                {paso?.tipo === 'buscar' && (
+                {(paso?.tipo === 'buscar' || paso?.tipo === 'ir') && (
                   <>
                     <p lang="es">{paso.pista.es}</p>
                     {fr && <p class="traduccion">{paso.pista.fr}</p>}
                   </>
                 )}
-                {paso?.tipo === 'volver' && <p>Rapporte-le à {quartier.npcs[paso.npc].nombre}.</p>}
+                {paso?.tipo === 'volver' && <p>Rapporte-le à {nombre(paso.npc)}.</p>}
+                {paso?.tipo === 'hablar' && <p>Rends sa voix à {nombre(paso.npc)} ({quartier.mapas.find(x => x.id === (quartier.npcs[paso.npc].mapa ?? quartier.mapas[0].id))!.nombre}).</p>}
+                {(paso?.tipo === 'responder' || paso?.tipo === 'prueba') && <p>Parle à {nombre(paso.npc)}.</p>}
               </li>
             ))}
           </ul>
           {flair && <p class="pista" role="status">🐾 {flair}</p>}
           <div class="fila">
             {prog.buscado() && <button class="btn sec" disabled={prog.s.huesos <= 0} onClick={sniff}>🐾 Totopo flaire la piste (−1 🦴)</button>}
-            {misiones.some(x => x.paso?.tipo === 'buscar') && frBtn}
+            {misiones.some(x => x.paso?.tipo === 'buscar' || x.paso?.tipo === 'ir') && frBtn}
             <button class="btn" ref={el => { nextRef.current = el; autoF(el); }} onClick={() => setPanel(null)}>Fermer</button>
           </div>
         </div>
       )}
 
-      {panel === 'opciones' && (
-        <div class="panel" role="dialog" aria-modal="true" aria-labelledby="opt-t" onKeyDown={e => e.key === 'Escape' && setPanel(null)}>
-          <h2 id="opt-t">Options</h2>
-          <label class="check">
-            <input type="checkbox" checked={opts.dys} onChange={e => setOpts({ ...opts, dys: (e.target as HTMLInputElement).checked })} /> Police adaptée à la dyslexie
-          </label>
-          <label class="check">
-            <input type="checkbox" checked={opts.reduit} onChange={e => setOpts({ ...opts, reduit: (e.target as HTMLInputElement).checked })} /> Réduire les animations
-          </label>
-          <p class="muted">Profil : <b>{perfil.nombre}</b>. Ta progression est enregistrée sur cet appareil à chaque pas.</p>
+      {panel === 'viaje' && (
+        <div class="panel" role="dialog" aria-modal="true" aria-labelledby="via-t" onKeyDown={e => e.key === 'Escape' && setPanel(null)}>
+          <h2 id="via-t">🚆 Estación de {ciudad}</h2>
+          <p lang="es" class="replica">¿Adónde quieres ir?</p>
           <div class="fila">
-            <button class="btn sec" onClick={onSalir}>Changer de profil</button>
-            <button class="btn" ref={autoF} onClick={() => setPanel(null)}>Fermer</button>
+            {prog.s.abiertos.filter(id => id !== mapa).map((id, k) => (
+              <button key={id} class="btn" ref={k === 0 ? autoF : undefined} onClick={() => viajar(id)}>
+                {quartier.mapas.find(m => m.id === id)!.nombre}
+              </button>
+            ))}
+            <button class="btn sec" onClick={() => setPanel(null)}>Rester ici</button>
           </div>
         </div>
       )}
+
+      {panel === 'opciones' && (
+        <Opciones
+          opts={opts}
+          setOpts={setOpts}
+          perfil={perfil}
+          code={encodeCodigo(quartier, objetos, prog.s, data.questions)}
+          onRestore={code => {
+            const r = decodeCodigo(quartier, objetos, code);
+            if (!r.ok) return r.error;
+            store.set(key, saveFromBilan(quartier, r.bilan));
+            location.reload();
+            return null;
+          }}
+          onSalir={onSalir}
+          onClose={() => setPanel(null)}
+        />
+      )}
     </main>
+  );
+}
+
+function Opciones({ opts, setOpts, perfil, code, onRestore, onSalir, onClose }: {
+  opts: { dys: boolean; reduit: boolean }; setOpts: (o: { dys: boolean; reduit: boolean }) => void; perfil: Perfil; code: string;
+  onRestore: (code: string) => string | null; onSalir: () => void; onClose: () => void;
+}) {
+  const [input, setInput] = useState('');
+  const [err, setErr] = useState<string | null>(null);
+  return (
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="opt-t" onKeyDown={e => e.key === 'Escape' && onClose()}>
+      <h2 id="opt-t">Options</h2>
+      <label class="check">
+        <input type="checkbox" checked={opts.dys} onChange={e => setOpts({ ...opts, dys: (e.target as HTMLInputElement).checked })} /> Police adaptée à la dyslexie
+      </label>
+      <label class="check">
+        <input type="checkbox" checked={opts.reduit} onChange={e => setOpts({ ...opts, reduit: (e.target as HTMLInputElement).checked })} /> Réduire les animations
+      </label>
+      <h3>Mon code de sauvegarde</h3>
+      <p class="codigo" aria-label={`Code : ${code.split('').join(' ')}`}>{code}</p>
+      <p class="muted">Recopie-le (ou prends-le en photo) : il permet de continuer sur un autre appareil, et ton professeur y lit ta progression.</p>
+      <form
+        class="fila"
+        onSubmit={e => {
+          e.preventDefault();
+          if (input.trim() && confirm('Remplacer ta progression sur cet appareil par celle de ce code ?')) setErr(onRestore(input));
+        }}
+      >
+        <label for="codigo-in">Reprendre avec un code</label>
+        <input id="codigo-in" class="campo" value={input} placeholder="XXXXX-XXXXX-…" autocomplete="off" onInput={e => setInput((e.target as HTMLInputElement).value)} />
+        <button class="btn sec" type="submit" disabled={!input.trim()}>Reprendre</button>
+        {err && <span class="error" role="alert">{err}</span>}
+      </form>
+      <p class="muted">Profil : <b>{perfil.nombre}</b>. Ta progression est enregistrée sur cet appareil à chaque pas.</p>
+      <div class="fila">
+        <button class="btn sec" onClick={onSalir}>Changer de profil</button>
+        <button class="btn" ref={autoF} onClick={onClose}>Fermer</button>
+      </div>
+    </div>
   );
 }
 

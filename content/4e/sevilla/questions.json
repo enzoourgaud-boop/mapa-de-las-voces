@@ -419,5 +419,1538 @@
     "translation": "Antoni Gaudí a conçu la Cité des arts et des sciences.",
     "explanation": "Falso : la diseñó Santiago Calatrava. Gaudí diseñó el Parque Güell.",
     "source": "monumentos"
+  },
+  {
+    "id": "sev-donde-nadar",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "prompt": "¿Dónde nadas?",
+    "answer": "En la piscina",
+    "accept": [],
+    "distractors": [
+      "En la biblioteca",
+      "En la panadería",
+      "En el banco"
+    ],
+    "writable": false,
+    "translation": "Où nages-tu ?",
+    "explanation": "la piscina = la piscine.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-donde-pan",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "prompt": "¿Dónde compras pan?",
+    "answer": "En la panadería",
+    "accept": [],
+    "distractors": [
+      "En la peluquería",
+      "En la piscina",
+      "En el colegio"
+    ],
+    "writable": false,
+    "translation": "Où achètes-tu du pain ?",
+    "explanation": "la panadería = la boulangerie.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-donde-libros",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "prompt": "¿Dónde lees libros?",
+    "answer": "En la biblioteca",
+    "accept": [],
+    "distractors": [
+      "En el supermercado",
+      "En la piscina",
+      "En el restaurante"
+    ],
+    "writable": false,
+    "translation": "Où lis-tu des livres ?",
+    "explanation": "la biblioteca = la bibliothèque.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-donde-pelo",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "prompt": "¿Dónde te cortan el pelo?",
+    "answer": "En la peluquería",
+    "accept": [],
+    "distractors": [
+      "En la panadería",
+      "En el parque",
+      "En la biblioteca"
+    ],
+    "writable": false,
+    "translation": "Où te coupe-t-on les cheveux ?",
+    "explanation": "la peluquería = le salon de coiffure.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-donde-estudiar",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "prompt": "¿Dónde estudian los alumnos?",
+    "answer": "En el colegio",
+    "accept": [],
+    "distractors": [
+      "En el banco",
+      "En la piscina",
+      "En el restaurante"
+    ],
+    "writable": false,
+    "translation": "Où étudient les élèves ?",
+    "explanation": "el colegio = le collège, l’école.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-donde-fruta",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "prompt": "¿Dónde compras fruta, leche y agua?",
+    "answer": "En el supermercado",
+    "accept": [],
+    "distractors": [
+      "En la peluquería",
+      "En el colegio",
+      "En la biblioteca"
+    ],
+    "writable": false,
+    "translation": "Où achètes-tu des fruits, du lait et de l’eau ?",
+    "explanation": "el supermercado = le supermarché.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-donde-arboles",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "prompt": "¿Dónde hay árboles y bancos para pasear?",
+    "answer": "En el parque",
+    "accept": [],
+    "distractors": [
+      "En la piscina",
+      "En la panadería",
+      "En el banco"
+    ],
+    "writable": false,
+    "translation": "Où y a-t-il des arbres et des bancs pour se promener ?",
+    "explanation": "el parque = le parc (un banco, dans un parc, c’est un banc).",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-donde-dinero",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 2,
+    "prompt": "¿Dónde guardas tu dinero?",
+    "answer": "En el banco",
+    "accept": [],
+    "distractors": [
+      "En el parque",
+      "En la peluquería",
+      "En la piscina"
+    ],
+    "writable": false,
+    "translation": "Où gardes-tu ton argent ?",
+    "explanation": "el banco = la banque… et aussi le banc ! Le contexte dit lequel.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-biblioteca",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 2,
+    "label": "Traduis en espagnol",
+    "prompt": "la bibliothèque",
+    "answer": "la biblioteca",
+    "accept": [],
+    "distractors": [
+      "la librería",
+      "el libro",
+      "la escuela"
+    ],
+    "writable": true,
+    "translation": "",
+    "explanation": "Attention : la librería = la librairie (on y achète des livres). La bibliothèque = la biblioteca.",
+    "source": "eval-2",
+    "promptLang": "fr"
+  },
+  {
+    "id": "sev-piscina",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "label": "Traduis en espagnol",
+    "prompt": "la piscine",
+    "answer": "la piscina",
+    "accept": [],
+    "distractors": [
+      "la pescadería",
+      "la playa",
+      "el parque"
+    ],
+    "writable": true,
+    "translation": "",
+    "explanation": "la piscine = la piscina.",
+    "source": "eval-2",
+    "promptLang": "fr"
+  },
+  {
+    "id": "sev-peluqueria",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 2,
+    "label": "Traduis en espagnol",
+    "prompt": "le salon de coiffure",
+    "answer": "la peluquería",
+    "accept": [],
+    "distractors": [
+      "la panadería",
+      "la pelota",
+      "la pescadería"
+    ],
+    "writable": true,
+    "translation": "",
+    "explanation": "la peluquería : de « el pelo », les cheveux.",
+    "source": "eval-2",
+    "promptLang": "fr"
+  },
+  {
+    "id": "sev-calle",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "label": "Traduis en espagnol",
+    "prompt": "la rue",
+    "answer": "la calle",
+    "accept": [],
+    "distractors": [
+      "la avenida",
+      "el camino",
+      "la plaza"
+    ],
+    "writable": true,
+    "translation": "",
+    "explanation": "la calle = la rue ; la avenida = l’avenue ; la plaza = la place.",
+    "source": "eval-2",
+    "promptLang": "fr"
+  },
+  {
+    "id": "sev-avenida",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "label": "Traduis en espagnol",
+    "prompt": "l’avenue",
+    "answer": "la avenida",
+    "accept": [],
+    "distractors": [
+      "la calle",
+      "el paseo",
+      "la plaza"
+    ],
+    "writable": true,
+    "translation": "",
+    "explanation": "la avenida = l’avenue (« la avenida del Príncipe » dans Eval-2).",
+    "source": "eval-2",
+    "promptLang": "fr"
+  },
+  {
+    "id": "sev-aso-lugares",
+    "type": "association",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "label": "Associe chaque mot à son image",
+    "prompt": "Relie chaque mot espagnol à la bonne image.",
+    "promptLang": "fr",
+    "pairs": [
+      [
+        "la piscina",
+        "🏊"
+      ],
+      [
+        "la panadería",
+        "🥖"
+      ],
+      [
+        "la biblioteca",
+        "📚"
+      ],
+      [
+        "el parque",
+        "🌳"
+      ]
+    ],
+    "translation": "",
+    "explanation": "la piscina = la piscine · la panadería = la boulangerie · la biblioteca = la bibliothèque · el parque = le parc",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-aso-lugares-2",
+    "type": "association",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 2,
+    "label": "Associe chaque mot à son image",
+    "prompt": "Relie chaque mot espagnol à la bonne image.",
+    "promptLang": "fr",
+    "pairs": [
+      [
+        "el banco",
+        "🏦"
+      ],
+      [
+        "el supermercado",
+        "🛒"
+      ],
+      [
+        "el restaurante",
+        "🍽️"
+      ],
+      [
+        "la peluquería",
+        "💇"
+      ],
+      [
+        "el colegio",
+        "🏫"
+      ]
+    ],
+    "translation": "",
+    "explanation": "el banco = la banque · el supermercado = le supermarché · el restaurante = le restaurant · la peluquería = le coiffeur · el colegio = le collège",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-eco-biblioteca",
+    "type": "ecoute",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "label": "Compréhension orale",
+    "prompt": "Écoute et choisis ce que tu entends.",
+    "promptLang": "fr",
+    "answer": "la biblioteca",
+    "accept": [],
+    "distractors": [
+      "la botella",
+      "la bicicleta",
+      "la librería"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "Tu as entendu « la biblioteca » (la bibliothèque).",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-eco-panaderia",
+    "type": "ecoute",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "label": "Compréhension orale",
+    "prompt": "Écoute et choisis ce que tu entends.",
+    "promptLang": "fr",
+    "answer": "la panadería",
+    "accept": [],
+    "distractors": [
+      "la peluquería",
+      "la pescadería",
+      "la papelería"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "Tu as entendu « la panadería » (la boulangerie).",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-tomar",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 1,
+    "label": "prendre",
+    "prompt": "Marta y Felipe ___ la avenida del Príncipe.",
+    "answer": "toman",
+    "accept": [],
+    "distractors": [
+      "toma",
+      "tomamos",
+      "tomo"
+    ],
+    "writable": true,
+    "translation": "Marta et Felipe prennent l’avenue du Príncipe.",
+    "explanation": "tomar una calle = prendre une rue ; ellos → toman.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-pasar-lado",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 2,
+    "label": "à côté de",
+    "prompt": "Pasan ___ lado del parque.",
+    "answer": "al",
+    "accept": [],
+    "distractors": [
+      "a la",
+      "en el",
+      "del"
+    ],
+    "writable": true,
+    "translation": "Ils passent à côté du parc.",
+    "explanation": "al lado de = à côté de (a + el = al).",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-girar",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 2,
+    "label": "Que veut dire… ?",
+    "prompt": "«Gira a la derecha» significa…",
+    "answer": "Tourne à droite",
+    "accept": [],
+    "distractors": [
+      "Va tout droit",
+      "Tourne à gauche",
+      "Traverse la rue"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "girar = tourner ; a la derecha = à droite.",
+    "source": "progression",
+    "answerLang": "fr"
+  },
+  {
+    "id": "sev-cruzar-fr",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 1,
+    "label": "Que veut dire… ?",
+    "prompt": "«Cruza la calle» significa…",
+    "answer": "Traverse la rue",
+    "accept": [],
+    "distractors": [
+      "Prends la rue",
+      "Tourne dans la rue",
+      "Monte la rue"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "cruzar = traverser.",
+    "source": "eval-2",
+    "answerLang": "fr"
+  },
+  {
+    "id": "sev-sigue",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 2,
+    "label": "Choisis",
+    "prompt": "Pour dire « continue tout droit » à un ami (tú) :",
+    "answer": "Sigue todo recto",
+    "accept": [],
+    "distractors": [
+      "Sigues todo recto",
+      "Gira todo recto",
+      "Toma todo derecho"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "Impératif de « seguir » (tú) : sigue. Todo recto = tout droit.",
+    "source": "progression"
+  },
+  {
+    "id": "sev-vf-izquierda",
+    "type": "vrai-faux",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 2,
+    "label": "¿Verdadero o falso?",
+    "prompt": "Cuando caminas hacia el norte, el oeste está a tu izquierda.",
+    "answer": "verdadero",
+    "translation": "Quand tu marches vers le nord, l’ouest est à ta gauche.",
+    "explanation": "Verdadero : la gauche et la droite dépendent de la direction où l’on marche.",
+    "source": "progression"
+  },
+  {
+    "id": "sev-vf-girar-sur",
+    "type": "vrai-faux",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 3,
+    "label": "¿Verdadero o falso?",
+    "prompt": "Cuando bajas una calle hacia el sur, el este está a tu derecha.",
+    "answer": "falso",
+    "translation": "Quand tu descends une rue vers le sud, l’est est à ta droite.",
+    "explanation": "Falso : en marchant vers le sud, l’est est à ta izquierda. Attention : droite et gauche dépendent de celui qui marche.",
+    "source": "progression"
+  },
+  {
+    "id": "sev-ord-cruzan",
+    "type": "ordre",
+    "theme": "gramatica",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 1,
+    "label": "Remets la phrase dans l'ordre",
+    "prompt": "Ils traversent la rue Picasso.",
+    "promptLang": "fr",
+    "answer": "Cruzan la calle Picasso",
+    "accept": [],
+    "tokens": [
+      "Cruzan",
+      "la calle",
+      "Picasso"
+    ],
+    "extra": [],
+    "translation": "",
+    "explanation": "Cruzan la calle Picasso (Eval-2).",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-ord-tienda",
+    "type": "ordre",
+    "theme": "gramatica",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 2,
+    "label": "Remets la phrase dans l'ordre",
+    "prompt": "Son magasin préféré est à droite.",
+    "promptLang": "fr",
+    "answer": "Su tienda preferida está a la derecha",
+    "accept": [],
+    "tokens": [
+      "Su tienda",
+      "preferida",
+      "está",
+      "a la derecha"
+    ],
+    "extra": [
+      "es"
+    ],
+    "translation": "",
+    "explanation": "Pour situer : estar → está a la derecha.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-ecr-izquierda",
+    "type": "ecrit",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 2,
+    "label": "à l’écrit",
+    "prompt": "Écris « à gauche » en espagnol.",
+    "promptLang": "fr",
+    "answer": "a la izquierda",
+    "accept": [
+      "izquierda"
+    ],
+    "distractors": [
+      "a la derecha",
+      "todo recto",
+      "al lado"
+    ],
+    "translation": "",
+    "explanation": "a la izquierda = à gauche (izquierda prend un z).",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-ecr-derecha",
+    "type": "ecrit",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 2,
+    "label": "à l’écrit",
+    "prompt": "Écris « à droite » en espagnol.",
+    "promptLang": "fr",
+    "answer": "a la derecha",
+    "accept": [
+      "derecha"
+    ],
+    "distractors": [
+      "a la izquierda",
+      "todo recto",
+      "enfrente"
+    ],
+    "translation": "",
+    "explanation": "a la derecha = à droite.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-estar-situar",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "preposiciones-lugar"
+    ],
+    "level": 1,
+    "label": "être (situer)",
+    "prompt": "La piscina ___ enfrente de la peluquería.",
+    "answer": "está",
+    "accept": [],
+    "distractors": [
+      "es",
+      "hay",
+      "son"
+    ],
+    "writable": true,
+    "translation": "La piscine est en face du coiffeur.",
+    "explanation": "Pour situer : estar → está.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-estan-situar",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "preposiciones-lugar"
+    ],
+    "level": 2,
+    "label": "être (situer)",
+    "prompt": "El supermercado y el parque ___ al lado de la avenida.",
+    "answer": "están",
+    "accept": [],
+    "distractors": [
+      "son",
+      "está",
+      "hay"
+    ],
+    "writable": true,
+    "translation": "Le supermarché et le parc sont à côté de l’avenue.",
+    "explanation": "Pour situer : estar ; deux choses → están.",
+    "source": "criterios-oral"
+  },
+  {
+    "id": "sev-hay-estar",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "preposiciones-lugar"
+    ],
+    "level": 2,
+    "label": "il y a",
+    "prompt": "En mi ciudad ideal ___ un parque muy grande.",
+    "answer": "hay",
+    "accept": [],
+    "distractors": [
+      "está",
+      "es",
+      "están"
+    ],
+    "writable": true,
+    "translation": "Dans ma ville idéale, il y a un très grand parc.",
+    "explanation": "hay = il y a (pour dire ce qu’il y a) ; estar = pour situer.",
+    "source": "criterios-oral"
+  },
+  {
+    "id": "sev-detras",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "preposiciones-lugar"
+    ],
+    "level": 2,
+    "label": "Que veut dire… ?",
+    "prompt": "«Detrás de la fuente» significa…",
+    "answer": "derrière la fontaine",
+    "accept": [],
+    "distractors": [
+      "devant la fontaine",
+      "à côté de la fontaine",
+      "en face de la fontaine"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "detrás de = derrière ; delante de = devant.",
+    "source": "progression",
+    "answerLang": "fr"
+  },
+  {
+    "id": "sev-cerca",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "preposiciones-lugar"
+    ],
+    "level": 1,
+    "label": "Que veut dire… ?",
+    "prompt": "«Cerca del colegio» significa…",
+    "answer": "près du collège",
+    "accept": [],
+    "distractors": [
+      "loin du collège",
+      "dans le collège",
+      "derrière le collège"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "cerca de = près de ; lejos de = loin de.",
+    "source": "progression",
+    "answerLang": "fr"
+  },
+  {
+    "id": "sev-enfrente-del",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "preposiciones-lugar"
+    ],
+    "level": 2,
+    "label": "contraction",
+    "prompt": "El supermercado está enfrente ___ parque.",
+    "answer": "del",
+    "accept": [],
+    "distractors": [
+      "de el",
+      "al",
+      "en el"
+    ],
+    "writable": true,
+    "translation": "Le supermarché est en face du parc.",
+    "explanation": "de + el = del (comme « du »).",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-vf-casa-marta",
+    "type": "vrai-faux",
+    "theme": "vocabulario",
+    "notions": [
+      "preposiciones-lugar"
+    ],
+    "level": 1,
+    "label": "¿Verdadero o falso?",
+    "prompt": "«Al lado de» quiere decir «en face de».",
+    "answer": "falso",
+    "translation": "« Al lado de » veut dire « en face de ».",
+    "explanation": "Falso : al lado de = à côté de ; enfrente de = en face de.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-ord-piscina",
+    "type": "ordre",
+    "theme": "gramatica",
+    "notions": [
+      "preposiciones-lugar"
+    ],
+    "level": 1,
+    "label": "Remets la phrase dans l'ordre",
+    "prompt": "La piscine est en face du coiffeur.",
+    "promptLang": "fr",
+    "answer": "La piscina está enfrente de la peluquería",
+    "accept": [],
+    "tokens": [
+      "La piscina",
+      "está",
+      "enfrente de",
+      "la peluquería"
+    ],
+    "extra": [
+      "es"
+    ],
+    "translation": "",
+    "explanation": "Pour situer : estar ; enfrente de = en face de.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-tengo-que",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "obligacion"
+    ],
+    "level": 2,
+    "label": "je dois",
+    "prompt": "Para ir a la estación, (yo) ___ cruzar el puente.",
+    "answer": "tengo que",
+    "accept": [],
+    "distractors": [
+      "hay que",
+      "tienes que",
+      "tengo"
+    ],
+    "writable": true,
+    "translation": "Pour aller à la gare, je dois traverser le pont.",
+    "explanation": "Obligation personnelle : tener que + infinitif (yo → tengo que).",
+    "source": "progression"
+  },
+  {
+    "id": "sev-tenemos-que",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "obligacion"
+    ],
+    "level": 2,
+    "label": "nous devons",
+    "prompt": "(Nosotros) ___ tomar el tren a las ocho.",
+    "answer": "tenemos que",
+    "accept": [],
+    "distractors": [
+      "hay que",
+      "tienen que",
+      "tenemos"
+    ],
+    "writable": true,
+    "translation": "Nous devons prendre le train à huit heures.",
+    "explanation": "tener que : tengo, tienes, tiene, tenemos, tenéis, tienen + que.",
+    "source": "progression"
+  },
+  {
+    "id": "sev-hay-que-2",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "obligacion"
+    ],
+    "level": 2,
+    "label": "il faut",
+    "prompt": "En la biblioteca ___ hablar bajo.",
+    "answer": "hay que",
+    "accept": [],
+    "distractors": [
+      "tengo que",
+      "tiene",
+      "está que"
+    ],
+    "writable": true,
+    "translation": "À la bibliothèque, il faut parler bas.",
+    "explanation": "Règle pour tout le monde (« il faut ») : hay que + infinitif.",
+    "source": "progression"
+  },
+  {
+    "id": "sev-vf-hay-que",
+    "type": "vrai-faux",
+    "theme": "gramatica",
+    "notions": [
+      "obligacion"
+    ],
+    "level": 2,
+    "label": "¿Verdadero o falso?",
+    "prompt": "«Hay que» sirve para una obligación personal (je dois).",
+    "answer": "falso",
+    "translation": "« Hay que » sert pour une obligation personnelle (je dois).",
+    "explanation": "Falso : hay que = il faut (impersonnel) ; tengo que = je dois (personnel).",
+    "source": "progression"
+  },
+  {
+    "id": "sev-ord-tengo-que",
+    "type": "ordre",
+    "theme": "gramatica",
+    "notions": [
+      "obligacion"
+    ],
+    "level": 2,
+    "label": "Remets la phrase dans l'ordre",
+    "prompt": "Je dois prendre l’avenue.",
+    "promptLang": "fr",
+    "answer": "Tengo que tomar la avenida",
+    "accept": [],
+    "tokens": [
+      "Tengo",
+      "que",
+      "tomar",
+      "la avenida"
+    ],
+    "extra": [
+      "hay"
+    ],
+    "translation": "",
+    "explanation": "Obligation personnelle : tener que + infinitif.",
+    "source": "progression"
+  },
+  {
+    "id": "sev-ecr-hay-que",
+    "type": "ecrit",
+    "theme": "gramatica",
+    "notions": [
+      "obligacion"
+    ],
+    "level": 3,
+    "label": "à l’écrit",
+    "prompt": "Écris en espagnol : « Il faut traverser le pont. »",
+    "promptLang": "fr",
+    "answer": "Hay que cruzar el puente",
+    "accept": [],
+    "distractors": [
+      "Tengo que cruzar el puente",
+      "Hay cruzar el puente",
+      "Es que cruzar el puente"
+    ],
+    "translation": "",
+    "explanation": "Obligation impersonnelle : hay que + infinitif ; cruzar = traverser.",
+    "source": "progression"
+  },
+  {
+    "id": "sev-mas-que",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "comparacion"
+    ],
+    "level": 2,
+    "label": "plus… que",
+    "prompt": "Sevilla es ___ grande que mi pueblo.",
+    "answer": "más",
+    "accept": [],
+    "distractors": [
+      "muy",
+      "mucho",
+      "tan"
+    ],
+    "writable": true,
+    "translation": "Séville est plus grande que mon village.",
+    "explanation": "más … que = plus … que.",
+    "source": "criterios-oral"
+  },
+  {
+    "id": "sev-muchas",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "comparacion"
+    ],
+    "level": 2,
+    "label": "beaucoup de",
+    "prompt": "En el centro hay ___ tiendas.",
+    "answer": "muchas",
+    "accept": [],
+    "distractors": [
+      "muchos",
+      "muy",
+      "mucho"
+    ],
+    "writable": true,
+    "translation": "Dans le centre, il y a beaucoup de magasins.",
+    "explanation": "mucho s’accorde : muchas tiendas (féminin pluriel).",
+    "source": "criterios-oral"
+  },
+  {
+    "id": "sev-pocos",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "comparacion"
+    ],
+    "level": 2,
+    "label": "peu de",
+    "prompt": "En mi pueblo hay ___ coches: es muy tranquilo.",
+    "answer": "pocos",
+    "accept": [],
+    "distractors": [
+      "pocas",
+      "muchos",
+      "muy"
+    ],
+    "writable": true,
+    "translation": "Dans mon village, il y a peu de voitures : c’est très calme.",
+    "explanation": "poco = peu ; s’accorde : pocos coches.",
+    "source": "progression"
+  },
+  {
+    "id": "sev-mientras-que-2",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "comparacion"
+    ],
+    "level": 2,
+    "label": "alors que",
+    "prompt": "Mi ciudad tiene un río, ___ mi ciudad ideal tiene una playa.",
+    "answer": "mientras que",
+    "accept": [],
+    "distractors": [
+      "porque",
+      "pero que",
+      "también"
+    ],
+    "writable": true,
+    "translation": "Ma ville a un fleuve, alors que ma ville idéale a une plage.",
+    "explanation": "mientras que = alors que : on compare deux choses différentes.",
+    "source": "criterios-oral"
+  },
+  {
+    "id": "sev-ord-comparar",
+    "type": "ordre",
+    "theme": "gramatica",
+    "notions": [
+      "comparacion"
+    ],
+    "level": 2,
+    "label": "Remets la phrase dans l'ordre",
+    "prompt": "Ma ville est petite alors que Séville est très grande.",
+    "promptLang": "fr",
+    "answer": "Mi ciudad es pequeña mientras que Sevilla es muy grande",
+    "accept": [],
+    "tokens": [
+      "Mi ciudad",
+      "es pequeña",
+      "mientras que",
+      "Sevilla",
+      "es muy grande"
+    ],
+    "extra": [
+      "mucho"
+    ],
+    "translation": "",
+    "explanation": "mientras que = alors que ; muy + adjectif.",
+    "source": "criterios-oral"
+  },
+  {
+    "id": "sev-vf-muy",
+    "type": "vrai-faux",
+    "theme": "gramatica",
+    "notions": [
+      "comparacion"
+    ],
+    "level": 1,
+    "label": "¿Verdadero o falso?",
+    "prompt": "Se dice «mucho bonito».",
+    "answer": "falso",
+    "translation": "On dit « mucho bonito ».",
+    "explanation": "Falso : devant un adjectif, on dit muy (muy bonito). Mucho va avec un nom ou un verbe.",
+    "source": "criterios-oral"
+  },
+  {
+    "id": "sev-voy-a",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "futuro-proximo"
+    ],
+    "level": 1,
+    "label": "je vais",
+    "prompt": "Mañana ___ a visitar la Alhambra.",
+    "answer": "voy",
+    "accept": [],
+    "distractors": [
+      "vas",
+      "va",
+      "vamos"
+    ],
+    "writable": true,
+    "translation": "Demain, je vais visiter l’Alhambra.",
+    "explanation": "Futur proche : ir a + infinitif (yo → voy a).",
+    "source": "progression"
+  },
+  {
+    "id": "sev-vamos-a",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "futuro-proximo"
+    ],
+    "level": 2,
+    "label": "aller + infinitif",
+    "prompt": "En Sevilla, (nosotros) vamos ___ tomar el tren.",
+    "answer": "a",
+    "accept": [],
+    "distractors": [
+      "de",
+      "en",
+      "que"
+    ],
+    "writable": true,
+    "translation": "À Séville, nous allons prendre le train.",
+    "explanation": "Futur proche : ir + a + infinitif. Le « a » est obligatoire !",
+    "source": "progression"
+  },
+  {
+    "id": "sev-van-a",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "futuro-proximo"
+    ],
+    "level": 2,
+    "label": "ils vont",
+    "prompt": "Los turistas ___ a hacer fotos con el oso.",
+    "answer": "van",
+    "accept": [],
+    "distractors": [
+      "va",
+      "vamos",
+      "voy"
+    ],
+    "writable": true,
+    "translation": "Les touristes vont faire des photos avec l’ours.",
+    "explanation": "ir : voy, vas, va, vamos, vais, van ; ellos → van a + infinitif.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-vas-a",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "futuro-proximo"
+    ],
+    "level": 2,
+    "label": "tu vas",
+    "prompt": "¿Qué ___ a hacer en Granada?",
+    "answer": "vas",
+    "accept": [],
+    "distractors": [
+      "voy",
+      "va",
+      "vamos"
+    ],
+    "writable": true,
+    "translation": "Qu’est-ce que tu vas faire à Grenade ?",
+    "explanation": "Futur proche : tú → vas a + infinitif.",
+    "source": "progression"
+  },
+  {
+    "id": "sev-ord-voy-a",
+    "type": "ordre",
+    "theme": "gramatica",
+    "notions": [
+      "futuro-proximo"
+    ],
+    "level": 1,
+    "label": "Remets la phrase dans l'ordre",
+    "prompt": "Je vais visiter Séville.",
+    "promptLang": "fr",
+    "answer": "Voy a visitar Sevilla",
+    "accept": [],
+    "tokens": [
+      "Voy",
+      "a",
+      "visitar",
+      "Sevilla"
+    ],
+    "extra": [
+      "de"
+    ],
+    "translation": "",
+    "explanation": "Futur proche : voy a + infinitif.",
+    "source": "progression"
+  },
+  {
+    "id": "sev-ecr-voy-a",
+    "type": "ecrit",
+    "theme": "gramatica",
+    "notions": [
+      "futuro-proximo"
+    ],
+    "level": 3,
+    "label": "à l’écrit",
+    "prompt": "Écris en espagnol : « Je vais prendre le train. »",
+    "promptLang": "fr",
+    "answer": "Voy a tomar el tren",
+    "accept": [],
+    "distractors": [
+      "Voy tomar el tren",
+      "Va a tomar el tren",
+      "Voy a tomo el tren"
+    ],
+    "translation": "",
+    "explanation": "Futur proche : voy a + infinitif ; tomar el tren = prendre le train.",
+    "source": "progression"
+  },
+  {
+    "id": "sev-oso-donde",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 1,
+    "prompt": "¿En qué plaza de Madrid está el Oso y el Madroño?",
+    "answer": "En la Puerta del Sol",
+    "accept": [],
+    "distractors": [
+      "En la Plaza Mayor",
+      "En el Parque Güell",
+      "En la Alhambra"
+    ],
+    "writable": false,
+    "translation": "Sur quelle place de Madrid se trouve l’Ours et l’Arbousier ?",
+    "explanation": "En el centro de Madrid, en la Puerta del Sol, hay una estatua muy famosa.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-oso-come",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 2,
+    "prompt": "¿Qué come el oso de la estatua?",
+    "answer": "Las frutas de un árbol",
+    "accept": [],
+    "distractors": [
+      "Pan",
+      "Miel",
+      "Pescado"
+    ],
+    "writable": false,
+    "translation": "Que mange l’ours de la statue ?",
+    "explanation": "La estatua representa un oso grande que come las frutas de un árbol llamado madroño.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-hercules-ciudad",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 1,
+    "prompt": "¿Dónde está la Torre de Hércules?",
+    "answer": "En A Coruña",
+    "accept": [],
+    "distractors": [
+      "En Madrid",
+      "En Bilbao",
+      "En Valencia"
+    ],
+    "writable": false,
+    "translation": "Où se trouve la tour d’Hercule ?",
+    "explanation": "En A Coruña, en Galicia, está la Torre de Hércules.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-guggenheim-que",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 1,
+    "prompt": "¿Qué es el Guggenheim de Bilbao?",
+    "answer": "Un museo de arte contemporáneo",
+    "accept": [],
+    "distractors": [
+      "Un palacio árabe",
+      "Un faro romano",
+      "Un parque"
+    ],
+    "writable": false,
+    "translation": "Qu’est-ce que le Guggenheim de Bilbao ?",
+    "explanation": "El Museo Guggenheim es un museo de arte contemporáneo.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-guggenheim-parece",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 2,
+    "prompt": "Según el texto, el Guggenheim parece…",
+    "answer": "un barco o un pez gigante",
+    "accept": [],
+    "distractors": [
+      "un dragón",
+      "un oso",
+      "una flor"
+    ],
+    "writable": false,
+    "translation": "D’après le texte, le Guggenheim ressemble à…",
+    "explanation": "Parece un barco o un pez gigante.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-calatrava",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 2,
+    "prompt": "¿Quién diseñó la Ciudad de las Artes y las Ciencias?",
+    "answer": "Santiago Calatrava",
+    "accept": [],
+    "distractors": [
+      "Antoni Gaudí",
+      "Frank Gehry",
+      "Hércules"
+    ],
+    "writable": false,
+    "translation": "Qui a conçu la Cité des arts et des sciences ?",
+    "explanation": "El arquitecto valenciano Santiago Calatrava lo diseñó.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-gaudi",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 1,
+    "prompt": "¿Quién diseñó el Parque Güell?",
+    "answer": "Antoni Gaudí",
+    "accept": [],
+    "distractors": [
+      "Santiago Calatrava",
+      "Frank Gehry",
+      "Los reyes musulmanes"
+    ],
+    "writable": false,
+    "translation": "Qui a conçu le parc Güell ?",
+    "explanation": "El famoso arquitecto Antoni Gaudí lo diseñó entre 1900 y 1914.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-trencadis",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 3,
+    "prompt": "¿Cómo se llaman los mosaicos de colores del Parque Güell?",
+    "answer": "trencadís",
+    "accept": [],
+    "distractors": [
+      "azulejos de oro",
+      "madroños",
+      "placas de titanio"
+    ],
+    "writable": false,
+    "translation": "Comment s’appellent les mosaïques colorées du parc Güell ?",
+    "explanation": "Todo está decorado con mosaicos de colores llamados «trencadís».",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-dragon",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 2,
+    "prompt": "¿Cuál es el monumento más famoso del Parque Güell?",
+    "answer": "El dragón",
+    "accept": [],
+    "distractors": [
+      "El oso",
+      "El faro",
+      "El patio"
+    ],
+    "writable": false,
+    "translation": "Quel est le monument le plus célèbre du parc Güell ?",
+    "explanation": "El monumento más famoso es el dragón (o salamandra).",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-alhambra-reyes",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 2,
+    "prompt": "¿Quién vivió en la Alhambra durante la Edad Media?",
+    "answer": "Los reyes musulmanes",
+    "accept": [],
+    "distractors": [
+      "Los turistas",
+      "Antoni Gaudí",
+      "Los romanos"
+    ],
+    "writable": false,
+    "translation": "Qui a vécu à l’Alhambra au Moyen Âge ?",
+    "explanation": "Los reyes musulmanes vivieron allí durante la Edad Media.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-vf-alhambra-colina",
+    "type": "vrai-faux",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 1,
+    "label": "¿Verdadero o falso?",
+    "prompt": "La Alhambra está en una colina con vistas a Granada.",
+    "answer": "verdadero",
+    "translation": "L’Alhambra est sur une colline qui domine Grenade.",
+    "explanation": "Verdadero : está en una colina con vistas a Granada.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-vf-patrimonio",
+    "type": "vrai-faux",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 1,
+    "label": "¿Verdadero o falso?",
+    "prompt": "La Alhambra es Patrimonio de la Humanidad.",
+    "answer": "verdadero",
+    "translation": "L’Alhambra est au patrimoine mondial de l’humanité.",
+    "explanation": "Verdadero : ¡es Patrimonio de la Humanidad!",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-vf-guggenheim-ano",
+    "type": "vrai-faux",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 2,
+    "label": "¿Verdadero o falso?",
+    "prompt": "Frank Gehry construyó el Guggenheim en 1997.",
+    "answer": "verdadero",
+    "translation": "Frank Gehry a construit le Guggenheim en 1997.",
+    "explanation": "Verdadero : el arquitecto Frank Gehry lo construyó en 1997.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-vf-oso-bilbao",
+    "type": "vrai-faux",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 1,
+    "label": "¿Verdadero o falso?",
+    "prompt": "El Oso y el Madroño es el símbolo de Bilbao.",
+    "answer": "falso",
+    "translation": "L’Ours et l’Arbousier est le symbole de Bilbao.",
+    "explanation": "Falso : es el símbolo de Madrid.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-dar-itinerario",
+    "type": "ordre",
+    "theme": "gramatica",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 2,
+    "label": "Indique le chemin au touriste",
+    "prompt": "Explique au touriste : « Prends la calle del Sol, continue tout droit, et la gare est à gauche. »",
+    "promptLang": "fr",
+    "answer": "Toma la calle del Sol sigue todo recto y la estación está a la izquierda",
+    "accept": [],
+    "tokens": [
+      "Toma",
+      "la calle del Sol,",
+      "sigue",
+      "todo recto",
+      "y la estación",
+      "está",
+      "a la izquierda"
+    ],
+    "extra": [
+      "a la derecha"
+    ],
+    "translation": "",
+    "explanation": "Toma la calle del Sol, sigue todo recto y la estación está a la izquierda. (En descendant la rue vers le sud, la gare est sur ta gauche.)",
+    "source": "progression"
+  },
+  {
+    "id": "sev-voy-a-visitar",
+    "type": "ordre",
+    "theme": "gramatica",
+    "notions": [
+      "futuro-proximo"
+    ],
+    "level": 2,
+    "label": "Dis ce que tu vas faire",
+    "prompt": "Réponds à la guichetière : « Je vais visiter l’Alhambra. »",
+    "promptLang": "fr",
+    "answer": "Voy a visitar la Alhambra",
+    "accept": [],
+    "tokens": [
+      "Voy",
+      "a",
+      "visitar",
+      "la Alhambra"
+    ],
+    "extra": [
+      "visito"
+    ],
+    "translation": "",
+    "explanation": "Futur proche : voy a + infinitif.",
+    "source": "monumentos"
   }
 ]

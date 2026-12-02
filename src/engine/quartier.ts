@@ -14,14 +14,34 @@ const Texto = z.object({ es: z.string().min(1), fr: z.string().min(1) }).strict(
 const Linea = Texto.extend({ opciones: z.array(Texto.extend({ respuesta: Texto }).strict()).min(2).max(4).optional() }).strict();
 export type Linea = z.infer<typeof Linea>;
 
-/** Étapes de quête : rendre sa voix à un habitant, trouver un objet d'après un indice en espagnol, revenir le donner. */
+/**
+ * Étapes de quête :
+ * hablar : rendre sa voix à un habitant · buscar : trouver un objet d'après un indice (avec des leurres) ·
+ * volver : rapporter l'objet · ir : suivre un itinéraire jusqu'à un lieu · responder : répondre à une question précise
+ * (donner un itinéraire, dire ce qu'on va faire) · prueba : l'épreuve du Silencio, plusieurs questions d'affilée.
+ */
 const Paso = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('hablar'), npc: z.string() }).strict(),
   z.object({ tipo: z.literal('buscar'), objeto: z.string(), pista: Texto }).strict(),
   z.object({ tipo: z.literal('volver'), npc: z.string(), texto: Texto }).strict(),
+  z.object({ tipo: z.literal('ir'), lugar: z.string(), pista: Texto, llegada: Texto }).strict(),
+  z.object({ tipo: z.literal('responder'), npc: z.string(), texto: Texto, pregunta: z.string(), gracias: Texto }).strict(),
+  z.object({
+    tipo: z.literal('prueba'), npc: z.string(), texto: Texto, notions: z.array(z.string()).min(1),
+    preguntas: z.number().int().min(1).max(10), aciertos: z.number().int().min(1), victoria: Texto,
+  }).strict(),
 ]);
 export type Paso = z.infer<typeof Paso>;
-const Mision = z.object({ id, titulo: z.string().min(1), pasos: z.array(Paso).min(1), premio: z.object({ huesos: z.number().int().min(0) }).strict() }).strict();
+const Mision = z
+  .object({
+    id,
+    titulo: z.string().min(1),
+    /** La mission ne commence qu'une fois celle-ci terminée. */
+    tras: z.string().optional(),
+    pasos: z.array(Paso).min(1),
+    premio: z.object({ huesos: z.number().int().min(0), abre: z.array(z.string()).optional() }).strict(),
+  })
+  .strict();
 export type Mision = z.infer<typeof Mision>;
 
 export const QuartierSchema = z
@@ -35,11 +55,15 @@ export const QuartierSchema = z
     themes: z.array(z.object({ id, label: z.string(), color: z.string(), check: CheckSchema.optional() }).strict()).min(1),
     notions: z.array(z.object({ id, label: z.string() }).strict()).min(1),
     sources: z.array(z.object({ id, title: z.string(), file: z.string() }).strict()).min(1),
+    /** Les cartes du quartier (la première est ouverte dès le départ) ; on voyage de l'une à l'autre en train. */
+    mapas: z.array(z.object({ id, nombre: z.string().min(1) }).strict()).min(1),
     npcs: z.record(
       id,
       z
         .object({
           nombre: z.string().min(1),
+          /** Carte où se trouve l'habitant (par défaut la première). */
+          mapa: z.string().optional(),
           sprite: z.string().min(1),
           dialogo: z.array(Linea).min(1),
           /** L'habitant pose une question sur ces notions ; réussie, il retrouve sa voix. */
@@ -54,21 +78,39 @@ export const QuartierSchema = z
 export type Quartier = z.infer<typeof QuartierSchema>;
 export type Npc = Quartier['npcs'][string];
 
+/** Objet posé sur une carte Tiled : départ, habitant, objet, lieu, gare, zone nommée. */
+export interface MapObject {
+  name: string;
+  type: string;
+  x: number;
+  y: number;
+  width?: number;
+  height?: number;
+  properties?: { name: string; value: unknown }[];
+}
+
 /** Carte Tiled (seulement ce que le jeu lit). */
 export interface TiledMap {
   width: number;
   height: number;
-  layers: ({ type: 'tilelayer'; name: string; data: number[] } | { type: 'objectgroup'; name: string; objects: { name: string; type: string; x: number; y: number; properties?: { name: string; value: unknown }[] }[] })[];
+  layers: ({ type: 'tilelayer'; name: string; data: number[] } | { type: 'objectgroup'; name: string; objects: MapObject[] })[];
   tilesets: { firstgid: number; tiles?: { id: number; properties?: { name: string; value: unknown }[] }[] }[];
 }
 
 export interface Loaded {
   quartier: Quartier;
   questions: Question[];
-  map: TiledMap;
+  /** Une carte Tiled par identifiant de carte. */
+  maps: Record<string, TiledMap>;
 }
 
-export function parseQuartier(raw: { quartier: unknown; questions: unknown; map: unknown }): { data: Loaded | null; errors: string[] } {
+export const objectsOf = (m: TiledMap) => m.layers.flatMap(l => (l.type === 'objectgroup' ? l.objects : []));
+/** Noms des objets à trouver, carte après carte (ordre fixe : il sert au code de sauvegarde). */
+export const objetoIds = (d: Loaded) => d.quartier.mapas.flatMap(m => objectsOf(d.maps[m.id]).filter(o => o.type === 'objeto').map(o => o.name));
+/** Carte d'un habitant (la première carte par défaut). */
+export const npcMap = (q: Quartier, npc: string) => q.npcs[npc]?.mapa ?? q.mapas[0].id;
+
+export function parseQuartier(raw: { quartier: unknown; questions: unknown; maps: Record<string, unknown> }): { data: Loaded | null; errors: string[] } {
   const errors: string[] = [];
   const zerr = (where: string, e: z.ZodError) => e.issues.forEach(i => errors.push(`${where}${i.path.length ? ' › ' + i.path.join('.') : ''} : ${i.message}`));
   const q = QuartierSchema.safeParse(raw.quartier);
@@ -76,17 +118,20 @@ export function parseQuartier(raw: { quartier: unknown; questions: unknown; map:
   const qs = z.array(QuestionSchema).safeParse(raw.questions);
   if (!qs.success) zerr('questions.json', qs.error);
   if (!q.success || !qs.success) return { data: null, errors };
-  const data: Loaded = { quartier: q.data, questions: qs.data, map: raw.map as TiledMap };
+  const missing = q.data.mapas.filter(m => !raw.maps[m.id]).map(m => `mapas/${m.id}.tmj : carte introuvable`);
+  if (missing.length) return { data: null, errors: missing };
+  const data: Loaded = { quartier: q.data, questions: qs.data, maps: raw.maps as Record<string, TiledMap> };
   errors.push(...coherence(data));
   return { data: errors.length ? null : data, errors };
 }
 
-/** Tout ce que le schéma ne voit pas : références, doublons, habitants sur la carte. */
-export function coherence({ quartier, questions, map }: Loaded): string[] {
+/** Tout ce que le schéma ne voit pas : références, doublons, habitants et objets sur les cartes. */
+export function coherence({ quartier, questions, maps }: Loaded): string[] {
   const out: string[] = [];
   const themes = new Set(quartier.themes.map(t => t.id));
   const notions = new Set(quartier.notions.map(n => n.id));
   const sources = new Set(quartier.sources.map(s => s.id));
+  const qids = new Set(questions.map(q => q.id));
   const seen = new Set<string>();
   for (const q of questions) {
     const w = `question ${q.id}`;
@@ -100,24 +145,40 @@ export function coherence({ quartier, questions, map }: Loaded): string[] {
       for (const d of q.distractors) if (good.includes(normalize(d))) out.push(`${w} : le distracteur « ${d} » est une bonne réponse`);
     }
   }
-  const objs = map.layers.flatMap(l => (l.type === 'objectgroup' ? l.objects : []));
-  if (!objs.some(o => o.type === 'inicio')) out.push('mapa.tmj : il manque le point de départ (objet de type « inicio »)');
+  const mapIds = new Set(quartier.mapas.map(m => m.id));
+  const all = quartier.mapas.flatMap(m => objectsOf(maps[m.id]).map(o => ({ ...o, mapa: m.id })));
+  for (const m of quartier.mapas) {
+    const objs = all.filter(o => o.mapa === m.id);
+    if (!objs.some(o => o.type === 'inicio')) out.push(`mapas/${m.id}.tmj : il manque le point de départ (objet de type « inicio »)`);
+    for (const o of objs) if (o.type === 'npc' && (!quartier.npcs[o.name] || npcMap(quartier, o.name) !== m.id)) out.push(`mapas/${m.id}.tmj : habitant « ${o.name} » inconnu, ou déclaré sur une autre carte`);
+  }
+  const names = new Map<string, number>();
+  for (const o of all) if (o.type !== 'zona' && o.type !== 'inicio') names.set(o.name, (names.get(o.name) ?? 0) + 1);
+  for (const [n, k] of names) if (k > 1) out.push(`cartes : le nom « ${n} » est utilisé ${k} fois (il doit être unique)`);
   for (const [nid, npc] of Object.entries(quartier.npcs)) {
-    if (!objs.some(o => o.type === 'npc' && o.name === nid)) out.push(`habitant ${nid} : absent de la carte`);
+    if (npc.mapa && !mapIds.has(npc.mapa)) out.push(`habitant ${nid} : carte inconnue « ${npc.mapa} »`);
+    if (!all.some(o => o.type === 'npc' && o.name === nid)) out.push(`habitant ${nid} : absent des cartes`);
     for (const n of npc.pregunta?.notions ?? []) {
       if (!notions.has(n)) out.push(`habitant ${nid} : notion inconnue « ${n} »`);
       else if (!questions.some(q => q.notions.includes(n) && !q.disabled)) out.push(`habitant ${nid} : aucune question sur « ${n} »`);
     }
   }
-  for (const o of objs) if (o.type === 'npc' && !quartier.npcs[o.name]) out.push(`mapa.tmj : habitant « ${o.name} » inconnu de quartier.json`);
   const ids = new Set<string>();
   for (const m of quartier.misiones) {
     if (ids.has(m.id)) out.push(`mission ${m.id} : identifiant en double`);
     ids.add(m.id);
+    if (m.tras && !quartier.misiones.some(x => x.id === m.tras)) out.push(`mission ${m.id} : mission « ${m.tras} » inconnue`);
+    for (const a of m.premio.abre ?? []) if (!mapIds.has(a)) out.push(`mission ${m.id} : carte « ${a} » inconnue`);
     for (const p of m.pasos) {
-      if (p.tipo === 'buscar' && !objs.some(o => o.type === 'objeto' && o.name === p.objeto)) out.push(`mission ${m.id} : objet « ${p.objeto} » absent de la carte`);
-      if (p.tipo !== 'buscar' && !quartier.npcs[p.npc]) out.push(`mission ${m.id} : habitant « ${p.npc} » inconnu`);
+      if (p.tipo === 'buscar' && !all.some(o => o.type === 'objeto' && o.name === p.objeto)) out.push(`mission ${m.id} : objet « ${p.objeto} » absent des cartes`);
+      if (p.tipo === 'ir' && !all.some(o => o.type === 'lugar' && o.name === p.lugar)) out.push(`mission ${m.id} : lieu « ${p.lugar} » absent des cartes`);
+      if ('npc' in p && !quartier.npcs[p.npc]) out.push(`mission ${m.id} : habitant « ${p.npc} » inconnu`);
       if (p.tipo === 'hablar' && !quartier.npcs[p.npc]?.pregunta) out.push(`mission ${m.id} : « ${p.npc} » ne pose pas de question, sa voix ne peut pas revenir`);
+      if (p.tipo === 'responder' && !qids.has(p.pregunta)) out.push(`mission ${m.id} : question « ${p.pregunta} » inconnue`);
+      if (p.tipo === 'prueba') {
+        if (p.aciertos > p.preguntas) out.push(`mission ${m.id} : l'épreuve demande plus de bonnes réponses que de questions`);
+        for (const n of p.notions) if (!notions.has(n)) out.push(`mission ${m.id} : notion inconnue « ${n} »`);
+      }
     }
   }
   return out;

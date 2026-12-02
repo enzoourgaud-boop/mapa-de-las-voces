@@ -5,14 +5,13 @@
  */
 import * as Phaser from 'phaser';
 import type { Quartier, TiledMap } from '../engine/quartier';
+import { PERSONAJES, TESELAS } from './graficos';
 import { type Dir, Grid, STEP } from './grid';
 
 const T = 16;
-/** Ordre des tuiles dans teselas.png (scripts/dibujar.py) : sert à dessiner les objets. */
-const TESELAS = ['adoquin', 'cesped', 'calle', 'pared', 'tejado', 'puerta', 'ventana', 'agua', 'piedra', 'naranjo', 'banco', 'azulejo', 'farola', 'cesta', 'plano'];
 const DIRS: Dir[] = ['abajo', 'izquierda', 'derecha', 'arriba'];
-/** Lignes de personajes.png (voir scripts/dibujar.py). */
-const SHEET_ROW: Record<string, number> = { jugador: 0, florista: 1, guia: 2, abuelo: 3, totopo: 4 };
+/** Ligne de chaque personnage dans personajes.png. */
+const SHEET_ROW: Record<string, number> = Object.fromEntries(PERSONAJES.map((p, i) => [p, i]));
 const KEYS: Record<string, Dir> = {
   ArrowDown: 'abajo', ArrowUp: 'arriba', ArrowLeft: 'izquierda', ArrowRight: 'derecha',
   KeyS: 'abajo', KeyW: 'arriba', KeyZ: 'arriba', KeyA: 'izquierda', KeyQ: 'izquierda', KeyD: 'derecha',
@@ -31,7 +30,7 @@ export interface Controls {
 /** Ce que l'interface peut demander au monde. */
 export interface WorldApi {
   controls: Controls;
-  /** Retire un objet ramassé. */
+  /** Retire un objet ramassé ou un habitant parti. */
   remove(id: string): void;
   destroy(): void;
 }
@@ -42,9 +41,9 @@ export interface WorldOptions {
   map: TiledMap;
   /** Le monde attend (dialogue ou question à l'écran). */
   paused(): boolean;
-  /** L'élève parle à un habitant ou examine un objet. */
-  onTalk(what: { kind: 'npc' | 'objeto'; id: string }): void;
-  /** Position de départ (sauvegarde), et objets déjà ramassés. */
+  /** L'élève parle à un habitant, examine un objet, ou entre dans une gare. */
+  onTalk(what: { kind: 'npc' | 'objeto' | 'estacion'; id: string }): void;
+  /** Position de départ (sauvegarde), objets ramassés et habitants partis. */
   start?: { x: number; y: number } | null;
   gone?: string[];
   /** Position de l'élève, à chaque pas (sert aussi aux tests). */
@@ -53,7 +52,7 @@ export interface WorldOptions {
 
 class Plaza extends Phaser.Scene {
   grid!: Grid;
-  private items = new Map<string, Phaser.GameObjects.Image>();
+  private items = new Map<string, Phaser.GameObjects.Image | Phaser.GameObjects.Sprite>();
   private player!: Phaser.GameObjects.Sprite;
   private dog!: Phaser.GameObjects.Sprite;
   private pos = { x: 0, y: 0 };
@@ -92,8 +91,9 @@ class Plaza extends Phaser.Scene {
     }
     const at = (x: number, y: number) => [x * T + T / 2, y * T + T / 2] as const;
     for (const [id, c] of this.grid.npcs) {
+      if (this.grid.gone.has(id)) continue;
       const sprite = this.opts.quartier.npcs[id]?.sprite ?? 'florista';
-      this.add.sprite(...at(c.x, c.y), 'personajes', SHEET_ROW[sprite] * 8).play(`${sprite}-abajo`);
+      this.items.set(id, this.add.sprite(...at(c.x, c.y), 'personajes', SHEET_ROW[sprite] * 8).play(`${sprite}-abajo`));
     }
     this.pos = this.opts.start && this.grid.free(this.opts.start.x, this.opts.start.y) ? { ...this.opts.start } : { ...this.grid.start };
     this.dogPos = { x: this.pos.x, y: Math.min(this.grid.h - 1, this.pos.y + 1) };

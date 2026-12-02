@@ -5,13 +5,15 @@ import type { Page } from '@playwright/test';
 import { Grid, type Dir } from '../../src/world/grid';
 
 const DIR = join(import.meta.dirname, '..', '..', 'content', '4e', 'sevilla');
-export const map = JSON.parse(readFileSync(join(DIR, 'mapa.tmj'), 'utf8'));
+const mapOf = (id: string) => JSON.parse(readFileSync(join(DIR, 'mapas', `${id}.tmj`), 'utf8'));
 export const bank: Record<string, { answer?: string; tokens?: string[]; type: string }> = Object.fromEntries(
   (JSON.parse(readFileSync(join(DIR, 'questions.json'), 'utf8')) as { id: string; answer?: string; type: string }[]).map(q => [q.id, q]),
 );
 const KEY: Record<Dir, string> = { abajo: 'ArrowDown', arriba: 'ArrowUp', izquierda: 'ArrowLeft', derecha: 'ArrowRight' };
 
 export async function position(page: Page) {
+  // juste après un chargement, le monde n'a pas encore placé l'élève
+  await page.waitForFunction(() => !!document.querySelector('.lienzo')?.getAttribute('data-pos'));
   const [x, y] = ((await page.locator('.lienzo').getAttribute('data-pos')) ?? '0,0').split(',').map(Number);
   return { x, y };
 }
@@ -37,9 +39,9 @@ export async function advance(page: Page): Promise<string[]> {
 
 /** Marche case par case jusqu'à se trouver face à l'habitant ou à l'objet. */
 export async function walkTo(page: Page, target: string, gone: string[] = []) {
-  const g = new Grid(map);
+  const g = new Grid(mapOf((await page.locator('.lienzo').getAttribute('data-mapa')) ?? 'sevilla'));
   for (const id of gone) g.gone.add(id);
-  const path = g.pathTo(await position(page), g.npcs.get(target) ?? g.objetos.get(target)!);
+  const path = g.pathTo(await position(page), g.npcs.get(target) ?? g.objetos.get(target) ?? g.estaciones.get(target) ?? g.lugares.get(target)!);
   if (!path) throw new Error(`pas de chemin vers ${target}`);
   for (const d of path) {
     const before = await page.locator('.lienzo').getAttribute('data-pos');
@@ -48,23 +50,43 @@ export async function walkTo(page: Page, target: string, gone: string[] = []) {
     await page.waitForFunction(b => document.querySelector('.lienzo')?.getAttribute('data-pos') !== b, before, { timeout: 600 }).catch(() => {});
   }
   const end = await position(page);
-  const t = g.npcs.get(target) ?? g.objetos.get(target)!;
-  if (Math.abs(end.x - t.x) + Math.abs(end.y - t.y) !== 1) throw new Error(`arrivé en ${end.x},${end.y}, pas à côté de ${target}`);
+  const t = g.npcs.get(target) ?? g.objetos.get(target) ?? g.estaciones.get(target) ?? g.lugares.get(target)!;
+  if (Math.abs(end.x - t.x) + Math.abs(end.y - t.y) > 1) throw new Error(`arrivé en ${end.x},${end.y}, pas à côté de ${target}`);
+}
+
+/** Marche jusque sur un lieu (fin d'itinéraire). */
+export async function walkOnto(page: Page, lugar: string) {
+  await walkTo(page, lugar);
+  const g = new Grid(mapOf((await page.locator('.lienzo').getAttribute('data-mapa')) ?? 'sevilla'));
+  const t = g.lugares.get(lugar)!, p = await position(page);
+  const d: Dir = t.x > p.x ? 'derecha' : t.x < p.x ? 'izquierda' : t.y > p.y ? 'abajo' : 'arriba';
+  await page.keyboard.press(KEY[d]);
 }
 
 /** Répond juste (ou faux) à la question affichée. */
 export async function answer(page: Page, wrong = false) {
   const qa = page.locator('.qa[data-qid]');
   const q = bank[(await qa.getAttribute('data-qid'))!];
-  await qa.locator('.op, .vf-si, .ficha').first().waitFor();
+  await qa.locator('.op, .vf-si, .ficha, .palabra, .escr input').first().waitFor();
   const mode = await qa.getAttribute('data-mode');
   if (mode === 'qcm') {
     for (const o of await qa.locator('.op:not([disabled])').all()) if (((await o.textContent())!.slice(1) === q.answer) !== wrong) return o.click();
   } else if (mode === 'tf') return qa.locator((q.answer === 'verdadero') !== wrong ? '.vf-si' : '.vf-no').click();
   else if (mode === 'order') {
     const toks = q.tokens ?? q.answer!.split(/\s+/);
-    for (const t of wrong ? [...toks].reverse() : toks) await qa.locator('.banco .ficha', { hasText: t }).first().click();
+    for (const t of wrong ? [...toks].reverse() : toks) await qa.locator('.banco .ficha', { hasText: new RegExp(`^${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }).first().click();
     return qa.locator('.tablero .btn').first().click();
+  }
+  else if (mode === 'match') {
+    const pairs = (q as unknown as { pairs: [string, string][] }).pairs;
+    for (let i = 0; i < pairs.length; i++) {
+      await qa.locator('.palabra', { hasText: pairs[i][0] }).first().click();
+      await qa.locator(`.imagen[data-img="${wrong ? pairs[(i + 1) % pairs.length][1] : pairs[i][1]}"]`).click();
+    }
+    return qa.locator('.tablero .btn').first().click();
+  } else if (mode === 'write') {
+    await qa.locator('.escr input').fill(wrong ? 'zzz' : q.answer!);
+    return qa.locator('.escr button[type=submit]').click();
   }
   throw new Error(`mode non géré : ${mode}`);
 }

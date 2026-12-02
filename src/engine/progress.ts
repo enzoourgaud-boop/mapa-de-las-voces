@@ -1,16 +1,20 @@
 /**
- * Progression dans un quartier : voix rendues, étapes des missions, objets trouvés, os de Totopo,
- * questions réussies et ratées (almas pendientes). Tout tient dans un objet sauvegardable.
+ * Progression dans un quartier : carte où l'on est, voix rendues, étapes des missions, objets trouvés,
+ * cartes ouvertes, os de Totopo, questions réussies et ratées (almas pendientes). Tout tient dans un objet sauvegardable.
  */
-import type { Linea, Mision, Paso, Quartier } from './quartier';
+import { type Mision, type Paso, type Quartier } from './quartier';
 
 export interface Save {
   v: 1;
+  /** Carte actuelle et position dessus (null : au point de départ de la carte). */
+  mapa: string | null;
   pos: { x: number; y: number } | null;
+  /** Cartes où l'on peut aller en train. */
+  abiertos: string[];
   voces: string[];
   /** Étape en cours de chaque mission (= nombre d'étapes faites). */
   misiones: Record<string, number>;
-  /** Objets rapportés : ils disparaissent de la carte. */
+  /** Objets rapportés et habitants partis (le Silencio vaincu) : ils disparaissent de la carte. */
   cogidos: string[];
   huesos: number;
   /** Questions réussies, et ratées pas encore réussies (almas pendientes). */
@@ -23,7 +27,7 @@ export const HUESOS_INICIO = 3;
 export const HUESOS_VOZ = 1;
 
 export function freshSave(): Save {
-  return { v: 1, pos: null, voces: [], misiones: {}, cogidos: [], huesos: HUESOS_INICIO, done: [], missed: [] };
+  return { v: 1, mapa: null, pos: null, abiertos: [], voces: [], misiones: {}, cogidos: [], huesos: HUESOS_INICIO, done: [], missed: [] };
 }
 
 /** Relit une sauvegarde, en complétant ce qui manque (ancienne version, données abîmées). */
@@ -32,76 +36,136 @@ export function readSave(raw: unknown): Save {
   return { ...freshSave(), ...(s ?? {}) };
 }
 
-type Line = Pick<Linea, 'es' | 'fr'>;
+/** Ce qu'une étape franchie apporte : la réplique suivante à dire, et la récompense si la mission est finie. */
+export interface Avance {
+  mision: Mision;
+  /** Indice de l'étape suivante (buscar ou ir), à faire dire à l'habitant. */
+  pista: { es: string; fr: string } | null;
+  /** Habitant qui attend la suite (étape responder ou prueba), sinon null. */
+  quien: string | null;
+  fin: boolean;
+  huesos: number;
+  abre: string[];
+}
 
 export class Progress {
-  constructor(readonly quartier: Quartier, public s: Save) {}
+  constructor(readonly quartier: Quartier, public s: Save) {
+    if (!s.mapa) s.mapa = quartier.mapas[0].id;
+    if (!s.abiertos.includes(quartier.mapas[0].id)) s.abiertos.unshift(quartier.mapas[0].id);
+  }
 
+  /** Une mission est ouverte si celle qu'elle suit est terminée. */
+  abierta(m: Mision): boolean {
+    const prev = m.tras && this.quartier.misiones.find(x => x.id === m.tras);
+    return !prev || this.terminada(prev);
+  }
+  terminada(m: Mision): boolean {
+    return (this.s.misiones[m.id] ?? 0) >= m.pasos.length;
+  }
+  /** Étape en cours (null : mission terminée ou pas encore ouverte). */
   paso(m: Mision): Paso | null {
-    return m.pasos[this.s.misiones[m.id] ?? 0] ?? null;
+    return this.abierta(m) ? m.pasos[this.s.misiones[m.id] ?? 0] ?? null : null;
   }
 
-  /** Missions commencées ou à commencer, avec leur étape en cours (null = terminée). */
+  /** Missions ouvertes, avec leur étape en cours (null = terminée). */
   misiones(): { m: Mision; paso: Paso | null; n: number }[] {
-    return this.quartier.misiones.map(m => ({ m, paso: this.paso(m), n: this.s.misiones[m.id] ?? 0 }));
+    return this.quartier.misiones.filter(m => this.abierta(m)).map(m => ({ m, paso: this.paso(m), n: this.s.misiones[m.id] ?? 0 }));
   }
 
-  /** Avance les étapes « hablar » déjà remplies. Renvoie les indices des nouvelles étapes « buscar », dits par l'habitant. */
-  private settle(npc: string | null): Line[] {
-    const said: Line[] = [];
-    for (const m of this.quartier.misiones) {
-      let p = this.paso(m);
-      let moved = false;
-      while (p?.tipo === 'hablar' && this.s.voces.includes(p.npc)) {
-        this.s.misiones[m.id] = (this.s.misiones[m.id] ?? 0) + 1;
-        moved = p.npc === npc || moved;
-        p = this.paso(m);
-      }
-      if (moved && p?.tipo === 'buscar') said.push(p.pista);
-    }
-    return said;
-  }
-
-  /** L'habitant retrouve sa voix. Renvoie ce qu'il demande ensuite (indices de mission). */
-  voz(npc: string): Line[] {
-    if (!this.s.voces.includes(npc)) {
-      this.s.voces.push(npc);
-      this.s.huesos += HUESOS_VOZ;
-    }
-    return this.settle(npc);
-  }
-
-  /** On rapporte un objet à cet habitant ? Renvoie son remerciement et le nombre d'os gagnés. */
-  volver(npc: string): { texto: Line; huesos: number } | null {
-    for (const m of this.quartier.misiones) {
+  /** Mission en cours dont l'étape actuelle répond à ce test. */
+  private find(test: (p: Paso) => boolean): Mision | null {
+    return this.quartier.misiones.find(m => {
       const p = this.paso(m);
-      if (p?.tipo !== 'volver' || p.npc !== npc) continue;
-      this.s.misiones[m.id] = (this.s.misiones[m.id] ?? 0) + 1;
-      const end = !this.paso(m);
-      if (end) this.s.huesos += m.premio.huesos;
-      return { texto: p.texto, huesos: end ? m.premio.huesos : 0 };
+      return !!p && test(p);
+    }) ?? null;
+  }
+
+  /** Franchit l'étape en cours, puis les étapes « hablar » déjà remplies ; donne la récompense en fin de mission. */
+  private avanzar(m: Mision): Avance {
+    this.s.misiones[m.id] = (this.s.misiones[m.id] ?? 0) + 1;
+    this.settle();
+    const fin = this.terminada(m);
+    const abre = fin ? (m.premio.abre ?? []).filter(a => !this.s.abiertos.includes(a)) : [];
+    if (fin) {
+      this.s.huesos += m.premio.huesos;
+      this.s.abiertos.push(...abre);
     }
-    return null;
+    // la suite : l'étape suivante de cette mission, ou la première d'une mission qui s'ouvre
+    const next = this.paso(m) ?? this.quartier.misiones.map(x => (x.tras === m.id ? this.paso(x) : null)).find(Boolean) ?? null;
+    const pista = next && (next.tipo === 'buscar' || next.tipo === 'ir') ? next.pista : next && (next.tipo === 'responder' || next.tipo === 'prueba') ? next.texto : null;
+    const quien = next && (next.tipo === 'responder' || next.tipo === 'prueba') ? next.npc : null;
+    return { mision: m, pista, quien, fin, huesos: fin ? m.premio.huesos : 0, abre };
+  }
+
+  /** Les étapes « hablar » dont l'habitant a déjà retrouvé sa voix sont franchies d'office. */
+  private settle() {
+    for (let moved = true; moved; ) {
+      moved = false;
+      for (const m of this.quartier.misiones) {
+        const p = this.paso(m);
+        if (p?.tipo === 'hablar' && this.s.voces.includes(p.npc)) {
+          this.s.misiones[m.id] = (this.s.misiones[m.id] ?? 0) + 1;
+          moved = true;
+        }
+      }
+    }
+  }
+
+  /** L'habitant retrouve sa voix. Renvoie ce que ça fait avancer (pour qu'il dise la suite). */
+  voz(npc: string): Avance[] {
+    if (this.s.voces.includes(npc)) return [];
+    this.s.voces.push(npc);
+    this.s.huesos += HUESOS_VOZ;
+    const out: Avance[] = [];
+    for (let m = this.find(p => p.tipo === 'hablar' && p.npc === npc); m; m = this.find(p => p.tipo === 'hablar' && p.npc === npc)) out.push(this.avanzar(m));
+    return out;
+  }
+
+  /** On rapporte un objet à cet habitant ? */
+  volver(npc: string): { texto: { es: string; fr: string }; avance: Avance } | null {
+    const m = this.find(p => p.tipo === 'volver' && p.npc === npc);
+    if (!m) return null;
+    const p = this.paso(m) as Extract<Paso, { tipo: 'volver' }>;
+    return { texto: p.texto, avance: this.avanzar(m) };
   }
 
   /** On examine un objet : est-ce celui que décrit l'indice d'une mission en cours ? */
-  objeto(id: string): { ok: boolean; mision: Mision | null } {
-    for (const m of this.quartier.misiones) {
-      const p = this.paso(m);
-      if (p?.tipo === 'buscar' && p.objeto === id) {
-        this.s.misiones[m.id] = (this.s.misiones[m.id] ?? 0) + 1;
-        this.s.cogidos.push(id);
-        return { ok: true, mision: m };
-      }
+  objeto(id: string): { ok: boolean; mision: Mision | null; avance: Avance | null } {
+    const m = this.find(p => p.tipo === 'buscar' && p.objeto === id);
+    if (m) {
+      this.s.cogidos.push(id);
+      return { ok: true, mision: m, avance: this.avanzar(m) };
     }
-    return { ok: false, mision: this.quartier.misiones.find(m => this.paso(m)?.tipo === 'buscar') ?? null };
+    return { ok: false, mision: this.find(p => p.tipo === 'buscar'), avance: null };
   }
 
-  /** Objet recherché en ce moment (pour le flair de Totopo). */
-  buscado(): string | null {
+  /** L'élève marche sur un lieu : arrive-t-il au bout d'un itinéraire ? */
+  llegar(lugar: string): { llegada: { es: string; fr: string }; avance: Avance } | null {
+    const m = this.find(p => p.tipo === 'ir' && p.lugar === lugar);
+    if (!m) return null;
+    const p = this.paso(m) as Extract<Paso, { tipo: 'ir' }>;
+    return { llegada: p.llegada, avance: this.avanzar(m) };
+  }
+
+  /** Étape « responder » ou « prueba » qui attend cet habitant. */
+  pendiente(npc: string): { m: Mision; paso: Extract<Paso, { tipo: 'responder' | 'prueba' }> } | null {
+    const m = this.find(p => (p.tipo === 'responder' || p.tipo === 'prueba') && p.npc === npc);
+    return m ? { m, paso: this.paso(m) as Extract<Paso, { tipo: 'responder' | 'prueba' }> } : null;
+  }
+
+  /** La question demandée (responder) est réussie, ou l'épreuve (prueba) gagnée. */
+  resuelto(m: Mision): Avance {
+    const p = this.paso(m);
+    if (p?.tipo === 'prueba') this.s.cogidos.push(p.npc);
+    return this.avanzar(m);
+  }
+
+  /** Objet ou lieu recherché en ce moment sur cette carte (pour le flair de Totopo). */
+  buscado(): { tipo: 'objeto' | 'lugar'; id: string } | null {
     for (const m of this.quartier.misiones) {
       const p = this.paso(m);
-      if (p?.tipo === 'buscar') return p.objeto;
+      if (p?.tipo === 'buscar') return { tipo: 'objeto', id: p.objeto };
+      if (p?.tipo === 'ir') return { tipo: 'lugar', id: p.lugar };
     }
     return null;
   }
@@ -109,6 +173,14 @@ export class Progress {
   gastarHueso(): boolean {
     if (this.s.huesos <= 0) return false;
     this.s.huesos--;
+    return true;
+  }
+
+  /** Change de carte (en train) : on arrive au point de départ de la nouvelle carte. */
+  viajar(mapa: string): boolean {
+    if (!this.s.abiertos.includes(mapa) || mapa === this.s.mapa) return false;
+    this.s.mapa = mapa;
+    this.s.pos = null;
     return true;
   }
 }

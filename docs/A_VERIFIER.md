@@ -16,3 +16,12 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 - ☐ **Deux missions inventées** : « La cesta de Lola » (indice : *Está a la derecha de la fuente*) et « El plano de Paco » (*Está delante de la puerta de la derecha*). Elles font travailler les prépositions de lieu d'Eval-2 ; trois paniers et trois plans sont posés sur la place, dont un seul de chaque correspond à l'indice.
 - ☐ **Dialogue à choix de Don Manuel** : trois réponses possibles à « ¿Eres nuevo en el barrio? », chacune avec sa réaction. Pas de bonne ou de mauvaise réponse.
 - ☐ **Phrases de Totopo** : en français (c'est l'interface du jeu).
+
+## Étape 2 : le quartier complet
+
+- ☐ **Les villes du jeu sont inventées** : elles évoquent Sevilla, Córdoba et Granada sans reproduire de lieu réel. La calle del Sol, la plaza de los Naranjos, l'avenida del Río sont des noms inventés. La « torre », les « arcos rojos y blancos » de Córdoba et le « vieux pont » évoquent des monuments réels (Giralda, Mezquita, puente romano) **sans les nommer** : à toi de dire si tu veux les nommer, et comment.
+- ☐ **Granada** : ce que dit Lucas le jardinier vient du document « Monumentos » (palacio árabe, reyes musulmanes, Edad Media, mosaicos, Patio de los Leones). Le patio du jeu n'est pas une reproduction du Patio de los Leones.
+- ☐ **Droite et gauche** : les itinéraires suivent le sens de la marche (en descendant la calle del Sol vers le sud, la gare est « a la izquierda »). Deux vrai/faux le font travailler (`sev-vf-izquierda`, `sev-vf-girar-sur`). Vérifie que c'est la convention que tu enseignes.
+- ☐ **70 questions nouvelles** (`sev-…` dans `questions.json`) : lieux de la ville d'après le plan d'Eval-2, itinéraire, prépositions et *estar* pour situer, obligation (*tener que* / *hay que*), comparaison (*más… que*, *mucho*, *poco*, *mientras que*), futur proche (*ir a* + infinitif, tâche finale), monuments. La source « progression » (ta Progression 2026-27) est indiquée quand la notion vient de là sans phrase de tes documents : ces phrases sont les miennes.
+- ☐ **Images des associations** (🏊 🥖 📚 🌳 🏦 🛒 🍽️ 💇 🏫) : emoji choisis par moi.
+- ☐ **Nouveaux habitants** inventés : Hans le touriste, Carmen la taquillera, Rafaela la voisine (Córdoba), Lucas le jardinier (Granada), le Silencio.

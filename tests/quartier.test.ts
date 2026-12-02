@@ -1,43 +1,43 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Bank } from '../src/engine/bank';
-import { canonicalValue, wrongValue } from '../src/engine/questions';
-import { parseQuartier } from '../src/engine/quartier';
+import { LIMITS, orders } from '../src/engine/codigo';
+import { canonicalValue, judgeQuestion, wrongValue } from '../src/engine/questions';
+import { objetoIds } from '../src/engine/quartier';
+import { readQuartier } from '../scripts/valider';
 import { Rng } from '../src/engine/rng';
-import { Grid } from '../src/world/grid';
-
-const DIR = join(import.meta.dirname, '..', 'content', '4e', 'sevilla');
-const read = (f: string) => JSON.parse(readFileSync(join(DIR, f), 'utf8'));
-const raw = () => ({ quartier: read('quartier.json'), questions: read('questions.json'), map: read('mapa.tmj') });
+import { sevilla } from './helpers';
 
 describe('quartier Sevilla', () => {
-  const { data, errors } = parseQuartier(raw());
-  it('le contenu est valide', () => {
-    expect(errors).toEqual([]);
-    expect(data).not.toBeNull();
+  const data = sevilla();
+  it('le contenu est valide (schéma, références, cartes)', () => {
+    expect(readQuartier('4e', 'sevilla').errors).toEqual([]);
   });
-  it('chaque habitant est sur la carte et atteignable depuis le départ', () => {
-    const g = new Grid(data!.map);
-    for (const id of Object.keys(data!.quartier.npcs)) expect(g.pathTo(g.start, g.npcs.get(id)!), id).not.toBeNull();
+  it('au moins 80 questions, et toutes se corrigent juste avec leur bonne réponse', () => {
+    expect(data.questions.length).toBeGreaterThanOrEqual(80);
+    const b = new Bank(data.quartier, data.questions, new Rng('X'));
+    for (const q of data.questions) {
+      const a = b.pickId(q.id)!;
+      expect(judgeQuestion(q, a.mode, canonicalValue(q), { ignoreArticles: false, optionalSubject: true, accents: 'casi' }), q.id).toBe('ok');
+    }
   });
-  it('une référence cassée est signalée', () => {
-    const r = raw();
-    r.questions[0].source = 'inconnue';
-    r.quartier.npcs.florista.pregunta.notions = ['nada'];
-    const { errors } = parseQuartier(r);
-    expect(errors.join('\n')).toMatch(/source inconnue/);
-    expect(errors.join('\n')).toMatch(/notion inconnue « nada »/);
+  it('le quartier tient dans le code de sauvegarde', () => {
+    const o = orders(data.quartier, objetoIds(data));
+    expect(o.mapas.length).toBeLessThanOrEqual(LIMITS.mapas);
+    expect(o.voces.length).toBeLessThanOrEqual(LIMITS.voces);
+    expect(o.misiones.length).toBeLessThanOrEqual(LIMITS.misiones);
+    expect(o.quitados.length).toBeLessThanOrEqual(LIMITS.quitados);
+    expect(o.notions.length).toBeLessThanOrEqual(LIMITS.notions);
+    for (const m of data.quartier.misiones) expect(m.pasos.length).toBeLessThanOrEqual(LIMITS.pasos);
   });
 });
 
 describe('banque de questions', () => {
-  const { data } = parseQuartier(raw());
-  const notions = data!.quartier.notions.map(n => n.id);
+  const data = sevilla();
+  const notions = data.quartier.notions.map(n => n.id);
   it('une question réussie ne revient pas tant qu’il en reste d’autres', () => {
-    const b = new Bank(data!.quartier, data!.questions, new Rng('A'));
+    const b = new Bank(data.quartier, data.questions, new Rng('A'));
     const seen = new Set<string>();
-    for (let i = 0; i < data!.questions.length; i++) {
+    for (let i = 0; i < data.questions.length; i++) {
       const a = b.pick(notions);
       expect(seen.has(a.id), a.id).toBe(false);
       seen.add(a.id);
@@ -45,12 +45,12 @@ describe('banque de questions', () => {
     }
   });
   it('une question ratée revient plus tard, puis disparaît une fois réussie', () => {
-    const b = new Bank(data!.quartier, data!.questions, new Rng('B'));
+    const b = new Bank(data.quartier, data.questions, new Rng('B'));
     const a = b.pick(['monumentos-espana']);
     expect(b.answer(a, wrongValue(b.get(a.id)!, a.options))).toBe('ko');
     expect(b.missed).toContain(a.id);
     let back = null;
-    for (let i = 0; i < 30 && !back; i++) {
+    for (let i = 0; i < 60 && !back; i++) {
       const x = b.pick(['monumentos-espana']);
       if (x.id === a.id) back = x;
       b.answer(x, canonicalValue(b.get(x.id)!));

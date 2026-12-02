@@ -3,7 +3,7 @@
   "nivel": "4e",
   "nombre": "Sevilla",
   "secuencia": "La ciudad, Sevilla",
-  "intro": "Ouaf ! Le Silencio est passé sur cette plaza : les habitants ne trouvent plus leurs mots. Va leur parler : chaque bonne réponse leur rend une voix. Si tu es bloqué, je peux t'aider contre un os 🦴.",
+  "intro": "Ouaf ! Le Silencio est passé sur Séville : les habitants ne trouvent plus leurs mots. Va leur parler : chaque bonne réponse leur rend une voix. Attention aux itinéraires : à droite et à gauche, c'est par rapport à celui qui marche ! Si tu es bloqué, je t'aide contre un os 🦴.",
   "themes": [
     {
       "id": "vocabulario",
@@ -44,6 +44,14 @@
     {
       "id": "monumentos-espana",
       "label": "Monuments et symboles d'Espagne"
+    },
+    {
+      "id": "ciudad-vocabulario",
+      "label": "Les lieux de la ville"
+    },
+    {
+      "id": "futuro-proximo",
+      "label": "Futur proche : ir a + infinitif"
     }
   ],
   "sources": [
@@ -61,6 +69,11 @@
       "id": "criterios-oral",
       "title": "Critères de la tâche finale « En mi ciudad... »",
       "file": "sources/Crit_res_oral_4e_Ciudad.pdf"
+    },
+    {
+      "id": "progression",
+      "title": "Progression 2026-27 (4e, séquence La ciudad, Sevilla)",
+      "file": "sources/Progression_2026-27.docx"
     }
   ],
   "npcs": {
@@ -164,6 +177,89 @@
         "es": "¡Muy bien! Hay que practicar mucho, ¿verdad?",
         "fr": "Très bien ! Il faut beaucoup pratiquer, n'est-ce pas ?"
       }
+    },
+    "turista": {
+      "nombre": "Hans, el turista",
+      "sprite": "turista",
+      "dialogo": [
+        {
+          "es": "¡Hola! Soy turista. Es mi primer día en Sevilla.",
+          "fr": "Salut ! Je suis touriste. C'est mon premier jour à Séville."
+        }
+      ]
+    },
+    "taquillera": {
+      "nombre": "Carmen, la taquillera",
+      "sprite": "taquillera",
+      "dialogo": [
+        {
+          "es": "¡Socorro! El Silencio está delante de la puerta de la estación. No puedo vender billetes.",
+          "fr": "Au secours ! Le Silencio est devant la porte de la gare. Je ne peux pas vendre de billets."
+        },
+        {
+          "es": "Hay que hablar con él… pero cuidado: hace preguntas muy difíciles.",
+          "fr": "Il faut lui parler… mais attention : il pose des questions très difficiles."
+        }
+      ]
+    },
+    "silencio-estacion": {
+      "nombre": "El Silencio",
+      "sprite": "silencio",
+      "dialogo": [
+        {
+          "es": "Shhh…",
+          "fr": "Chut…"
+        }
+      ]
+    },
+    "vecina": {
+      "nombre": "Rafaela, la vecina",
+      "sprite": "vecina",
+      "mapa": "cordoba",
+      "dialogo": [
+        {
+          "es": "¡Bienvenido a Córdoba! Vivo aquí, en este patio con flores.",
+          "fr": "Bienvenue à Cordoue ! J'habite ici, dans ce patio fleuri."
+        },
+        {
+          "es": "Quiero enseñarte mi ciudad, pero el Silencio me quita las palabras…",
+          "fr": "Je veux te montrer ma ville, mais le Silencio me vole les mots…"
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "preposiciones-lugar",
+          "ciudad-vocabulario"
+        ]
+      },
+      "gracias": {
+        "es": "¡Ya puedo hablar! Vamos a pasear por Córdoba.",
+        "fr": "Je peux parler ! Allons nous promener dans Cordoue."
+      }
+    },
+    "jardinero": {
+      "nombre": "Lucas, el jardinero",
+      "sprite": "jardinero",
+      "mapa": "granada",
+      "dialogo": [
+        {
+          "es": "Buenas tardes. Trabajo en los jardines de este palacio.",
+          "fr": "Bonjour. Je travaille dans les jardins de ce palais."
+        },
+        {
+          "es": "Es un palacio árabe. Los reyes musulmanes vivieron aquí durante la Edad Media.",
+          "fr": "C'est un palais arabe. Les rois musulmans ont vécu ici au Moyen Âge."
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "monumentos-espana"
+        ]
+      },
+      "gracias": {
+        "es": "¡Muy bien! Conoces bien los monumentos de España.",
+        "fr": "Très bien ! Tu connais bien les monuments d'Espagne."
+      }
     }
   },
   "misiones": [
@@ -224,6 +320,175 @@
       "premio": {
         "huesos": 2
       }
+    },
+    {
+      "id": "torre",
+      "titulo": "Paseo hasta la torre",
+      "tras": "plano",
+      "pasos": [
+        {
+          "tipo": "ir",
+          "lugar": "pie-torre",
+          "pista": {
+            "es": "¿Quieres ver la torre? Toma la calle del Sol y sigue todo recto hasta el río. Allí, gira a la derecha y camina por la orilla hasta el puente. Cruza el puente: la torre está enfrente.",
+            "fr": "Tu veux voir la tour ? Prends la calle del Sol et continue tout droit jusqu'au fleuve. Là, tourne à droite et marche sur la rive jusqu'au pont. Traverse le pont : la tour est en face."
+          },
+          "llegada": {
+            "es": "¡Qué alta es la torre! Desde aquí, ves todo el río.",
+            "fr": "Comme la tour est haute ! D'ici, tu vois tout le fleuve."
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 2
+      }
+    },
+    {
+      "id": "turista",
+      "titulo": "Un turista perdido",
+      "pasos": [
+        {
+          "tipo": "responder",
+          "npc": "turista",
+          "texto": {
+            "es": "Perdona, ¿cómo voy a la estación? Sé que está al final de la calle del Sol, a la izquierda… pero no sé decirlo en español.",
+            "fr": "Pardon, comment je vais à la gare ? Je sais qu'elle est au bout de la calle del Sol, à gauche… mais je ne sais pas le dire en espagnol."
+          },
+          "pregunta": "sev-dar-itinerario",
+          "gracias": {
+            "es": "¡Muchas gracias! Ahora sé ir a la estación.",
+            "fr": "Merci beaucoup ! Maintenant, je sais aller à la gare."
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 1
+      }
+    },
+    {
+      "id": "tren",
+      "titulo": "El tren de Andalucía",
+      "pasos": [
+        {
+          "tipo": "prueba",
+          "npc": "silencio-estacion",
+          "texto": {
+            "es": "Shhh… Aquí no se habla. Si quieres pasar, contesta a mis preguntas.",
+            "fr": "Chut… Ici, on ne parle pas. Si tu veux passer, réponds à mes questions."
+          },
+          "notions": [
+            "itinerario",
+            "preposiciones-lugar",
+            "obligacion",
+            "comparacion",
+            "ciudad-vocabulario"
+          ],
+          "preguntas": 5,
+          "aciertos": 4,
+          "victoria": {
+            "es": "¡Nooo! Tus palabras son demasiado fuertes…",
+            "fr": "Nooon ! Tes mots sont trop forts…"
+          }
+        },
+        {
+          "tipo": "responder",
+          "npc": "taquillera",
+          "texto": {
+            "es": "¡Gracias! El Silencio se ha ido. Ya puedo vender billetes. ¿Qué vas a hacer en Granada?",
+            "fr": "Merci ! Le Silencio est parti. Je peux vendre des billets. Qu'est-ce que tu vas faire à Grenade ?"
+          },
+          "pregunta": "sev-voy-a-visitar",
+          "gracias": {
+            "es": "¡Buen viaje! Tu billete sirve para Córdoba y Granada. La estación está detrás de mí.",
+            "fr": "Bon voyage ! Ton billet est valable pour Cordoue et Grenade. La gare est derrière moi."
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 2,
+        "abre": [
+          "cordoba",
+          "granada"
+        ]
+      }
+    },
+    {
+      "id": "cordoba",
+      "titulo": "Un paseo por Córdoba",
+      "tras": "tren",
+      "pasos": [
+        {
+          "tipo": "hablar",
+          "npc": "vecina"
+        },
+        {
+          "tipo": "ir",
+          "lugar": "delante-arcos",
+          "pista": {
+            "es": "Primero, los arcos: están enfrente del patio, al otro lado de la calle del Puente.",
+            "fr": "D'abord, les arcs : ils sont en face du patio, de l'autre côté de la calle del Puente."
+          },
+          "llegada": {
+            "es": "¡Mira qué arcos tan bonitos: rojos y blancos!",
+            "fr": "Regarde ces jolis arcs : rouges et blancs !"
+          }
+        },
+        {
+          "tipo": "ir",
+          "lugar": "puente-viejo",
+          "pista": {
+            "es": "Ahora, baja por la calle del Puente hasta el río: el puente está al final de la calle.",
+            "fr": "Maintenant, descends la calle del Puente jusqu'au fleuve : le pont est au bout de la rue."
+          },
+          "llegada": {
+            "es": "Este puente es muy antiguo. ¡Gracias por el paseo!",
+            "fr": "Ce pont est très ancien. Merci pour la promenade !"
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 2
+      }
+    },
+    {
+      "id": "granada",
+      "titulo": "Los jardines del palacio",
+      "tras": "tren",
+      "pasos": [
+        {
+          "tipo": "hablar",
+          "npc": "jardinero"
+        },
+        {
+          "tipo": "ir",
+          "lugar": "patio-mosaicos",
+          "pista": {
+            "es": "El patio más bonito está al fondo de los jardines, a la derecha. Tiene mosaicos y una fuente, como el Patio de los Leones.",
+            "fr": "Le plus beau patio est au fond des jardins, à droite. Il a des mosaïques et une fontaine, comme le patio des Lions."
+          },
+          "llegada": {
+            "es": "¡Qué bonitos son los mosaicos y la fuente! Es un lugar mágico.",
+            "fr": "Comme les mosaïques et la fontaine sont belles ! C'est un lieu magique."
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 2
+      }
+    }
+  ],
+  "mapas": [
+    {
+      "id": "sevilla",
+      "nombre": "Sevilla"
+    },
+    {
+      "id": "cordoba",
+      "nombre": "Córdoba"
+    },
+    {
+      "id": "granada",
+      "nombre": "Granada"
     }
   ]
 }

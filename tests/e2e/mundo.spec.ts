@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { advance, answer, position, start, walkTo } from './helpers';
+import { advance, answer, position, start, walkOnto, walkTo } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('./');
@@ -25,7 +25,7 @@ test('mission complète : rendre sa voix à Lola, trouver le bon panier, le lui 
   await page.locator('.dialogo-mundo').getByRole('button', { name: 'Continuer' }).click();
   const said = await advance(page);
   expect(said.join(' ')).toContain('a la derecha de la fuente');
-  await expect(page.locator('.voces')).toContainText('1/3');
+  await expect(page.locator('.voces')).toContainText('1/5');
   await expect(page.locator('.huesos')).toContainText('4');
   // le journal montre l'indice
   await page.getByRole('button', { name: /Misiones/ }).click();
@@ -50,7 +50,7 @@ test('mission complète : rendre sa voix à Lola, trouver le bon panier, le lui 
   const pos = await position(page);
   await page.reload();
   await expect(page.locator('.huesos')).toContainText('6');
-  await expect(page.locator('.voces')).toContainText('1/3');
+  await expect(page.locator('.voces')).toContainText('1/5');
   expect(await position(page)).toEqual(pos);
   await page.getByRole('button', { name: /Misiones/ }).click();
   await expect(page.locator('.misiones .hecha')).toContainText('La cesta de Lola');
@@ -79,7 +79,7 @@ test('Totopo aide contre un os ; une erreur crée une alma pendiente, gardée ap
   if (mode === 'qcm') await expect(dlg.locator('.op.out')).toHaveCount(2);
   await answer(page, true);
   await dlg.getByRole('button', { name: 'Continuer' }).click();
-  await expect(page.locator('.voces')).toContainText('0/3');
+  await expect(page.locator('.voces')).toContainText('0/5');
   await expect(page.locator('.almas')).toContainText('1');
   await page.reload();
   await expect(page.locator('.almas')).toContainText('1');
@@ -93,4 +93,78 @@ test('les flèches ne servent plus à marcher quand un dialogue est ouvert', asy
   await page.keyboard.press('ArrowDown');
   await page.waitForTimeout(300);
   expect(await position(page)).toEqual(pos);
+});
+
+/** Répond juste à toutes les questions de la conversation en cours (épreuve comprise), jusqu'à la fin. */
+async function talkThrough(page: import('@playwright/test').Page) {
+  for (let k = 0; k < 12; k++) {
+    await advance(page);
+    if (!(await page.locator('.dialogo-mundo .qa[data-qid]').count())) return;
+    await answer(page);
+    await page.locator('.dialogo-mundo').getByRole('button', { name: 'Continuer' }).click();
+  }
+}
+
+test('le train : vaincre le Silencio, répondre à Carmen, partir à Granada et y suivre un itinéraire', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await start(page);
+  // la gare est fermée tant que le Silencio est là
+  await walkTo(page, 'taquillera');
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialogo-mundo .replica')).toContainText('El Silencio está delante de la puerta');
+  await advance(page);
+  await walkTo(page, 'silencio-estacion');
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialogo-mundo')).toContainText('Aquí no se habla');
+  await talkThrough(page);
+  await walkTo(page, 'taquillera', ['silencio-estacion']);
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialogo-mundo .replica')).toContainText('¿Qué vas a hacer en Granada?');
+  await talkThrough(page);
+  // la gare s'ouvre
+  await walkTo(page, 'estacion-sevilla', ['silencio-estacion']);
+  await page.keyboard.press('Space');
+  await page.getByRole('dialog', { name: /Estación de Sevilla/ }).getByRole('button', { name: 'Granada' }).click();
+  await expect(page.locator('.lienzo')).toHaveAttribute('data-mapa', 'granada');
+  await expect(page.locator('.lugar')).toContainText('Granada');
+  // on arrive au départ de la nouvelle carte, devant la gare
+  await expect(page.locator('.lienzo')).toHaveAttribute('data-pos', /^2,3,/);
+  // à Granada : le jardinier, puis le patio des mosaïques
+  await walkTo(page, 'jardinero');
+  await page.keyboard.press('Space');
+  await talkThrough(page);
+  await walkOnto(page, 'patio-mosaicos');
+  await expect(page.locator('.dialogo-mundo .replica')).toContainText('mosaicos');
+  await expect(page.locator('.zona')).toContainText('patio de los mosaicos');
+  await advance(page);
+  // rechargement : on est toujours à Granada
+  await page.reload();
+  await expect(page.locator('.lienzo')).toHaveAttribute('data-mapa', 'granada');
+  expect(errors).toEqual([]);
+});
+
+test('code de sauvegarde : continuer sur un autre profil, et le professeur le lit', async ({ page }) => {
+  await start(page, 'Ana');
+  await walkTo(page, 'florista');
+  await page.keyboard.press('Space');
+  await talkThrough(page);
+  await expect(page.locator('.voces')).toContainText('1/');
+  await page.getByRole('button', { name: /Options/ }).click();
+  const code = (await page.locator('.codigo').textContent())!.trim();
+  await page.getByRole('button', { name: 'Changer de profil' }).click();
+  // un autre élève (ou un autre appareil) reprend avec le code
+  await start(page, 'Ana-2');
+  await expect(page.locator('.voces')).toContainText('0/');
+  await page.getByRole('button', { name: /Options/ }).click();
+  await page.fill('#codigo-in', code);
+  page.once('dialog', d => d.accept());
+  await page.getByRole('button', { name: 'Reprendre' }).click();
+  await expect(page.locator('.voces')).toContainText('1/');
+  // espace professeur
+  await page.goto('./#prof');
+  await page.fill('#codes', `Ana ${code}\nHugo ZZZZZ-ZZZZZ-ZZZZZ-ZZZZZ-ZZ`);
+  await expect(page.locator('table')).toContainText('Ana');
+  await expect(page.locator('table')).toContainText('1/5');
+  await expect(page.locator('tr.error')).toContainText('faute de recopie');
 });

@@ -16,7 +16,13 @@ export class Grid {
   readonly npcs: Map<string, Cell>;
   /** Objets posés sur la carte (paniers, plans…) ; « tesela » = leur dessin dans le jeu de tuiles. */
   readonly objetos: Map<string, Cell & { tesela: string }>;
-  /** Objets ramassés : ils ne bloquent plus. */
+  /** Lieux à atteindre (itinéraires), invisibles. */
+  readonly lugares: Map<string, Cell>;
+  /** Gares : on y prend le train vers une autre carte. */
+  readonly estaciones: Map<string, Cell>;
+  /** Zones nommées (rues, places) : leur nom s'affiche quand on y marche. */
+  readonly zonas: { name: string; x: number; y: number; w: number; h: number }[];
+  /** Objets ramassés et habitants partis (le Silencio vaincu) : ils ne bloquent plus. */
   readonly gone = new Set<string>();
 
   constructor(map: TiledMap) {
@@ -32,13 +38,26 @@ export class Grid {
     this.start = cell(objs.find(o => o.type === 'inicio') ?? { x: 0, y: 0 });
     this.npcs = new Map(objs.filter(o => o.type === 'npc').map(o => [o.name, cell(o)]));
     this.objetos = new Map(objs.filter(o => o.type === 'objeto').map(o => [o.name, { ...cell(o), tesela: String(o.properties?.find(p => p.name === 'tesela')?.value ?? '') }]));
+    this.lugares = new Map(objs.filter(o => o.type === 'lugar').map(o => [o.name, cell(o)]));
+    this.estaciones = new Map(objs.filter(o => o.type === 'estacion').map(o => [o.name, cell(o)]));
+    this.zonas = objs.filter(o => o.type === 'zona').map(o => ({ name: o.name, ...cell(o), w: Math.round((o.width ?? 16) / 16), h: Math.round((o.height ?? 16) / 16) }));
   }
 
-  /** Ce qui occupe une case : un habitant, un objet, ou rien. */
-  thingAt(x: number, y: number): { kind: 'npc' | 'objeto'; id: string } | null {
-    for (const [id, c] of this.npcs) if (c.x === x && c.y === y) return { kind: 'npc', id };
+  /** Ce qui occupe une case : un habitant, un objet, une gare, ou rien. */
+  thingAt(x: number, y: number): { kind: 'npc' | 'objeto' | 'estacion'; id: string } | null {
+    for (const [id, c] of this.npcs) if (c.x === x && c.y === y && !this.gone.has(id)) return { kind: 'npc', id };
     for (const [id, c] of this.objetos) if (c.x === x && c.y === y && !this.gone.has(id)) return { kind: 'objeto', id };
+    for (const [id, c] of this.estaciones) if (c.x === x && c.y === y) return { kind: 'estacion', id };
     return null;
+  }
+
+  lugarAt(x: number, y: number): string | null {
+    for (const [id, c] of this.lugares) if (c.x === x && c.y === y) return id;
+    return null;
+  }
+
+  zonaAt(x: number, y: number): string | null {
+    return this.zonas.find(z => x >= z.x && x < z.x + z.w && y >= z.y && y < z.y + z.h)?.name ?? null;
   }
 
   free(x: number, y: number): boolean {
