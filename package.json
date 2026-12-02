@@ -1,0 +1,33 @@
+{
+  "name": "mapa-de-las-voces",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run valider && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "valider": "tsx scripts/valider.ts",
+    "graficos": "python3 scripts/dibujar.py",
+    "test:e2e": "npm run build && playwright test --trace off"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "@fontsource/opendyslexic": "^5.3.0",
+    "@fontsource/pixelify-sans": "^5.3.0",
+    "@fontsource/sancreek": "^5.3.0",
+    "phaser": "^4.2.1",
+    "preact": "^11.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

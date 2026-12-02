@@ -1,0 +1,47 @@
+/* =========================================================
+   Le monde : la carte Phaser au centre, l'interface HTML par-dessus.
+   ========================================================= */
+.mundo { max-width: 980px; margin: 0 auto; padding-top: 10px; gap: 10px; }
+.barra { display: flex; align-items: center; gap: 12px; min-height: 46px; }
+.barra .lugar { font-family: var(--display); font-size: 1.4rem; color: var(--cempa); }
+.barra .lugar small { font-family: var(--body); font-size: .9rem; color: var(--texto-2); }
+.barra .voces { margin-left: auto; margin-right: 56px; background: var(--noche-2); border-radius: 99px; padding: 4px 12px; font-weight: 700; }
+
+/* la carte garde ses pixels nets et tient dans l'écran */
+.lienzo { width: 100%; aspect-ratio: 320 / 208; max-height: calc(100vh - 200px); border: 4px solid var(--noche-3); border-radius: 10px; overflow: hidden; background: var(--noche); }
+.lienzo canvas { image-rendering: pixelated; display: block; }
+
+/* croix tactile */
+.mando { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cruz { display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 44px); gap: 4px; touch-action: none; }
+.cruz button { border: 2px solid var(--noche-3); border-radius: 10px; background: var(--noche-2); font-size: 1.1rem; touch-action: none; user-select: none; }
+.cruz button:disabled { opacity: .4; }
+.pad-arriba { grid-area: 1 / 2; } .pad-izquierda { grid-area: 2 / 1; } .pad-derecha { grid-area: 2 / 3; } .pad-abajo { grid-area: 3 / 2; }
+.hablar { padding: 14px 26px; }
+/* à la souris et au clavier (PC), la croix est inutile : seul « Parler » reste, à droite */
+@media (hover: hover) and (pointer: fine) {
+  .cruz { display: none; }
+  .mando { justify-content: flex-end; }
+  .hablar { padding: 8px 18px; }
+}
+
+/* fenêtres de dialogue, de question et d'options : en bas de l'écran, la carte reste visible */
+.panel {
+  /* centré sans transform : l'animation d'entrée utilise déjà transform */
+  position: fixed; z-index: 40; left: 0; right: 0; margin: 0 auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: min(760px, calc(100% - 24px)); max-height: 70vh; overflow: auto;
+  background: var(--noche-2); border: 3px solid var(--cempa); border-radius: var(--r); padding: 14px 18px;
+  display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); animation: entra .25s both;
+}
+.panel h2 { font-size: 1.3rem; }
+.replica { font-size: clamp(1.1rem, 3.4vw, 1.35rem); font-weight: 700; line-height: 1.35; }
+.traduccion { color: var(--texto-2); border-left: 4px solid var(--turquesa); padding-left: 10px; }
+.panel .quiz { padding: 0; background: transparent; }
+.check { display: flex; gap: 10px; align-items: center; }
+.check input { width: 20px; height: 20px; accent-color: var(--cempa); }
+.btn-opciones { position: fixed; z-index: 60; top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); }
+
+@media (max-width: 640px) {
+  .lienzo { max-height: 52vh; }
+  .panel { max-height: 62vh; padding: 12px; }
+}

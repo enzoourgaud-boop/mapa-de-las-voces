@@ -1,0 +1,423 @@
+[
+  {
+    "id": "sev-todo-recto",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 1,
+    "prompt": "Marta y Felipe van ___ recto.",
+    "answer": "todo",
+    "accept": [],
+    "distractors": [
+      "muy",
+      "mucho",
+      "más"
+    ],
+    "writable": true,
+    "translation": "Marta et Felipe vont tout droit.",
+    "explanation": "« Ir todo recto » = aller tout droit.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-izquierda",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 1,
+    "label": "à gauche",
+    "prompt": "Toman la calle Velasco a la ___.",
+    "answer": "izquierda",
+    "accept": [],
+    "distractors": [
+      "derecha",
+      "recta",
+      "cerca"
+    ],
+    "writable": true,
+    "translation": "Ils prennent la rue Velasco à gauche.",
+    "explanation": "a la izquierda = à gauche ; a la derecha = à droite.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-derecha",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 1,
+    "label": "à droite",
+    "prompt": "Su tienda preferida está a la ___.",
+    "answer": "derecha",
+    "accept": [],
+    "distractors": [
+      "izquierda",
+      "recta",
+      "lejos"
+    ],
+    "writable": true,
+    "translation": "Son magasin préféré est à droite.",
+    "explanation": "a la derecha = à droite ; a la izquierda = à gauche.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-cruzan",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 2,
+    "label": "traverser, au présent",
+    "prompt": "Marta y Felipe (cruzar) ___ la calle Picasso.",
+    "answer": "cruzan",
+    "accept": [],
+    "distractors": [
+      "cruza",
+      "cruzamos",
+      "cruzáis"
+    ],
+    "writable": true,
+    "translation": "Marta et Felipe traversent la rue Picasso.",
+    "explanation": "Marta y Felipe = ellos → cruzan.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-orden-itinerario",
+    "type": "ordre",
+    "theme": "gramatica",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 2,
+    "label": "Remets l'itinéraire dans l'ordre",
+    "prompt": "Ils vont tout droit et prennent la rue Velasco à gauche.",
+    "promptLang": "fr",
+    "answer": "Van todo recto y toman la calle Velasco a la izquierda",
+    "accept": [],
+    "tokens": [
+      "Van",
+      "todo recto",
+      "y toman",
+      "la calle Velasco",
+      "a la izquierda"
+    ],
+    "extra": [
+      "a la derecha"
+    ],
+    "translation": "",
+    "explanation": "Van todo recto y toman la calle Velasco a la izquierda.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-al-lado",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "preposiciones-lugar"
+    ],
+    "level": 1,
+    "label": "Que veut dire « al lado de » ?",
+    "prompt": "La casa de Marta está al lado de la biblioteca.",
+    "answer": "à côté de",
+    "answerLang": "fr",
+    "accept": [],
+    "distractors": [
+      "en face de",
+      "devant",
+      "loin de"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "al lado de = à côté de.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-enfrente",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "preposiciones-lugar"
+    ],
+    "level": 1,
+    "label": "Que veut dire « enfrente de » ?",
+    "prompt": "El supermercado está enfrente del parque.",
+    "answer": "en face de",
+    "answerLang": "fr",
+    "accept": [],
+    "distractors": [
+      "à côté de",
+      "derrière",
+      "loin de"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "enfrente de = en face de (enfrente de + el = enfrente del).",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-delante",
+    "type": "qcm",
+    "theme": "vocabulario",
+    "notions": [
+      "preposiciones-lugar"
+    ],
+    "level": 1,
+    "label": "devant",
+    "prompt": "Marta y Felipe están ___ de la biblioteca.",
+    "answer": "delante",
+    "accept": [],
+    "distractors": [
+      "enfrente",
+      "al lado",
+      "cerca"
+    ],
+    "writable": true,
+    "translation": "Marta et Felipe sont devant la bibliothèque.",
+    "explanation": "delante de = devant.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-hay-que",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "obligacion"
+    ],
+    "level": 2,
+    "label": "il faut (obligation impersonnelle)",
+    "prompt": "Cuando es falso, ___ corregir.",
+    "answer": "hay que",
+    "accept": [],
+    "distractors": [
+      "tengo que",
+      "tienes que",
+      "está que"
+    ],
+    "writable": true,
+    "translation": "Quand c'est faux, il faut corriger.",
+    "explanation": "Obligation impersonnelle (« il faut ») : hay que + infinitif.",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-tienes-que",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "obligacion"
+    ],
+    "level": 2,
+    "label": "tu dois (obligation personnelle)",
+    "prompt": "Para ir al parque, ___ tomar la avenida del Príncipe.",
+    "answer": "tienes que",
+    "accept": [],
+    "distractors": [
+      "hay que",
+      "tengo que",
+      "tiene"
+    ],
+    "writable": true,
+    "translation": "Pour aller au parc, tu dois prendre l'avenue du Príncipe.",
+    "explanation": "Obligation personnelle : tener que + infinitif (tú → tienes que).",
+    "source": "eval-2"
+  },
+  {
+    "id": "sev-mientras-que",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "comparacion"
+    ],
+    "level": 2,
+    "label": "alors que",
+    "prompt": "Mi ciudad es pequeña, ___ mi ciudad ideal es grande.",
+    "answer": "mientras que",
+    "accept": [],
+    "distractors": [
+      "porque",
+      "también",
+      "entonces"
+    ],
+    "writable": true,
+    "translation": "Ma ville est petite, alors que ma ville idéale est grande.",
+    "explanation": "« mientras que » oppose deux idées : alors que.",
+    "source": "criterios-oral"
+  },
+  {
+    "id": "sev-muy",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "comparacion"
+    ],
+    "level": 1,
+    "label": "très",
+    "prompt": "La Alhambra es ___ bonita.",
+    "answer": "muy",
+    "accept": [],
+    "distractors": [
+      "mucho",
+      "muchos",
+      "más"
+    ],
+    "writable": true,
+    "translation": "L'Alhambra est très belle.",
+    "explanation": "muy + adjectif (muy bonita) ; mucho + nom ou verbe.",
+    "source": "criterios-oral"
+  },
+  {
+    "id": "sev-muchos",
+    "type": "qcm",
+    "theme": "gramatica",
+    "notions": [
+      "comparacion"
+    ],
+    "level": 2,
+    "label": "beaucoup de",
+    "prompt": "En mi ciudad ideal hay ___ parques.",
+    "answer": "muchos",
+    "accept": [],
+    "distractors": [
+      "muy",
+      "mucho",
+      "más"
+    ],
+    "writable": true,
+    "translation": "Dans ma ville idéale, il y a beaucoup de parcs.",
+    "explanation": "mucho s'accorde avec le nom : muchos parques, muchas calles.",
+    "source": "criterios-oral"
+  },
+  {
+    "id": "sev-alhambra-donde",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 1,
+    "prompt": "¿En qué ciudad está la Alhambra?",
+    "answer": "En Granada",
+    "accept": [],
+    "distractors": [
+      "En Sevilla",
+      "En Madrid",
+      "En Barcelona"
+    ],
+    "writable": false,
+    "translation": "Dans quelle ville se trouve l'Alhambra ?",
+    "explanation": "La Alhambra está en una colina con vistas a Granada.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-alhambra-que",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 1,
+    "prompt": "¿Qué es la Alhambra?",
+    "answer": "Un palacio árabe",
+    "accept": [],
+    "distractors": [
+      "Un museo moderno",
+      "Un faro romano",
+      "Un parque de Gaudí"
+    ],
+    "writable": false,
+    "translation": "Qu'est-ce que l'Alhambra ?",
+    "explanation": "La Alhambra es un palacio árabe espectacular.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-alhambra-patio",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 2,
+    "prompt": "¿Cuál es el patio más famoso de la Alhambra?",
+    "answer": "El Patio de los Leones",
+    "accept": [],
+    "distractors": [
+      "El Patio de las Naranjas",
+      "El Patio de los Reyes",
+      "El Patio de las Flores"
+    ],
+    "writable": false,
+    "translation": "Quel est le patio le plus célèbre de l'Alhambra ?",
+    "explanation": "El Patio de los Leones es el más famoso.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-oso-madrid",
+    "type": "qcm",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 1,
+    "prompt": "¿Qué estatua es el símbolo de Madrid?",
+    "answer": "El Oso y el Madroño",
+    "accept": [],
+    "distractors": [
+      "La Estatua de Hércules",
+      "El dragón del Parque Güell",
+      "El Patio de los Leones"
+    ],
+    "writable": false,
+    "translation": "Quelle statue est le symbole de Madrid ?",
+    "explanation": "En la Puerta del Sol, el Oso y el Madroño es el símbolo de Madrid.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-vf-guggenheim",
+    "type": "vrai-faux",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 1,
+    "label": "¿Verdadero o falso?",
+    "prompt": "El Museo Guggenheim está en Bilbao.",
+    "answer": "verdadero",
+    "translation": "Le musée Guggenheim est à Bilbao.",
+    "explanation": "Verdadero : el Museo Guggenheim transformó la ciudad de Bilbao.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-vf-hercules",
+    "type": "vrai-faux",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 2,
+    "label": "¿Verdadero o falso?",
+    "prompt": "La Torre de Hércules es el faro romano más antiguo del mundo.",
+    "answer": "verdadero",
+    "translation": "La tour d'Hercule est le plus ancien phare romain du monde.",
+    "explanation": "Verdadero : está en A Coruña y tiene más de 1.900 años.",
+    "source": "monumentos"
+  },
+  {
+    "id": "sev-vf-calatrava",
+    "type": "vrai-faux",
+    "theme": "cultura",
+    "notions": [
+      "monumentos-espana"
+    ],
+    "level": 2,
+    "label": "¿Verdadero o falso?",
+    "prompt": "Antoni Gaudí diseñó la Ciudad de las Artes y las Ciencias.",
+    "answer": "falso",
+    "translation": "Antoni Gaudí a conçu la Cité des arts et des sciences.",
+    "explanation": "Falso : la diseñó Santiago Calatrava. Gaudí diseñó el Parque Güell.",
+    "source": "monumentos"
+  }
+]

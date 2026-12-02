@@ -1,0 +1,66 @@
+/** La carte vue comme une grille : cases bloquées, habitants, chemin le plus court. Sans Phaser : testable. */
+import type { TiledMap } from '../engine/quartier';
+
+export type Dir = 'abajo' | 'izquierda' | 'derecha' | 'arriba';
+export const STEP: Record<Dir, [number, number]> = { abajo: [0, 1], izquierda: [-1, 0], derecha: [1, 0], arriba: [0, -1] };
+export interface Cell {
+  x: number;
+  y: number;
+}
+
+export class Grid {
+  readonly w: number;
+  readonly h: number;
+  private blocked: boolean[];
+  readonly start: Cell;
+  readonly npcs: Map<string, Cell>;
+
+  constructor(map: TiledMap) {
+    this.w = map.width;
+    this.h = map.height;
+    // une tuile bloque si son type porte la propriété « bloquea » dans Tiled
+    const solid = new Set<number>();
+    for (const ts of map.tilesets) for (const t of ts.tiles ?? []) if (t.properties?.some(p => p.name === 'bloquea' && p.value === true)) solid.add(ts.firstgid + t.id);
+    this.blocked = Array(this.w * this.h).fill(false);
+    for (const l of map.layers) if (l.type === 'tilelayer') l.data.forEach((g, i) => solid.has(g) && (this.blocked[i] = true));
+    const objs = map.layers.flatMap(l => (l.type === 'objectgroup' ? l.objects : []));
+    const cell = (o: { x: number; y: number }) => ({ x: Math.round(o.x / 16), y: Math.round(o.y / 16) });
+    this.start = cell(objs.find(o => o.type === 'inicio') ?? { x: 0, y: 0 });
+    this.npcs = new Map(objs.filter(o => o.type === 'npc').map(o => [o.name, cell(o)]));
+  }
+
+  npcAt(x: number, y: number): string | null {
+    for (const [id, c] of this.npcs) if (c.x === x && c.y === y) return id;
+    return null;
+  }
+
+  free(x: number, y: number): boolean {
+    return x >= 0 && y >= 0 && x < this.w && y < this.h && !this.blocked[y * this.w + x] && !this.npcAt(x, y);
+  }
+
+  /** Directions pour aller de a jusqu'à une case libre voisine de b, tourné vers b (null si impossible). */
+  pathTo(a: Cell, b: Cell): Dir[] | null {
+    const key = (c: Cell) => c.y * this.w + c.x;
+    const prev = new Map<number, [number, Dir]>();
+    const q: Cell[] = [a];
+    const seen = new Set([key(a)]);
+    const dirs = Object.keys(STEP) as Dir[];
+    while (q.length) {
+      const c = q.shift()!;
+      for (const d of dirs) {
+        const [dx, dy] = STEP[d];
+        if (c.x + dx === b.x && c.y + dy === b.y) {
+          const out: Dir[] = [d];
+          for (let k = key(c); prev.has(k); k = prev.get(k)![0]) out.unshift(prev.get(k)![1]);
+          return out;
+        }
+        const n = { x: c.x + dx, y: c.y + dy };
+        if (!this.free(n.x, n.y) || seen.has(key(n))) continue;
+        seen.add(key(n));
+        prev.set(key(n), [key(c), d]);
+        q.push(n);
+      }
+    }
+    return null;
+  }
+}

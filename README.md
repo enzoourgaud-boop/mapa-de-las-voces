@@ -1,2 +1,53 @@
-# mapa-de-las-voces
-Jeu d'exploration en espagnol, de la 5e à la terminale
+# El Mapa de las Voces
+
+Jeu d'exploration pour apprendre l'espagnol, de la 5e à la terminale. L'élève se promène dans un monde en 2D, parle aux habitants et leur rend leur voix en répondant en espagnol. Totopo, son xoloitzcuintle, l'accompagne.
+
+Projet en construction : le document de conception est dans [`docs/CONCEPTION.md`](docs/CONCEPTION.md).
+
+## Où en est le projet
+
+| Étape | Contenu | État |
+|---|---|---|
+| **0** | base technique : une plaza de test, l'élève marche, parle à 3 habitants, répond à des questions tirées de la séquence Sevilla | **faite** |
+| 1 | dialogues plus riches, quêtes, Totopo qui aide, sauvegarde, almas pendientes | à faire |
+| 2 | le quartier Sevilla complet (itinéraires à travers Sevilla, Córdoba, Granada), épreuves | à faire |
+| 3 | test en classe | — |
+
+## Jouer
+
+- **Se déplacer** : flèches, ou Z Q S D, ou W A S D ; sur tablette et téléphone, la croix à l'écran.
+- **Parler** : Espace ou Entrée face à un habitant, ou le bouton « Parler ».
+- **Traduire** : dans un dialogue, le bouton 🐾 affiche la traduction française.
+- **Options** (⚙️) : police adaptée à la dyslexie, animations réduites.
+
+Rien n'est envoyé sur Internet : aucun compte, aucune donnée personnelle. La progression est gardée dans le navigateur de l'appareil.
+
+## Le contenu : où le modifier
+
+Chaque quartier est un dossier `content/<niveau>/<quartier>/` :
+
+| Fichier | Ce qu'il contient |
+|---|---|
+| `quartier.json` | nom, notions, sources, habitants et leurs répliques (espagnol + traduction) |
+| `questions.json` | les questions, au même format que le jeu El Camino de Cempasúchil |
+| `mapa.tmj` | la carte, à ouvrir avec **Tiled** (logiciel gratuit, mapeditor.org) |
+
+Après une modification, `npm run valider` vérifie que tout est cohérent : références, habitants présents sur la carte, tous atteignables.
+
+Les documents de cours ne sont jamais publiés : leur texte est transcrit dans [`sources/contenu-sequence.md`](sources/contenu-sequence.md). Ce qui ne vient pas d'eux est listé dans [`docs/A_VERIFIER.md`](docs/A_VERIFIER.md).
+
+## Graphismes
+
+Tout est dessiné pour le jeu, pixel par pixel, par le script `scripts/dibujar.py` (`npm run graficos`) : aucune image extérieure, aucun personnage de film.
+
+## Pour le développement
+
+| Commande | Rôle |
+|---|---|
+| `npm install` | installer (une fois) |
+| `npm run dev` | lancer le jeu en local |
+| `npm test` | tests (correction des réponses, contenu, banque de questions) |
+| `npm run test:e2e` | un robot joue dans un vrai navigateur : marcher, parler, répondre |
+| `npm run build` | construire la version à mettre en ligne (dans `dist/`) |
+
+Technique : Phaser 4 dessine le monde ; Preact affiche les dialogues et les questions en HTML par-dessus (accessibilité) ; la correction des réponses et le format des questions viennent du jeu El Camino de Cempasúchil.
