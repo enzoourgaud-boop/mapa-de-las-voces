@@ -9,7 +9,7 @@ Projet en construction : le document de conception est dans [`docs/CONCEPTION.md
 | Étape | Contenu | État |
 |---|---|---|
 | **0** | base technique : une plaza de test, l'élève marche, parle à 3 habitants, répond à des questions tirées de la séquence Sevilla | **faite** |
-| 1 | dialogues plus riches, quêtes, Totopo qui aide, sauvegarde, almas pendientes | à faire |
+| **1** | profils, missions (trouver le bon objet d'après un indice en espagnol), réponses à choisir dans les dialogues, aide de Totopo contre des os, almas pendientes, sauvegarde | **faite** |
 | 2 | le quartier Sevilla complet (itinéraires à travers Sevilla, Córdoba, Granada), épreuves | à faire |
 | 3 | test en classe | — |
 
@@ -17,7 +17,11 @@ Projet en construction : le document de conception est dans [`docs/CONCEPTION.md
 
 - **Se déplacer** : flèches, ou Z Q S D, ou W A S D ; sur tablette et téléphone, la croix à l'écran.
 - **Parler** : Espace ou Entrée face à un habitant, ou le bouton « Parler ».
-- **Traduire** : dans un dialogue, le bouton 🐾 affiche la traduction française.
+- **Traduire** : dans un dialogue, le bouton 🐾 affiche la traduction française (gratuit, toujours).
+- **Missions** (📜) : un habitant qui retrouve sa voix demande un service, avec un indice en espagnol (« Mi cesta está a la derecha de la fuente »). Il y a des leurres : il faut comprendre l'indice pour trouver le bon objet.
+- **Os de Totopo** (🦴) : 3 au départ, +1 par voix rendue, plus en fin de mission. Un os = deux mauvaises réponses retirées (ou un indice), ou la direction de l'objet cherché.
+- **Almas pendientes** (👻) : une question ratée revient plus tard, même lors d'une autre séance ; un habitant qui a déjà retrouvé sa voix propose de la réviser.
+- **Profils** : sur un PC partagé, chaque élève choisit son surnom ; sa progression est enregistrée à chaque pas.
 - **Options** (⚙️) : police adaptée à la dyslexie, animations réduites.
 
 Rien n'est envoyé sur Internet : aucun compte, aucune donnée personnelle. La progression est gardée dans le navigateur de l'appareil.

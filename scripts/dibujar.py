@@ -104,6 +104,16 @@ TILES = {
                'sssssssZZsssssss', 'sssssssZZsssssss', 'sssssssZZsssssss', 'sssssssZZsssssss',
                'sssssssZZsssssss', 'sssssssZZsssssss', 'sssssssZZsssssss', 'sssssssZZsssssss',
                'ssssssZZZZssssss', 'sssssZZZZZZsssss', 'ssssssssssssssss', 'ssssssssssssssss'],
+    # 14 : panier de fleurs (objet à trouver)
+    'cesta': ['................', '................', '.....o..p..o....', '....ogo.pp.ogo..',
+              '...oogpppogoo...', '...gogoopogog...', '..kkkkkkkkkkkk..', '..kYyYyYyYyYyk..',
+              '..kyYyYyYyYyYk..', '..kYyYyYyYyYyk..', '...kyYyYyYyYk...', '...kYyYyYyYyk...',
+              '....kkkkkkkk....', '................', '................', '................'],
+    # 15 : plan de la ville plié (objet à trouver)
+    'plano': ['................', '................', '................', '..kkkkkkkkkkkk..',
+              '..kwwwbwwwwgwk..', '..kwwwbwwwgwwk..', '..kbbbbbbbbbbk..', '..kwwwbwwwwwwk..',
+              '..kwrwbwwwwwwk..', '..kwwwbwwwwwwk..', '..kwwwbbbbbbbk..', '..kwwwbwwwwwwk..',
+              '..kkkkkkkkkkkk..', '................', '................', '................'],
 }
 # corrige deux lignes trop courtes ou trop longues, plus lisible que de recompter à la main
 TILES['farola'][0] = 'ssssssskkkksssss'

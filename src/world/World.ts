@@ -8,6 +8,8 @@ import type { Quartier, TiledMap } from '../engine/quartier';
 import { type Dir, Grid, STEP } from './grid';
 
 const T = 16;
+/** Ordre des tuiles dans teselas.png (scripts/dibujar.py) : sert à dessiner les objets. */
+const TESELAS = ['adoquin', 'cesped', 'calle', 'pared', 'tejado', 'puerta', 'ventana', 'agua', 'piedra', 'naranjo', 'banco', 'azulejo', 'farola', 'cesta', 'plano'];
 const DIRS: Dir[] = ['abajo', 'izquierda', 'derecha', 'arriba'];
 /** Lignes de personajes.png (voir scripts/dibujar.py). */
 const SHEET_ROW: Record<string, number> = { jugador: 0, florista: 1, guia: 2, abuelo: 3, totopo: 4 };
@@ -26,19 +28,32 @@ export interface Controls {
   talk(): void;
 }
 
+/** Ce que l'interface peut demander au monde. */
+export interface WorldApi {
+  controls: Controls;
+  /** Retire un objet ramassé. */
+  remove(id: string): void;
+  destroy(): void;
+}
+
 export interface WorldOptions {
   parent: HTMLElement;
   quartier: Quartier;
   map: TiledMap;
   /** Le monde attend (dialogue ou question à l'écran). */
   paused(): boolean;
-  onTalk(npcId: string): void;
+  /** L'élève parle à un habitant ou examine un objet. */
+  onTalk(what: { kind: 'npc' | 'objeto'; id: string }): void;
+  /** Position de départ (sauvegarde), et objets déjà ramassés. */
+  start?: { x: number; y: number } | null;
+  gone?: string[];
   /** Position de l'élève, à chaque pas (sert aussi aux tests). */
   onMove?(x: number, y: number, dir: Dir): void;
 }
 
 class Plaza extends Phaser.Scene {
-  private grid!: Grid;
+  grid!: Grid;
+  private items = new Map<string, Phaser.GameObjects.Image>();
   private player!: Phaser.GameObjects.Sprite;
   private dog!: Phaser.GameObjects.Sprite;
   private pos = { x: 0, y: 0 };
@@ -52,6 +67,7 @@ class Plaza extends Phaser.Scene {
 
   preload() {
     this.load.image('teselas', 'graficos/teselas.png');
+    this.load.spritesheet('cosas', 'graficos/teselas.png', { frameWidth: T, frameHeight: T });
     this.load.spritesheet('personajes', 'graficos/personajes.png', { frameWidth: T, frameHeight: T });
     this.load.tilemapTiledJSON('mapa', this.opts.map);
   }
@@ -62,6 +78,11 @@ class Plaza extends Phaser.Scene {
     map.createLayer('suelo', tiles);
     map.createLayer('alto', tiles);
     this.grid = new Grid(this.opts.map);
+    for (const id of this.opts.gone ?? []) this.grid.gone.add(id);
+    // les objets sont dessinés avec leur tuile
+    for (const [id, o] of this.grid.objetos) {
+      if (!this.grid.gone.has(id)) this.items.set(id, this.add.image(o.x * T + T / 2, o.y * T + T / 2, 'cosas', Math.max(0, TESELAS.indexOf(o.tesela))));
+    }
 
     for (const who of Object.keys(SHEET_ROW)) {
       DIRS.forEach((d, i) => {
@@ -74,7 +95,7 @@ class Plaza extends Phaser.Scene {
       const sprite = this.opts.quartier.npcs[id]?.sprite ?? 'florista';
       this.add.sprite(...at(c.x, c.y), 'personajes', SHEET_ROW[sprite] * 8).play(`${sprite}-abajo`);
     }
-    this.pos = { ...this.grid.start };
+    this.pos = this.opts.start && this.grid.free(this.opts.start.x, this.opts.start.y) ? { ...this.opts.start } : { ...this.grid.start };
     this.dogPos = { x: this.pos.x, y: Math.min(this.grid.h - 1, this.pos.y + 1) };
     this.dog = this.add.sprite(...at(this.dogPos.x, this.dogPos.y), 'personajes', SHEET_ROW.totopo * 8 + 6);
     this.player = this.add.sprite(...at(this.pos.x, this.pos.y), 'personajes', SHEET_ROW.jugador * 8 + 6);
@@ -112,8 +133,14 @@ class Plaza extends Phaser.Scene {
   private talk() {
     if (this.opts.paused() || this.moving) return;
     const [dx, dy] = STEP[this.facing];
-    const id = this.grid.npcAt(this.pos.x + dx, this.pos.y + dy);
-    if (id) this.opts.onTalk(id);
+    const what = this.grid.thingAt(this.pos.x + dx, this.pos.y + dy);
+    if (what) this.opts.onTalk(what);
+  }
+
+  remove(id: string) {
+    this.grid.gone.add(id);
+    this.items.get(id)?.destroy();
+    this.items.delete(id);
   }
 
   update() {
@@ -159,8 +186,9 @@ class Plaza extends Phaser.Scene {
 }
 
 /** Démarre le monde dans l'élément donné. Renvoie les commandes et de quoi l'arrêter. */
-export function startWorld(opts: WorldOptions): { controls: Controls; destroy(): void } {
+export function startWorld(opts: WorldOptions): WorldApi {
   const controls: Controls = { held: null, tap: null, talk: () => {} };
+  const plaza = new Plaza(opts, controls);
   const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: opts.parent,
@@ -173,7 +201,7 @@ export function startWorld(opts: WorldOptions): { controls: Controls; destroy():
     // pas de son ni de clavier Phaser : l'interface gère tout
     audio: { noAudio: true },
     input: { keyboard: false },
-    scene: new Plaza(opts, controls),
+    scene: plaza,
   });
-  return { controls, destroy: () => game.destroy(true) };
+  return { controls, remove: id => plaza.remove(id), destroy: () => game.destroy(true) };
 }

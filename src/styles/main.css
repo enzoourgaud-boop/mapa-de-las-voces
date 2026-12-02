@@ -144,7 +144,7 @@ a { color: var(--turquesa); }
 .op:hover:not(:disabled) { transform: translateY(-2px); }
 .op kbd { font: 700 .8rem var(--body); background: var(--tinta); color: var(--papel); border-radius: 6px; width: 22px; height: 22px; display: grid; place-items: center; flex: none; }
 .op:disabled { cursor: default; }
-.op.out { opacity: .25; box-shadow: none; }
+.op.out { opacity: .25; box-shadow: none; animation: none; } /* sans « animation: none », l'animation d'entrée (fill both) garde l'opacité à 1 */
 .op.good { background: var(--turquesa); } .op.bad { background: var(--rosa); }
 .escr { display: flex; gap: 10px; flex-wrap: wrap; }
 .escr input { flex: 1 1 220px; min-width: 0; font: 700 1.2rem var(--body); padding: 12px 14px; border-radius: var(--r); border: 3px solid var(--noche-3); background: var(--papel); color: var(--tinta); }

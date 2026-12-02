@@ -10,7 +10,7 @@
  "tileheight": 16,
  "infinite": false,
  "nextlayerid": 4,
- "nextobjectid": 5,
+ "nextobjectid": 11,
  "layers": [
   {
    "type": "tilelayer",
@@ -859,6 +859,114 @@
      "height": 16,
      "rotation": 0,
      "visible": true
+    },
+    {
+     "id": 5,
+     "name": "cesta-derecha",
+     "type": "objeto",
+     "x": 224,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tesela",
+       "type": "string",
+       "value": "cesta"
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "name": "cesta-izquierda",
+     "type": "objeto",
+     "x": 144,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tesela",
+       "type": "string",
+       "value": "cesta"
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "name": "cesta-banco",
+     "type": "objeto",
+     "x": 48,
+     "y": 112,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tesela",
+       "type": "string",
+       "value": "cesta"
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "name": "plano-puerta-derecha",
+     "type": "objeto",
+     "x": 272,
+     "y": 48,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tesela",
+       "type": "string",
+       "value": "plano"
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "name": "plano-puerta-izquierda",
+     "type": "objeto",
+     "x": 48,
+     "y": 48,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tesela",
+       "type": "string",
+       "value": "plano"
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "name": "plano-farola",
+     "type": "objeto",
+     "x": 352,
+     "y": 176,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "tesela",
+       "type": "string",
+       "value": "plano"
+      }
+     ]
     }
    ]
   }
@@ -868,12 +976,12 @@
    "firstgid": 1,
    "name": "teselas",
    "image": "../../../public/graficos/teselas.png",
-   "imagewidth": 208,
+   "imagewidth": 240,
    "imageheight": 16,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 13,
-   "columns": 13,
+   "tilecount": 15,
+   "columns": 15,
    "margin": 0,
    "spacing": 0,
    "tiles": [

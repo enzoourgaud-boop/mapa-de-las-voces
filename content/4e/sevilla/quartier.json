@@ -3,54 +3,227 @@
   "nivel": "4e",
   "nombre": "Sevilla",
   "secuencia": "La ciudad, Sevilla",
-  "intro": "Ouaf ! Le Silencio est passé sur cette plaza : les habitants ne trouvent plus leurs mots. Va leur parler. Chaque bonne réponse leur rend une voix.",
+  "intro": "Ouaf ! Le Silencio est passé sur cette plaza : les habitants ne trouvent plus leurs mots. Va leur parler : chaque bonne réponse leur rend une voix. Si tu es bloqué, je peux t'aider contre un os 🦴.",
   "themes": [
-    { "id": "vocabulario", "label": "Vocabulario", "color": "#22d1c6", "check": { "ignoreArticles": true } },
-    { "id": "gramatica", "label": "Gramática", "color": "#9b6cff" },
-    { "id": "cultura", "label": "Cultura", "color": "#ff3d8b" }
+    {
+      "id": "vocabulario",
+      "label": "Vocabulario",
+      "color": "#22d1c6",
+      "check": {
+        "ignoreArticles": true
+      }
+    },
+    {
+      "id": "gramatica",
+      "label": "Gramática",
+      "color": "#9b6cff"
+    },
+    {
+      "id": "cultura",
+      "label": "Cultura",
+      "color": "#ff3d8b"
+    }
   ],
   "notions": [
-    { "id": "itinerario", "label": "Indiquer un itinéraire" },
-    { "id": "preposiciones-lugar", "label": "Prépositions de lieu (al lado de, enfrente de…)" },
-    { "id": "obligacion", "label": "Obligation personnelle et impersonnelle" },
-    { "id": "comparacion", "label": "Comparer : mientras que, muy, mucho, más" },
-    { "id": "monumentos-espana", "label": "Monuments et symboles d'Espagne" }
+    {
+      "id": "itinerario",
+      "label": "Indiquer un itinéraire"
+    },
+    {
+      "id": "preposiciones-lugar",
+      "label": "Prépositions de lieu (al lado de, enfrente de…)"
+    },
+    {
+      "id": "obligacion",
+      "label": "Obligation personnelle et impersonnelle"
+    },
+    {
+      "id": "comparacion",
+      "label": "Comparer : mientras que, muy, mucho, más"
+    },
+    {
+      "id": "monumentos-espana",
+      "label": "Monuments et symboles d'Espagne"
+    }
   ],
   "sources": [
-    { "id": "eval-2", "title": "Eval-2 : compréhension écrite (plan, itinéraire)", "file": "sources/Eval-2.pdf" },
-    { "id": "monumentos", "title": "Monumentos y símbolos de España", "file": "sources/Monumentos_Espa_acorr.pdf" },
-    { "id": "criterios-oral", "title": "Critères de la tâche finale « En mi ciudad... »", "file": "sources/Crit_res_oral_4e_Ciudad.pdf" }
+    {
+      "id": "eval-2",
+      "title": "Eval-2 : compréhension écrite (plan, itinéraire)",
+      "file": "sources/Eval-2.pdf"
+    },
+    {
+      "id": "monumentos",
+      "title": "Monumentos y símbolos de España",
+      "file": "sources/Monumentos_Espa_acorr.pdf"
+    },
+    {
+      "id": "criterios-oral",
+      "title": "Critères de la tâche finale « En mi ciudad... »",
+      "file": "sources/Crit_res_oral_4e_Ciudad.pdf"
+    }
   ],
   "npcs": {
     "florista": {
       "nombre": "Lola, la florista",
       "sprite": "florista",
       "dialogo": [
-        { "es": "¡Hola! Me llamo Lola. Mi puesto de flores está al lado de la fuente.", "fr": "Salut ! Je m'appelle Lola. Mon stand de fleurs est à côté de la fontaine." },
-        { "es": "El Silencio está borrando los nombres de las calles… ¡Ya no sé explicar un itinerario!", "fr": "Le Silencio efface les noms des rues… Je ne sais plus expliquer un itinéraire !" }
+        {
+          "es": "¡Hola! Me llamo Lola. Mi puesto de flores está al lado de la fuente.",
+          "fr": "Salut ! Je m'appelle Lola. Mon stand de fleurs est à côté de la fontaine."
+        },
+        {
+          "es": "El Silencio está borrando los nombres de las calles… ¡Ya no sé explicar un itinerario!",
+          "fr": "Le Silencio efface les noms des rues… Je ne sais plus expliquer un itinéraire !"
+        }
       ],
-      "pregunta": { "notions": ["itinerario", "preposiciones-lugar"] },
-      "gracias": { "es": "¡Gracias! Ahora me acuerdo: ¡todo recto y a la izquierda!", "fr": "Merci ! Je me souviens maintenant : tout droit et à gauche !" }
+      "pregunta": {
+        "notions": [
+          "itinerario",
+          "preposiciones-lugar"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! Ahora me acuerdo: ¡todo recto y a la izquierda!",
+        "fr": "Merci ! Je me souviens maintenant : tout droit et à gauche !"
+      }
     },
     "guia": {
       "nombre": "Paco, el guía",
       "sprite": "guia",
       "dialogo": [
-        { "es": "¡Buenos días! Soy guía turístico. Normalmente, los turistas me hacen muchas preguntas.", "fr": "Bonjour ! Je suis guide touristique. D'habitude, les touristes me posent beaucoup de questions." },
-        { "es": "Pero hoy no recuerdo nada de los monumentos de España… ¿Me ayudas?", "fr": "Mais aujourd'hui je ne me souviens de rien sur les monuments d'Espagne… Tu m'aides ?" }
+        {
+          "es": "¡Buenos días! Soy guía turístico. Normalmente, los turistas me hacen muchas preguntas.",
+          "fr": "Bonjour ! Je suis guide touristique. D'habitude, les touristes me posent beaucoup de questions."
+        },
+        {
+          "es": "Pero hoy no recuerdo nada de los monumentos de España… ¿Me ayudas?",
+          "fr": "Mais aujourd'hui je ne me souviens de rien sur les monuments d'Espagne… Tu m'aides ?"
+        }
       ],
-      "pregunta": { "notions": ["monumentos-espana"] },
-      "gracias": { "es": "¡Eso es! Mañana voy a hablar de la Alhambra a mis turistas.", "fr": "C'est ça ! Demain, je vais parler de l'Alhambra à mes touristes." }
+      "pregunta": {
+        "notions": [
+          "monumentos-espana"
+        ]
+      },
+      "gracias": {
+        "es": "¡Eso es! Mañana voy a hablar de la Alhambra a mis turistas.",
+        "fr": "C'est ça ! Demain, je vais parler de l'Alhambra à mes touristes."
+      }
     },
     "abuelo": {
       "nombre": "Don Manuel",
       "sprite": "abuelo",
       "dialogo": [
-        { "es": "Vivo en esta plaza desde hace muchos años. Mi ciudad es pequeña, mientras que Sevilla es muy grande.", "fr": "J'habite sur cette place depuis de nombreuses années. Ma ville est petite, alors que Séville est très grande." },
-        { "es": "Para hablar de una ciudad, hay que comparar… pero el Silencio me quita las palabras.", "fr": "Pour parler d'une ville, il faut comparer… mais le Silencio me vole les mots." }
+        {
+          "es": "¡Buenos días! ¿Eres nuevo en el barrio?",
+          "fr": "Bonjour ! Tu es nouveau dans le quartier ?",
+          "opciones": [
+            {
+              "es": "Sí, soy nuevo. Vivo cerca de la plaza.",
+              "fr": "Oui, je suis nouveau. J'habite près de la place.",
+              "respuesta": {
+                "es": "¡Bienvenido! La plaza es muy bonita, ¿verdad?",
+                "fr": "Bienvenue ! La place est très belle, n'est-ce pas ?"
+              }
+            },
+            {
+              "es": "No, vivo en el centro de la ciudad.",
+              "fr": "Non, j'habite dans le centre-ville.",
+              "respuesta": {
+                "es": "¡Ah! El centro es muy grande, mientras que mi barrio es pequeño.",
+                "fr": "Ah ! Le centre est très grand, alors que mon quartier est petit."
+              }
+            },
+            {
+              "es": "Busco a mi perro.",
+              "fr": "Je cherche mon chien.",
+              "respuesta": {
+                "es": "¿Tu perro? ¡Está detrás de ti!",
+                "fr": "Ton chien ? Il est derrière toi !"
+              }
+            }
+          ]
+        },
+        {
+          "es": "Vivo en esta plaza desde hace muchos años. Mi ciudad es pequeña, mientras que Sevilla es muy grande.",
+          "fr": "J'habite sur cette place depuis de nombreuses années. Ma ville est petite, alors que Séville est très grande."
+        },
+        {
+          "es": "Para hablar de una ciudad, hay que comparar… pero el Silencio me quita las palabras.",
+          "fr": "Pour parler d'une ville, il faut comparer… mais le Silencio me vole les mots."
+        }
       ],
-      "pregunta": { "notions": ["comparacion", "obligacion"] },
-      "gracias": { "es": "¡Muy bien! Hay que practicar mucho, ¿verdad?", "fr": "Très bien ! Il faut beaucoup pratiquer, n'est-ce pas ?" }
+      "pregunta": {
+        "notions": [
+          "comparacion",
+          "obligacion"
+        ]
+      },
+      "gracias": {
+        "es": "¡Muy bien! Hay que practicar mucho, ¿verdad?",
+        "fr": "Très bien ! Il faut beaucoup pratiquer, n'est-ce pas ?"
+      }
     }
-  }
+  },
+  "misiones": [
+    {
+      "id": "cesta",
+      "titulo": "La cesta de Lola",
+      "pasos": [
+        {
+          "tipo": "hablar",
+          "npc": "florista"
+        },
+        {
+          "tipo": "buscar",
+          "objeto": "cesta-derecha",
+          "pista": {
+            "es": "He perdido mi cesta de flores. Está a la derecha de la fuente. ¿Me la traes?",
+            "fr": "J'ai perdu mon panier de fleurs. Il est à droite de la fontaine. Tu me le rapportes ?"
+          }
+        },
+        {
+          "tipo": "volver",
+          "npc": "florista",
+          "texto": {
+            "es": "¡Mi cesta! Muchas gracias. Toma, unos huesos para tu perro.",
+            "fr": "Mon panier ! Merci beaucoup. Tiens, des os pour ton chien."
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 2
+      }
+    },
+    {
+      "id": "plano",
+      "titulo": "El plano de Paco",
+      "pasos": [
+        {
+          "tipo": "hablar",
+          "npc": "guia"
+        },
+        {
+          "tipo": "buscar",
+          "objeto": "plano-puerta-derecha",
+          "pista": {
+            "es": "¡Ay! Sin mi plano no puedo indicar el camino a los turistas. Está delante de la puerta de la derecha.",
+            "fr": "Aïe ! Sans mon plan, je ne peux pas indiquer le chemin aux touristes. Il est devant la porte de droite."
+          }
+        },
+        {
+          "tipo": "volver",
+          "npc": "guia",
+          "texto": {
+            "es": "¡Mi plano! Ahora puedo trabajar. ¡Gracias, amigo!",
+            "fr": "Mon plan ! Maintenant je peux travailler. Merci, mon ami !"
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 2
+      }
+    }
+  ]
 }

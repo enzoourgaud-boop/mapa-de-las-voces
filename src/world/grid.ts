@@ -14,6 +14,10 @@ export class Grid {
   private blocked: boolean[];
   readonly start: Cell;
   readonly npcs: Map<string, Cell>;
+  /** Objets posés sur la carte (paniers, plans…) ; « tesela » = leur dessin dans le jeu de tuiles. */
+  readonly objetos: Map<string, Cell & { tesela: string }>;
+  /** Objets ramassés : ils ne bloquent plus. */
+  readonly gone = new Set<string>();
 
   constructor(map: TiledMap) {
     this.w = map.width;
@@ -27,15 +31,18 @@ export class Grid {
     const cell = (o: { x: number; y: number }) => ({ x: Math.round(o.x / 16), y: Math.round(o.y / 16) });
     this.start = cell(objs.find(o => o.type === 'inicio') ?? { x: 0, y: 0 });
     this.npcs = new Map(objs.filter(o => o.type === 'npc').map(o => [o.name, cell(o)]));
+    this.objetos = new Map(objs.filter(o => o.type === 'objeto').map(o => [o.name, { ...cell(o), tesela: String(o.properties?.find(p => p.name === 'tesela')?.value ?? '') }]));
   }
 
-  npcAt(x: number, y: number): string | null {
-    for (const [id, c] of this.npcs) if (c.x === x && c.y === y) return id;
+  /** Ce qui occupe une case : un habitant, un objet, ou rien. */
+  thingAt(x: number, y: number): { kind: 'npc' | 'objeto'; id: string } | null {
+    for (const [id, c] of this.npcs) if (c.x === x && c.y === y) return { kind: 'npc', id };
+    for (const [id, c] of this.objetos) if (c.x === x && c.y === y && !this.gone.has(id)) return { kind: 'objeto', id };
     return null;
   }
 
   free(x: number, y: number): boolean {
-    return x >= 0 && y >= 0 && x < this.w && y < this.h && !this.blocked[y * this.w + x] && !this.npcAt(x, y);
+    return x >= 0 && y >= 0 && x < this.w && y < this.h && !this.blocked[y * this.w + x] && !this.thingAt(x, y);
   }
 
   /** Directions pour aller de a jusqu'à une case libre voisine de b, tourné vers b (null si impossible). */

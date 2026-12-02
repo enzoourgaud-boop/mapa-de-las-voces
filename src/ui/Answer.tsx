@@ -168,9 +168,11 @@ export function Solution({ q, asked, verdict, given, scenes }: { q: Question; as
 }
 
 /** Question complète hors combat : énoncé, réponse, correction. */
-export function QuizView({ q, asked, fb, onAnswer, scenes, voices, children }: {
+export function QuizView({ q, asked, fb, onAnswer, scenes, voices, children, hidden = [], help }: {
   q: Question; asked: Asked; fb: { verdict: string; given: string } | null; onAnswer: (v: string) => void;
   scenes: Scenes; voices: string[]; children?: ComponentChildren;
+  /** Réponses retirées (aide) et zone d'aide affichée sous l'énoncé. */
+  hidden?: string[]; help?: ComponentChildren;
 }) {
   return (
     <div class="qa quiz" data-qid={q.id} data-mode={asked.mode}>
@@ -181,7 +183,8 @@ export function QuizView({ q, asked, fb, onAnswer, scenes, voices, children }: {
         </span>
       </div>
       <Prompt q={q} revealed={!!fb} />
-      <AnswerArea q={q} asked={asked} scenes={scenes} voices={voices} done={!!fb} given={fb?.given ?? null} onAnswer={onAnswer} resetKey={asked.id} />
+      {help}
+      <AnswerArea q={q} asked={asked} scenes={scenes} voices={voices} done={!!fb} given={fb?.given ?? null} hidden={hidden} onAnswer={onAnswer} resetKey={asked.id} />
       {fb && (
         <div class={`fb ${fb.verdict}`} role="status">
           <h3>{fb.verdict === 'ok' ? '¡Muy bien!' : fb.verdict === 'casi' ? '¡Casi! Ça passe.' : '¡Uy!'}</h3>

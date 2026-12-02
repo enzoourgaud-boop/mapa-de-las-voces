@@ -16,11 +16,31 @@ export async function position(page: Page) {
   return { x, y };
 }
 
-/** Marche case par case jusqu'à se trouver face à l'habitant. */
-export async function walkTo(page: Page, npc: string) {
+/** Crée un profil et entre dans la plaza. */
+export async function start(page: Page, pseudo = 'Bot') {
+  await page.fill('#pseudo', pseudo);
+  await page.getByRole('button', { name: 'Créer et jouer' }).click();
+  await page.getByRole('button', { name: '¡Vamos!' }).click();
+}
+
+/** Fait défiler la conversation (Entrée) jusqu'à la question ou la fin. Renvoie les textes vus. */
+export async function advance(page: Page): Promise<string[]> {
+  const seen: string[] = [];
+  for (let k = 0; k < 20; k++) {
+    const dlg = page.locator('.dialogo-mundo');
+    if (!(await dlg.count()) || (await dlg.locator('.qa[data-qid]').count())) break;
+    seen.push(((await dlg.locator('.replica, .totopo').first().textContent()) ?? '').trim());
+    await dlg.locator('.fila .btn:not(.sec)').click();
+  }
+  return seen;
+}
+
+/** Marche case par case jusqu'à se trouver face à l'habitant ou à l'objet. */
+export async function walkTo(page: Page, target: string, gone: string[] = []) {
   const g = new Grid(map);
-  const path = g.pathTo(await position(page), g.npcs.get(npc)!);
-  if (!path) throw new Error(`pas de chemin vers ${npc}`);
+  for (const id of gone) g.gone.add(id);
+  const path = g.pathTo(await position(page), g.npcs.get(target) ?? g.objetos.get(target)!);
+  if (!path) throw new Error(`pas de chemin vers ${target}`);
   for (const d of path) {
     const before = await page.locator('.lienzo').getAttribute('data-pos');
     // un appui bref = un pas (ou un demi-tour face à un obstacle, qui peut ne rien changer)
@@ -28,16 +48,18 @@ export async function walkTo(page: Page, npc: string) {
     await page.waitForFunction(b => document.querySelector('.lienzo')?.getAttribute('data-pos') !== b, before, { timeout: 600 }).catch(() => {});
   }
   const end = await position(page);
-  if (Math.abs(end.x - g.npcs.get(npc)!.x) + Math.abs(end.y - g.npcs.get(npc)!.y) !== 1) throw new Error(`arrivé en ${end.x},${end.y}, pas à côté de ${npc}`);
+  const t = g.npcs.get(target) ?? g.objetos.get(target)!;
+  if (Math.abs(end.x - t.x) + Math.abs(end.y - t.y) !== 1) throw new Error(`arrivé en ${end.x},${end.y}, pas à côté de ${target}`);
 }
 
 /** Répond juste (ou faux) à la question affichée. */
 export async function answer(page: Page, wrong = false) {
   const qa = page.locator('.qa[data-qid]');
   const q = bank[(await qa.getAttribute('data-qid'))!];
+  await qa.locator('.op, .vf-si, .ficha').first().waitFor();
   const mode = await qa.getAttribute('data-mode');
   if (mode === 'qcm') {
-    for (const o of await qa.locator('.op').all()) if (((await o.textContent())!.slice(1) === q.answer) !== wrong) return o.click();
+    for (const o of await qa.locator('.op:not([disabled])').all()) if (((await o.textContent())!.slice(1) === q.answer) !== wrong) return o.click();
   } else if (mode === 'tf') return qa.locator((q.answer === 'verdadero') !== wrong ? '.vf-si' : '.vf-no').click();
   else if (mode === 'order') {
     const toks = q.tokens ?? q.answer!.split(/\s+/);

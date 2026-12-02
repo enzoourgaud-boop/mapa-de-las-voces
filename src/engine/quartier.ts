@@ -9,8 +9,20 @@ import { CheckSchema, type Question, QuestionSchema } from './schema';
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "l'identifiant ne doit contenir que des minuscules, chiffres et tirets");
 /** Une réplique : l'espagnol est affiché, le français sert d'aide (Totopo traduit). */
-const Linea = z.object({ es: z.string().min(1), fr: z.string().min(1) }).strict();
+const Texto = z.object({ es: z.string().min(1), fr: z.string().min(1) }).strict();
+/** Une réplique peut proposer des réponses à choisir : pas de bonne ou de mauvaise, l'habitant réagit à ce qu'on dit. */
+const Linea = Texto.extend({ opciones: z.array(Texto.extend({ respuesta: Texto }).strict()).min(2).max(4).optional() }).strict();
 export type Linea = z.infer<typeof Linea>;
+
+/** Étapes de quête : rendre sa voix à un habitant, trouver un objet d'après un indice en espagnol, revenir le donner. */
+const Paso = z.discriminatedUnion('tipo', [
+  z.object({ tipo: z.literal('hablar'), npc: z.string() }).strict(),
+  z.object({ tipo: z.literal('buscar'), objeto: z.string(), pista: Texto }).strict(),
+  z.object({ tipo: z.literal('volver'), npc: z.string(), texto: Texto }).strict(),
+]);
+export type Paso = z.infer<typeof Paso>;
+const Mision = z.object({ id, titulo: z.string().min(1), pasos: z.array(Paso).min(1), premio: z.object({ huesos: z.number().int().min(0) }).strict() }).strict();
+export type Mision = z.infer<typeof Mision>;
 
 export const QuartierSchema = z
   .object({
@@ -32,10 +44,11 @@ export const QuartierSchema = z
           dialogo: z.array(Linea).min(1),
           /** L'habitant pose une question sur ces notions ; réussie, il retrouve sa voix. */
           pregunta: z.object({ notions: z.array(z.string()).min(1) }).strict().optional(),
-          gracias: Linea.optional(),
+          gracias: Texto.optional(),
         })
         .strict(),
     ),
+    misiones: z.array(Mision).default([]),
   })
   .strict();
 export type Quartier = z.infer<typeof QuartierSchema>;
@@ -45,7 +58,7 @@ export type Npc = Quartier['npcs'][string];
 export interface TiledMap {
   width: number;
   height: number;
-  layers: ({ type: 'tilelayer'; name: string; data: number[] } | { type: 'objectgroup'; name: string; objects: { name: string; type: string; x: number; y: number }[] })[];
+  layers: ({ type: 'tilelayer'; name: string; data: number[] } | { type: 'objectgroup'; name: string; objects: { name: string; type: string; x: number; y: number; properties?: { name: string; value: unknown }[] }[] })[];
   tilesets: { firstgid: number; tiles?: { id: number; properties?: { name: string; value: unknown }[] }[] }[];
 }
 
@@ -97,5 +110,15 @@ export function coherence({ quartier, questions, map }: Loaded): string[] {
     }
   }
   for (const o of objs) if (o.type === 'npc' && !quartier.npcs[o.name]) out.push(`mapa.tmj : habitant « ${o.name} » inconnu de quartier.json`);
+  const ids = new Set<string>();
+  for (const m of quartier.misiones) {
+    if (ids.has(m.id)) out.push(`mission ${m.id} : identifiant en double`);
+    ids.add(m.id);
+    for (const p of m.pasos) {
+      if (p.tipo === 'buscar' && !objs.some(o => o.type === 'objeto' && o.name === p.objeto)) out.push(`mission ${m.id} : objet « ${p.objeto} » absent de la carte`);
+      if (p.tipo !== 'buscar' && !quartier.npcs[p.npc]) out.push(`mission ${m.id} : habitant « ${p.npc} » inconnu`);
+      if (p.tipo === 'hablar' && !quartier.npcs[p.npc]?.pregunta) out.push(`mission ${m.id} : « ${p.npc} » ne pose pas de question, sa voix ne peut pas revenir`);
+    }
+  }
   return out;
 }

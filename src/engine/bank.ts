@@ -18,12 +18,29 @@ export interface Asked {
 export class Bank {
   private byId: Map<string, Question>;
   /** Questions réussies (ne reviennent plus) et ratées (reviennent en priorité, mais pas tout de suite). */
-  readonly done = new Set<string>();
-  readonly missed: string[] = [];
+  readonly done: Set<string>;
+  readonly missed: string[];
   private recent: string[] = [];
 
-  constructor(readonly quartier: Quartier, readonly questions: Question[], private rng: Rng) {
+  /** done et missed : repris de la sauvegarde (les almas pendientes survivent d'une séance à l'autre). */
+  constructor(readonly quartier: Quartier, readonly questions: Question[], private rng: Rng, saved: { done?: string[]; missed?: string[] } = {}) {
     this.byId = new Map(questions.map(q => [q.id, q]));
+    this.done = new Set((saved.done ?? []).filter(id => this.byId.has(id)));
+    this.missed = (saved.missed ?? []).filter(id => this.byId.has(id));
+  }
+
+  /** Questions ratées sur ces notions, à reposer en priorité. */
+  missedFor(notions: string[]): string[] {
+    return this.missed.filter(id => this.byId.get(id)!.notions.some(n => notions.includes(n)));
+  }
+
+  /** Une question ratée sur ces notions (révision chez un habitant qui a déjà retrouvé sa voix), ou null. */
+  pickMissed(notions: string[]): Asked | null {
+    const ids = this.missedFor(notions);
+    if (!ids.length) return null;
+    const q = this.byId.get(this.rng.pick(ids))!;
+    this.recent = [...this.recent, q.id].slice(-3);
+    return this.asked(q, true);
   }
 
   get(id: string): Question | undefined {
