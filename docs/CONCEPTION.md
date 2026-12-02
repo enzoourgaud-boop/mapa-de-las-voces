@@ -204,7 +204,7 @@ Méthode, comme pour le jeu actuel : tu me donnes les documents de la séquence,
 | **Guernica** (Picasso), **Dalí**, **Botero** | œuvres encore protégées par le droit d'auteur (à vérifier pour chacun) | **décrire sans reproduire** : le jeu donne la description en espagnol, l'élève reconstruit la scène ; ou des tableaux inventés « à la manière de » |
 | **Frida Kahlo** | situation juridique à vérifier pour ses œuvres | même solution tant que ce n'est pas vérifié |
 | **Velázquez** (Las Meninas), **Goya** | domaine public | reproductions possibles |
-| **María**, **Andrea** (« Entraînement avec María », « Sevilla con Andrea ») | si ce sont des personnes réelles (assistantes de langue ?), pas de nom ni de portrait dans un jeu public | des personnages fictifs qui jouent le même rôle |
+| Les deux intervenantes citées par leur prénom dans la progression (entraînement oral, présentation de Séville) | si ce sont des personnes réelles (assistantes de langue ?), pas de nom ni de portrait dans un jeu public | des personnages fictifs qui jouent le même rôle |
 | Ton nom, celui de l'établissement | même règle | — |
 
 ---
@@ -247,4 +247,4 @@ Comme pour le jeu actuel : une branche par étape, tests automatiques (correctio
 | 5 | Un **nouveau dépôt** GitHub pour ce jeu (le jeu actuel n'est pas touché) ; nom proposé : `mapa-de-las-voces`. Il doit être public pour être hébergé gratuitement sur GitHub Pages | oui ; je te dirai comment le créer, ou je le crée si tu me le permets |
 | 6 | Ta progression de lycée (2de à Tle) | à m'envoyer quand tu l'as ; rien ne presse avant la 3e |
 | 7 | Les documents de la séquence Sevilla (textes, fiches, audio transcrits) | à m'envoyer pour écrire les questions |
-| 8 | María et Andrea : personnes réelles ? | si oui, personnages fictifs à leur place |
+| 8 | Les intervenantes citées dans la progression : personnes réelles ? | si oui, personnages fictifs à leur place |

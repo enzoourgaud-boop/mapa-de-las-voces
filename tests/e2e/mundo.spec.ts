@@ -168,3 +168,15 @@ test('code de sauvegarde : continuer sur un autre profil, et le professeur le li
   await expect(page.locator('table')).toContainText('1/5');
   await expect(page.locator('tr.error')).toContainText('faute de recopie');
 });
+
+test('le jeu fonctionne hors ligne une fois chargé', async ({ page, context }) => {
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await context.setOffline(true);
+  await page.reload();
+  await start(page, 'Hors ligne');
+  await walkTo(page, 'florista');
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialogo-mundo .replica')).toContainText('Me llamo Lola');
+  await context.setOffline(false);
+});

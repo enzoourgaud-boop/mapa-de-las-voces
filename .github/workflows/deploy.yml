@@ -1,0 +1,47 @@
+# Mise en ligne automatique sur GitHub Pages, dès que le dépôt est public et que Pages est activé
+# (Settings › Pages › Source : GitHub Actions). À chaque envoi sur « main », GitHub vérifie le contenu,
+# lance les tests, construit le jeu et le publie sur https://<ton-pseudo>.github.io/mapa-de-las-voces/
+name: Mettre le jeu en ligne
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construire:
+    # dépôt privé : GitHub Pages n'est pas disponible gratuitement, on ne tente rien
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run valider
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - id: publication
+        uses: actions/deploy-pages@v4

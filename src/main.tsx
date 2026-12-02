@@ -12,3 +12,8 @@ import './styles/mundo.css';
 import { App } from './ui/App';
 
 render(<App />, document.getElementById('root')!);
+
+// hors ligne : le jeu se met en cache au premier chargement (rien n'est envoyé) ; sans service worker, il marche quand même en ligne
+if ('serviceWorker' in navigator && !import.meta.env.DEV) {
+  import('virtual:pwa-register').then(({ registerSW }) => registerSW({ immediate: true })).catch(() => {});
+}

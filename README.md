@@ -11,7 +11,7 @@ Projet en construction : le document de conception est dans [`docs/CONCEPTION.md
 | **0** | base technique : une plaza de test, l'élève marche, parle à 3 habitants, répond à des questions tirées de la séquence Sevilla | **faite** |
 | **1** | profils, missions (trouver le bon objet d'après un indice en espagnol), réponses à choisir dans les dialogues, aide de Totopo contre des os, almas pendientes, sauvegarde | **faite** |
 | **2** | le quartier Sevilla complet : 3 villes reliées en train (Sevilla, Córdoba, Granada), suivre et donner des itinéraires, épreuve du Silencio, futur proche, 90 questions, code de sauvegarde et de bilan, espace professeur | **faite** |
-| 3 | test en classe | — |
+| **3** | test en classe : jeu jouable hors ligne, mise en ligne automatique dès que le dépôt est public, guide de séance, grille d'observation, questionnaire élèves ([`docs/etape-3/`](docs/etape-3/GUIDE-SEANCE.md)) | **prêt, à mener en classe** |
 
 ## Jouer
 
