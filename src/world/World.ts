@@ -122,6 +122,8 @@ class Plaza extends Phaser.Scene {
     this.dogPos = { x: this.pos.x, y: Math.min(this.grid.h - 1, this.pos.y + 1) };
     this.dog = this.add.sprite(...at(this.dogPos.x, this.dogPos.y), 'personajes', SHEET_ROW.totopo * 8 + 6);
     this.player = this.add.sprite(...at(this.pos.x, this.pos.y), 'personajes', SHEET_ROW.jugador * 8 + 6);
+    // le haut des réverbères passe au-dessus des personnages
+    map.createLayer('techo', tiles)?.setDepth(10);
 
     const cam = this.cameras.main;
     cam.setBounds(0, 0, this.grid.w * T, this.grid.h * T);
@@ -224,7 +226,7 @@ class Plaza extends Phaser.Scene {
     if (!this.tint) return;
     this.tint.colorMatrix.reset();
     // gris au départ, mais jamais complètement : il faut lire la carte
-    this.tint.colorMatrix.saturate(-0.75 * (1 - Math.max(0, Math.min(1, ratio))));
+    this.tint.colorMatrix.saturate(-0.55 * (1 - Math.max(0, Math.min(1, ratio))));
   }
 
   /** Parle à l'habitant de la case d'en face. */

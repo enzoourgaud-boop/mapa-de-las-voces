@@ -1,22 +1,30 @@
 """
 Cartes du quartier 4e Sevilla : Sevilla, Córdoba, Granada (lieux inventés, qui évoquent sans reproduire).
 Produit content/4e/sevilla/mapas/<carte>.tmj, au format de Tiled (on peut les ouvrir et les modifier dans Tiled).
+Les tuiles viennent de public/graficos/teselas.png (scripts/atlas.py) ; leur ordre est lu dans src/world/graficos.ts.
 Attention : relancer ce script écrase les modifications faites dans Tiled.
 
 Relancer :  python3 scripts/mapas.py
 """
 import json
+import re
 from pathlib import Path
-
-from dibujar import TILE_ORDER
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'content' / '4e' / 'sevilla' / 'mapas'
+TILE_ORDER = eval(re.search(r'TESELAS = (\[.*?\]);', (ROOT / 'src' / 'world' / 'graficos.ts').read_text()).group(1))
 GID = {n: i + 1 for i, n in enumerate(TILE_ORDER)}
-BLOQUEA = {'pared', 'tejado', 'puerta', 'ventana', 'agua', 'piedra', 'naranjo', 'banco', 'farola', 'torre', 'reloj', 'arco', 'muralla'}
-CODE = {'s': 'adoquin', 'g': 'cesped', 'c': 'calle', 'a': 'azulejo', 'T': 'tejado', 'W': 'pared', 'V': 'ventana', 'P': 'puerta',
-        'n': 'naranjo', 'b': 'banco', 'L': 'farola', 'd': 'piedra', '~': 'agua', '=': 'puente', 't': 'torre', 'R': 'reloj',
-        'A': 'arco', 'M': 'muralla'}
+# ce qui bloque le passage (le reste se traverse)
+LIBRE = {'cesped', 'cesped2', 'flores', 'camino', 'adoquin', 'baldosa', 'calle', 'raya-h', 'raya-v', 'cebra', 'puente', 'farola-alta',
+         'naranjo-alto', 'arbol-alto', 'cesta', 'plano'}
+BLOQUEA = set(TILE_ORDER) - LIBRE
+CODE = {
+    's': 'adoquin', 'B': 'baldosa', 'g': 'cesped', 'G': 'cesped2', 'f': 'flores', 'p': 'camino', 'c': 'calle', '-': 'raya-h', '|': 'raya-v',
+    'z': 'cebra', '=': 'puente', 'T': 'tejado', 't': 'tejado-bajo', '^': 'tejado-pico', 'W': 'pared', 'V': 'ventana', 'P': 'puerta',
+    'w': 'pared-madera', 'D': 'puerta-madera', 'Y': 'almena', 'X': 'piedra', 'o': 'arco-piedra', 'm': 'almena-roja', 'M': 'muralla',
+    'R': 'reloj', 'A': 'arco', 'n': 'naranjo', 'N': 'naranjo-alto', 'a': 'arbol', 'á': 'arbol-alto', 'u': 'arbusto', 'L': 'farola', 'l': 'farola-alta', 'b': 'banco',
+    'k': 'puesto', 'K': 'puesto2', 'e': 'buzon', 'q': 'papelera', 'v': 'valla', 'i': 'cartel',
+}
 
 
 class Mapa:
@@ -24,19 +32,43 @@ class Mapa:
         self.w, self.h = w, h
         self.suelo = [[sol] * w for _ in range(h)]
         self.alto = [['.'] * w for _ in range(h)]
+        # au-dessus des personnages (le haut des réverbères) : ne bloque pas
+        self.techo = [['.'] * w for _ in range(h)]
         self.objs = []
 
     def rect(self, layer, x, y, w, h, ch):
-        grid = self.suelo if layer == 'suelo' else self.alto
+        grid = getattr(self, layer)
         for j in range(y, y + h):
             for i in range(x, x + w):
                 grid[j][i] = ch
 
-    def row(self, y, x, text):
-        """Pose une rangée de l'étage du dessus ; « . » laisse la case libre."""
+    def row(self, y, x, text, layer='alto'):
+        """Pose une rangée ; « . » laisse la case libre."""
         for i, ch in enumerate(text):
             if ch != '.':
-                self.alto[y][x + i] = ch
+                getattr(self, layer)[y][x + i] = ch
+
+    def casas(self, y, x, facade):
+        """Une rangée de maisons : toit sur deux rangées, puis la façade (W mur, V fenêtre, P porte, « . » rien)."""
+        for i, ch in enumerate(facade):
+            if ch == '.':
+                continue
+            self.alto[y][x + i] = 'T'
+            self.alto[y + 1][x + i] = 't'
+            self.alto[y + 2][x + i] = ch
+
+    def farola(self, x, y):
+        self.alto[y][x] = 'L'
+        if y > 0:
+            self.techo[y - 1][x] = 'l'
+
+    def agua(self, x, y, w, h):
+        """Bassin ou fleuve, avec ses bords (centre, côtés, coins)."""
+        for j in range(y, y + h):
+            for i in range(x, x + w):
+                n, s, o, e = j == y, j == y + h - 1, i == x, i == x + w - 1
+                side = ('n' if n else 's' if s else '') + ('o' if o else 'e' if e else '')
+                self.alto[j][i] = {'': '~', 'n': '~n', 's': '~s', 'o': '~o', 'e': '~e', 'no': '~no', 'ne': '~ne', 'so': '~so', 'se': '~se'}[side]
 
     def obj(self, name, type_, x, y, w=1, h=1, **props):
         o = {'name': name, 'type': type_, 'x': x * 16, 'y': y * 16, 'width': w * 16, 'height': h * 16, 'rotation': 0, 'visible': True}
@@ -44,15 +76,29 @@ class Mapa:
             o['properties'] = [{'name': k, 'type': 'string', 'value': v} for k, v in props.items()]
         self.objs.append(o)
 
+    def arboles(self):
+        """Chaque arbre posé (bas) reçoit sa tête dans la couche du dessus."""
+        for y in range(1, self.h):
+            for x in range(self.w):
+                if self.alto[y][x] in ('n', 'a') and self.techo[y - 1][x] == '.':
+                    self.techo[y - 1][x] = 'N' if self.alto[y][x] == 'n' else 'á'
+
     def tmj(self):
+        self.arboles()
+        def gid(ch):
+            if ch == '.':
+                return 0
+            if ch.startswith('~'):
+                return GID['agua' + ('-' + ch[1:] if len(ch) > 1 else '')]
+            return GID[CODE[ch]]
         layer = lambda i, name, g: {'type': 'tilelayer', 'id': i, 'name': name, 'width': self.w, 'height': self.h, 'x': 0, 'y': 0, 'opacity': 1, 'visible': True,
-                                     'data': [GID[CODE[ch]] if ch != '.' else 0 for row in g for ch in row]}
+                                     'data': [gid(ch) for row in g for ch in row]}
         objs = [{'id': k + 1, **o} for k, o in enumerate(self.objs)]
         return {
             'type': 'map', 'version': '1.10', 'tiledversion': '1.11.0', 'orientation': 'orthogonal', 'renderorder': 'right-down',
-            'width': self.w, 'height': self.h, 'tilewidth': 16, 'tileheight': 16, 'infinite': False, 'nextlayerid': 4, 'nextobjectid': len(objs) + 1,
-            'layers': [layer(1, 'suelo', self.suelo), layer(2, 'alto', self.alto),
-                       {'type': 'objectgroup', 'id': 3, 'name': 'objetos', 'draworder': 'topdown', 'x': 0, 'y': 0, 'opacity': 1, 'visible': True, 'objects': objs}],
+            'width': self.w, 'height': self.h, 'tilewidth': 16, 'tileheight': 16, 'infinite': False, 'nextlayerid': 5, 'nextobjectid': len(objs) + 1,
+            'layers': [layer(1, 'suelo', self.suelo), layer(2, 'alto', self.alto), layer(3, 'techo', self.techo),
+                       {'type': 'objectgroup', 'id': 4, 'name': 'objetos', 'draworder': 'topdown', 'x': 0, 'y': 0, 'opacity': 1, 'visible': True, 'objects': objs}],
             'tilesets': [{'firstgid': 1, 'name': 'teselas', 'image': '../../../../public/graficos/teselas.png', 'imagewidth': 16 * len(TILE_ORDER), 'imageheight': 16,
                           'tilewidth': 16, 'tileheight': 16, 'tilecount': len(TILE_ORDER), 'columns': len(TILE_ORDER), 'margin': 0, 'spacing': 0,
                           'tiles': [{'id': GID[n] - 1, 'type': n, 'properties': [{'name': 'bloquea', 'type': 'bool', 'value': True}]} for n in TILE_ORDER if n in BLOQUEA]}],
@@ -62,36 +108,44 @@ class Mapa:
 def sevilla():
     m = Mapa(32, 24)
     # maisons du haut ; la calle del Sol (colonnes 24-25) descend du nord jusqu'au fleuve
-    m.rect('alto', 0, 0, 24, 2, 'T')
-    m.rect('alto', 26, 0, 6, 2, 'T')
-    m.row(2, 0, 'WVWPWVWVWVPWWVWVWPWVWVWV..WVWPWV')
+    m.casas(0, 0, 'WVWPWVWVWVPWWVWVWPWVWVWV..WVWPWV')
     m.rect('suelo', 24, 0, 2, 19, 'c')
-    # la plaza de los Naranjos : fontaine au centre, azulejos, orangers, bancs, réverbères
-    m.rect('suelo', 8, 5, 8, 6, 'a')
+    m.rect('alto', 24, 0, 2, 3, '.')
+    # la plaza de los Naranjos : pavés, fontaine au centre sur dalles de pierre, orangers, bancs, réverbères
+    m.rect('suelo', 8, 5, 8, 6, 'B')
     for x, y in [(2, 5), (2, 6), (3, 6), (2, 9), (2, 10), (3, 9), (20, 5), (20, 6), (21, 6), (20, 9), (20, 10), (21, 9)]:
-        m.suelo[y][x] = 'g'
-    m.rect('alto', 10, 6, 4, 4, 'd')
-    m.rect('alto', 11, 7, 2, 2, '~')
+        m.suelo[y][x] = 'f' if (x + y) % 3 == 0 else 'g'
+    m.agua(10, 6, 4, 4)
     for x, y in [(6, 4), (16, 4), (2, 5), (20, 5), (2, 10), (20, 10), (6, 11), (16, 11), (28, 5), (28, 10)]:
         m.alto[y][x] = 'n'
     for x, y in [(1, 4), (21, 4), (1, 11), (21, 11), (27, 7)]:
-        m.alto[y][x] = 'L'
+        m.farola(x, y)
     m.alto[7][2] = m.alto[7][21] = m.alto[8][30] = 'b'
-    # l'avenida del Río, puis la gare (à gauche quand on descend la calle del Sol)
+    m.alto[6][5] = 'k'   # l'étal de fleurs de Lola
+    m.alto[6][4] = 'K'
+    m.alto[4][27] = 'e'
+    m.alto[11][29] = 'q'
+    # l'avenida del Río, un passage piéton devant la plaza, puis la gare (à gauche quand on descend la calle del Sol)
     m.rect('suelo', 0, 13, 32, 2, 'c')
-    m.rect('alto', 27, 15, 5, 2, 'T')
-    m.row(17, 27, 'WRPRW')
+    m.suelo[13][12] = m.suelo[14][12] = 'z'
+    m.casas(15, 27, 'WRPRW')
     for x in (3, 9, 15, 21):
         m.alto[16][x] = 'n'
     m.alto[16][6] = m.alto[16][18] = 'b'
+    for x in (1, 12):
+        m.farola(x, 17)
     # le fleuve, un pont étroit, et de l'autre côté le jardin de la tour
-    m.rect('alto', 0, 19, 32, 2, '~')
+    m.agua(0, 19, 32, 2)
     m.alto[19][8] = m.alto[20][8] = '.'
     m.suelo[19][8] = m.suelo[20][8] = '='
     m.rect('suelo', 0, 21, 32, 3, 'g')
-    m.rect('alto', 7, 22, 3, 2, 't')
+    for x in range(0, 32, 5):
+        m.suelo[22][x] = 'f'
+    m.row(22, 7, 'YYY')
+    m.row(23, 7, 'XoX')
     for x in (3, 13, 17, 25):
         m.alto[22][x] = 'n'
+    m.alto[21][20] = m.alto[23][29] = 'u'
 
     m.obj('inicio', 'inicio', 12, 12)
     m.obj('florista', 'npc', 5, 7)
@@ -124,21 +178,26 @@ def sevilla():
 def cordoba():
     m = Mapa(24, 16)
     # la gare en haut à gauche, des maisons fleuries
-    m.rect('alto', 0, 0, 24, 2, 'T')
-    m.row(2, 0, 'WRPRWVWVWVWVWVWVWVWVWVWV')
+    m.casas(0, 0, 'WRPRWVWVWVWVWVWVWVWVWVWV')
     # la calle de las Flores (horizontale) et la calle del Puente (verticale, jusqu'au fleuve)
     m.rect('suelo', 0, 3, 24, 2, 'c')
     m.rect('suelo', 11, 3, 2, 10, 'c')
+    m.suelo[3][11] = m.suelo[4][11] = 'z'
     # à gauche : un patio fleuri ; à droite : un grand bâtiment aux arcs bicolores
-    m.rect('suelo', 1, 6, 8, 6, 'a')
+    m.rect('suelo', 1, 6, 8, 6, 'B')
     for x, y in [(1, 6), (8, 6), (1, 11), (8, 11), (4, 8)]:
         m.alto[y][x] = 'n'
+    for x, y in [(2, 6), (7, 6), (2, 11), (7, 11)]:
+        m.suelo[y][x] = 'f'
     m.alto[9][6] = 'b'
-    m.rect('alto', 14, 5, 9, 2, 'T')
+    m.rect('alto', 14, 5, 9, 1, 'T')
+    m.rect('alto', 14, 6, 9, 1, 't')
     m.row(7, 14, 'AAAAAAAAA')
     m.alto[10][15] = m.alto[10][21] = 'n'
+    m.farola(10, 6)
+    m.farola(13, 9)
     # le fleuve et le vieux pont
-    m.rect('alto', 0, 13, 24, 2, '~')
+    m.agua(0, 13, 24, 2)
     m.alto[13][11] = m.alto[14][11] = '.'
     m.suelo[13][11] = m.suelo[14][11] = '='
     m.rect('suelo', 0, 15, 24, 1, 'g')
@@ -157,32 +216,30 @@ def cordoba():
 
 
 def granada():
-    m = Mapa(24, 16)
-    # la gare en haut à gauche ; la ville en bas ; sur la colline, le palais entouré de sa muraille
-    m.rect('alto', 0, 0, 8, 2, 'T')
-    m.row(2, 0, 'WRPRWVWV')
+    m = Mapa(24, 16, sol='g')
+    # la gare en haut à gauche ; la ville en bas ; sur la colline, le palais entouré de sa muraille rouge
+    m.casas(0, 0, 'WRPRWVWV')
     m.rect('suelo', 0, 3, 8, 2, 'c')
-    m.rect('suelo', 2, 3, 2, 10, 'c')
+    m.rect('suelo', 2, 3, 2, 10, 'p')
     m.rect('suelo', 0, 11, 24, 2, 'c')
-    # la muraille : une seule porte, en bas
-    m.rect('alto', 10, 0, 14, 1, 'M')
-    m.rect('alto', 10, 0, 1, 10, 'M')
-    m.rect('alto', 23, 0, 1, 10, 'M')
+    m.rect('alto', 10, 0, 14, 1, 'm')
+    m.rect('alto', 10, 1, 1, 9, 'M')
+    m.rect('alto', 23, 1, 1, 9, 'M')
     m.rect('alto', 10, 9, 14, 1, 'M')
     m.alto[9][16] = '.'
-    m.suelo[9][16] = m.suelo[10][16] = 'c'
-    # dans le palais : jardins, fontaines, et un patio de mosaïques avec sa fontaine
+    m.suelo[9][16] = m.suelo[10][16] = 'p'
+    # dans le palais : jardins, bassins, et un patio de mosaïques avec sa fontaine
     m.rect('suelo', 11, 1, 12, 8, 'g')
-    m.rect('suelo', 17, 1, 6, 6, 'a')
-    m.rect('alto', 19, 2, 3, 3, 'd')
-    m.alto[3][20] = '~'
-    m.rect('alto', 12, 6, 2, 2, 'd')
-    m.alto[6][12] = '~'
+    m.rect('suelo', 17, 1, 6, 6, 'B')
+    m.agua(19, 2, 3, 3)
+    m.agua(12, 6, 2, 2)
     for x, y in [(11, 1), (11, 4), (15, 1), (15, 4), (16, 7), (22, 8)]:
-        m.alto[y][x] = 'n'
+        m.alto[y][x] = 'a'
+    for x, y in [(12, 2), (13, 3), (14, 2), (12, 4)]:
+        m.suelo[y][x] = 'f'
     for x in (6, 14, 19):
-        m.alto[13][x] = 'n'
-    m.rect('alto', 0, 14, 24, 2, 'T')
+        m.alto[10][x] = 'n'
+    m.casas(13, 0, 'WVWPWVWVWVWPWVWVWVWPWVWV')
 
     m.obj('inicio', 'inicio', 2, 3)
     m.obj('estacion-granada', 'estacion', 2, 2)

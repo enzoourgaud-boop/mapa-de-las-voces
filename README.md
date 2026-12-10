@@ -47,9 +47,12 @@ Après une modification, `npm run valider` vérifie que tout est cohérent : ré
 
 Les documents de cours ne sont jamais publiés : leur texte est transcrit dans [`sources/contenu-sequence.md`](sources/contenu-sequence.md). Ce qui ne vient pas d'eux est listé dans [`docs/A_VERIFIER.md`](docs/A_VERIFIER.md).
 
-## Graphismes
+## Graphismes, musique
 
-Tout est dessiné pour le jeu, pixel par pixel, par le script `scripts/dibujar.py` (`npm run graficos`) : aucune image extérieure, aucun personnage de film.
+- **Décors et habitants** : packs **« Tiny Town »** et **« RPG Urban Pack »** de Kenney (www.kenney.nl), sous licence **CC0** (domaine public : usage libre, même commercial, sans obligation de citer ; on le cite quand même). Les murs sont éclaircis à la chaux, la muraille de Granada rougie, deux habitants recolorés.
+- **Dessinés pour le jeu** : Totopo, le Silencio, le panier, le plan, le pont, les arcs de Córdoba (`scripts/dibujar.py`).
+- **Musique et bruitages** : fabriqués par le navigateur (Web Audio), mélodies originales sur la cadence andalouse ; aucun fichier audio.
+- Pour refaire les planches après une modification : télécharger les deux packs (gratuits), les décompresser, puis `python3 scripts/atlas.py <dossier tiny-town> <dossier rpg-urban-pack>` et `python3 scripts/mapas.py`.
 
 ## Pour le développement
 
