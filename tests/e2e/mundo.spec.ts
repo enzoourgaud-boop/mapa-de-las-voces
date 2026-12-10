@@ -180,3 +180,16 @@ test('le jeu fonctionne hors ligne une fois chargé', async ({ page, context }) 
   await expect(page.locator('.dialogo-mundo .replica')).toContainText('Me llamo Lola');
   await context.setOffline(false);
 });
+
+test('à la souris ou au doigt : on clique une case, l’élève y va ; un appui bref dans une autre direction fait seulement tourner', async ({ page }) => {
+  await start(page);
+  expect(await position(page)).toEqual({ x: 12, y: 12 });
+  // un appui bref vers la gauche : l'élève se tourne, sans avancer
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('.lienzo')).toHaveAttribute('data-pos', '12,12,izquierda');
+  // clic trois cases à gauche (la caméra est centrée sur l'élève : 240 × 160 pixels de jeu)
+  const box = (await page.locator('.lienzo canvas').boundingBox())!;
+  const scale = box.width / 240;
+  await page.mouse.click(box.x + box.width / 2 - 3 * 16 * scale, box.y + box.height / 2);
+  await expect(page.locator('.lienzo')).toHaveAttribute('data-pos', /^9,12,/);
+});

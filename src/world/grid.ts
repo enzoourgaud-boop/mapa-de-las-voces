@@ -64,6 +64,15 @@ export class Grid {
     return x >= 0 && y >= 0 && x < this.w && y < this.h && !this.blocked[y * this.w + x] && !this.thingAt(x, y);
   }
 
+  /** Directions pour aller de a jusque sur la case libre b (null si impossible). */
+  routeTo(a: Cell, b: Cell): Dir[] | null {
+    if (!this.free(b.x, b.y)) return null;
+    if (a.x === b.x && a.y === b.y) return [];
+    const r = this.pathTo(a, b);
+    // pathTo s'arrête à côté de b, tourné vers lui : le dernier pas entre dans b
+    return r;
+  }
+
   /** Directions pour aller de a jusqu'à une case libre voisine de b, tourné vers b (null si impossible). */
   pathTo(a: Cell, b: Cell): Dir[] | null {
     const key = (c: Cell) => c.y * this.w + c.x;

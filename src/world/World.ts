@@ -27,11 +27,24 @@ export interface Controls {
   talk(): void;
 }
 
+type Tint = { colorMatrix: { reset(): unknown; saturate(v: number, multiply?: boolean): unknown } };
+
+/** Temps d'un pas (ms) : assez lent pour s'arrêter pile où l'on veut. */
+const PASO = 260;
+/** Appui plus court que ça dans une nouvelle direction : on se tourne seulement, sans avancer. */
+const GIRO = 140;
+
 /** Ce que l'interface peut demander au monde. */
 export interface WorldApi {
   controls: Controls;
   /** Retire un objet ramassé ou un habitant parti. */
   remove(id: string): void;
+  /** Habitants qui attendent l'élève : un « ! » au-dessus d'eux. */
+  marks(ids: string[]): void;
+  /** Une voix revient : petite fête au-dessus de l'habitant. */
+  celebrate(id: string): void;
+  /** Couleurs du monde, de 0 (gris, le Silencio partout) à 1 (toutes les voix rendues). */
+  color(ratio: number): void;
   destroy(): void;
 }
 
@@ -59,6 +72,16 @@ class Plaza extends Phaser.Scene {
   private dogPos = { x: 0, y: 0 };
   private facing: Dir = 'arriba';
   private moving = false;
+  /** Tant que l'heure n'est pas passée, on vient seulement de se tourner : pas encore de pas. */
+  private turnUntil = 0;
+  /** Chemin suivi après un clic (ou un toucher) sur la carte, et ce qu'on fait au bout. */
+  private route: Dir[] = [];
+  private routeTalk = false;
+  private target?: Phaser.GameObjects.Rectangle;
+  private bangs = new Map<string, Phaser.GameObjects.Image>();
+  private tint?: Tint;
+  /** Demandes reçues avant que la scène soit prête (l'interface peut parler au monde avant son premier affichage). */
+  private early: { marks?: string[]; color?: number } = {};
 
   constructor(private opts: WorldOptions, readonly controls: Controls) {
     super('plaza');
@@ -102,16 +125,55 @@ class Plaza extends Phaser.Scene {
 
     const cam = this.cameras.main;
     cam.setBounds(0, 0, this.grid.w * T, this.grid.h * T);
-    cam.startFollow(this.player, true);
+    cam.startFollow(this.player, true, 0.2, 0.2);
+    if (!this.reduced()) cam.fadeIn(500, 26, 15, 43);
+    // le Silencio a volé les couleurs : elles reviennent avec les voix (filtre WebGL ; sans WebGL, le monde reste en couleurs)
+    try {
+      this.tint = (cam as unknown as { filters?: { internal: { addColorMatrix(): Tint } } }).filters?.internal.addColorMatrix();
+    } catch {
+      this.tint = undefined;
+    }
+    // « ! » au-dessus des habitants qui attendent : dessiné une fois, en pixels
+    const g = this.add.graphics();
+    g.fillStyle(0x1a0f2b).fillRect(0, 0, 7, 10).fillStyle(0xffd23f).fillRect(1, 1, 5, 8).fillStyle(0x1a0f2b).fillRect(3, 2, 1, 4).fillRect(3, 7, 1, 1);
+    g.generateTexture('bang', 7, 10);
+    g.destroy();
     this.opts.onMove?.(this.pos.x, this.pos.y, this.facing);
+    if (this.early.marks) this.marks(this.early.marks);
+    if (this.early.color !== undefined) this.color(this.early.color);
+
+    // souris et toucher : on va où l'on clique ; sur un habitant ou un objet, on y va et on lui parle
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
+      if (this.opts.paused()) return;
+      const x = Math.floor(p.worldX / T), y = Math.floor(p.worldY / T);
+      const thing = this.grid.thingAt(x, y);
+      const r = thing ? this.grid.pathTo(this.pos, { x, y }) : this.grid.routeTo(this.pos, { x, y });
+      if (!r) return;
+      this.route = r;
+      this.routeTalk = !!thing;
+      this.controls.held = this.controls.tap = null;
+      this.target?.destroy();
+      this.target = this.add.rectangle(x * T + T / 2, y * T + T / 2, T - 2, T - 2).setStrokeStyle(1, 0xffd23f).setDepth(5);
+      if (!r.length && thing) this.talk();
+    });
 
     // clavier : on écoute la page nous-mêmes, pour ne jamais gêner la saisie dans les champs de réponse
     const typing = (e: KeyboardEvent) => e.target instanceof HTMLElement && !!e.target.closest('input, textarea, select, button, [contenteditable]');
     const down = (e: KeyboardEvent) => {
       if (this.opts.paused() || typing(e) || e.repeat && !(e.code in KEYS)) return;
       if (e.code in KEYS) {
-        this.controls.held = this.controls.tap = KEYS[e.code];
+        const d = KEYS[e.code];
         e.preventDefault();
+        this.route = [];
+        this.target?.destroy();
+        if (e.repeat || this.controls.held === d) return;
+        // nouvelle direction, à l'arrêt : on se tourne d'abord ; si la touche reste appuyée, on marche
+        if (!this.moving && d !== this.facing) {
+          this.face(d);
+          this.turnUntil = this.time.now + GIRO;
+          this.controls.held = d;
+          this.controls.tap = null;
+        } else this.controls.held = this.controls.tap = d;
       } else if (e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault();
         this.controls.talk();
@@ -129,6 +191,42 @@ class Plaza extends Phaser.Scene {
     this.controls.talk = () => this.talk();
   }
 
+  private face(d: Dir) {
+    this.facing = d;
+    this.player.anims.stop();
+    this.player.setFrame(SHEET_ROW.jugador * 8 + DIRS.indexOf(d) * 2);
+    this.opts.onMove?.(this.pos.x, this.pos.y, d);
+  }
+
+  marks(ids: string[]) {
+    if (!this.grid) return void (this.early.marks = ids);
+    for (const [id, b] of this.bangs) if (!ids.includes(id)) (b.destroy(), this.bangs.delete(id));
+    for (const id of ids) {
+      const c = this.grid.npcs.get(id);
+      if (!c || this.bangs.has(id) || this.grid.gone.has(id)) continue;
+      const b = this.add.image(c.x * T + T / 2, c.y * T - 5, 'bang').setDepth(6);
+      if (!this.reduced()) this.tweens.add({ targets: b, y: b.y - 2, duration: 400, yoyo: true, repeat: -1 });
+      this.bangs.set(id, b);
+    }
+  }
+
+  celebrate(id: string) {
+    const c = this.grid?.npcs.get(id);
+    if (!c || this.reduced()) return;
+    for (let k = 0; k < 6; k++) {
+      const n = this.add.text(c.x * T + T / 2, c.y * T, '♪', { fontFamily: 'sans-serif', fontSize: '10px', color: ['#ffd23f', '#ff3d8b', '#22d1c6'][k % 3] }).setOrigin(0.5).setDepth(7);
+      this.tweens.add({ targets: n, x: n.x + (k - 2.5) * 6, y: n.y - 18 - (k % 2) * 6, alpha: 0, duration: 1100, delay: k * 90, onComplete: () => n.destroy() });
+    }
+  }
+
+  color(ratio: number) {
+    if (!this.grid) return void (this.early.color = ratio);
+    if (!this.tint) return;
+    this.tint.colorMatrix.reset();
+    // gris au départ, mais jamais complètement : il faut lire la carte
+    this.tint.colorMatrix.saturate(-0.75 * (1 - Math.max(0, Math.min(1, ratio))));
+  }
+
   /** Parle à l'habitant de la case d'en face. */
   private talk() {
     if (this.opts.paused() || this.moving) return;
@@ -138,13 +236,26 @@ class Plaza extends Phaser.Scene {
   }
 
   remove(id: string) {
+    if (!this.grid) return;
+    this.bangs.get(id)?.destroy();
+    this.bangs.delete(id);
     this.grid.gone.add(id);
     this.items.get(id)?.destroy();
     this.items.delete(id);
   }
 
   update() {
-    const d = this.controls.held ?? this.controls.tap;
+    if (this.opts.paused()) this.route = [];
+    const auto = this.route[0];
+    const d = auto ?? (this.time.now < this.turnUntil ? null : this.controls.held ?? this.controls.tap);
+    if (!this.moving && auto && this.route.length === 1 && this.routeTalk) {
+      // dernier pas d'un chemin vers un habitant : on se tourne vers lui et on lui parle
+      this.route = [];
+      this.target?.destroy();
+      this.face(auto);
+      this.talk();
+      return;
+    }
     if (this.moving || !d || this.opts.paused()) {
       if (!this.moving) {
         this.player.anims.stop();
@@ -154,9 +265,12 @@ class Plaza extends Phaser.Scene {
     }
     this.facing = d;
     this.controls.tap = null;
+    if (auto) this.route.shift();
+    if (auto && !this.route.length) this.target?.destroy();
     const [dx, dy] = STEP[d];
     const nx = this.pos.x + dx, ny = this.pos.y + dy;
     if (!this.grid.free(nx, ny)) {
+      this.route = [];
       // mur ou habitant : on se tourne seulement
       this.player.setFrame(SHEET_ROW.jugador * 8 + DIRS.indexOf(d) * 2);
       this.opts.onMove?.(this.pos.x, this.pos.y, d);
@@ -169,7 +283,7 @@ class Plaza extends Phaser.Scene {
     this.moving = true;
     this.player.play(`jugador-${d}`, true);
     this.dog.play(`totopo-${dogDir}`, true);
-    const dur = this.reduced() ? 1 : 170;
+    const dur = this.reduced() ? 1 : PASO;
     this.tweens.add({ targets: this.dog, x: this.dogPos.x * T + T / 2, y: this.dogPos.y * T + T / 2, duration: dur });
     this.tweens.add({
       targets: this.player, x: nx * T + T / 2, y: ny * T + T / 2, duration: dur,
@@ -192,8 +306,9 @@ export function startWorld(opts: WorldOptions): WorldApi {
   const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: opts.parent,
-    width: 320,
-    height: 208,
+    // vue rapprochée : 15 × 10 cases, les personnages sont plus grands
+    width: 240,
+    height: 160,
     pixelArt: true,
     backgroundColor: '#1a0f2b',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
@@ -203,5 +318,8 @@ export function startWorld(opts: WorldOptions): WorldApi {
     input: { keyboard: false },
     scene: plaza,
   });
-  return { controls, remove: id => plaza.remove(id), destroy: () => game.destroy(true) };
+  return {
+    controls, remove: id => plaza.remove(id), marks: ids => plaza.marks(ids), celebrate: id => plaza.celebrate(id), color: r => plaza.color(r),
+    destroy: () => game.destroy(true),
+  };
 }

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
-import { Grid, type Dir } from '../../src/world/grid';
+import { Grid, type Dir, STEP } from '../../src/world/grid';
 
 const DIR = join(import.meta.dirname, '..', '..', 'content', '4e', 'sevilla');
 const mapOf = (id: string) => JSON.parse(readFileSync(join(DIR, 'mapas', `${id}.tmj`), 'utf8'));
@@ -43,11 +43,17 @@ export async function walkTo(page: Page, target: string, gone: string[] = []) {
   for (const id of gone) g.gone.add(id);
   const path = g.pathTo(await position(page), g.npcs.get(target) ?? g.objetos.get(target) ?? g.estaciones.get(target) ?? g.lugares.get(target)!);
   if (!path) throw new Error(`pas de chemin vers ${target}`);
-  for (const d of path) {
-    const before = await page.locator('.lienzo').getAttribute('data-pos');
-    // un appui bref = un pas (ou un demi-tour face à un obstacle, qui peut ne rien changer)
+  const pos = () => page.locator('.lienzo').getAttribute('data-pos');
+  const press = async (d: Dir) => {
+    const before = await pos();
     await page.keyboard.press(KEY[d]);
-    await page.waitForFunction(b => document.querySelector('.lienzo')?.getAttribute('data-pos') !== b, before, { timeout: 600 }).catch(() => {});
+    await page.waitForFunction(b => document.querySelector('.lienzo')?.getAttribute('data-pos') !== b, before, { timeout: 800 }).catch(() => {});
+  };
+  for (const d of path) {
+    // un appui bref dans une nouvelle direction fait seulement tourner ; un second appui fait le pas
+    if (!(await pos())!.endsWith(`,${d}`)) await press(d);
+    const p = await position(page), [dx, dy] = STEP[d];
+    if (g.free(p.x + dx, p.y + dy)) await press(d);
   }
   const end = await position(page);
   const t = g.npcs.get(target) ?? g.objetos.get(target) ?? g.estaciones.get(target) ?? g.lugares.get(target)!;

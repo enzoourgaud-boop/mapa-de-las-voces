@@ -16,6 +16,7 @@ import { Grid, type Dir } from '../world/grid';
 import { type Controls, startWorld, type WorldApi } from '../world/World';
 import { QuizView } from './Answer';
 import { Profesor } from './Profesor';
+import { efecto, musica, setSonido } from './sonido';
 
 const mapFiles = import.meta.glob('../../content/4e/sevilla/mapas/*.tmj', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const maps = Object.fromEntries(Object.entries(mapFiles).map(([f, raw]) => [f.split('/').pop()!.slice(0, -4), JSON.parse(raw)]));
@@ -160,7 +161,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
   const [fr, setFr] = useState(false);
   const [panel, setPanel] = useState<'misiones' | 'opciones' | 'viaje' | null>(null);
   const [flair, setFlair] = useState<string | null>(null);
-  const [opts, setOpts] = useState(() => store.get('opciones', { dys: false, reduit: false }));
+  const [opts, setOpts] = useState(() => ({ dys: false, reduit: false, musica: true, efectos: true, ...store.get('opciones', {}) }));
   const [pos, setPos] = useState('');
   const [zona, setZona] = useState<string | null>(null);
   const worldRef = useRef<HTMLDivElement>(null);
@@ -189,13 +190,29 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
       },
     });
     world.current = w;
+    musica(mapa);
     return () => w.destroy();
   }, [mapa]);
   useEffect(() => {
     document.documentElement.classList.toggle('dys', opts.dys);
     document.documentElement.classList.toggle('reduit', opts.reduit);
+    setSonido(opts);
     store.set('opciones', opts);
   }, [opts]);
+  useEffect(() => () => musica(null), []);
+  // après chaque changement : « ! » sur les habitants qui attendent, couleurs selon les voix rendues
+  useEffect(() => {
+    const w = world.current;
+    if (!w) return;
+    const attend = Object.keys(quartier.npcs).filter(id => {
+      if (prog.s.cogidos.includes(id)) return false;
+      if (prog.pendiente(id)) return true;
+      if (quartier.npcs[id].pregunta && !prog.s.voces.includes(id)) return true;
+      return prog.misiones().some(x => x.paso?.tipo === 'volver' && x.paso.npc === id);
+    });
+    w.marks(attend);
+    w.color(prog.s.voces.length / Math.max(1, Object.values(quartier.npcs).filter(n => n.pregunta).length));
+  });
 
   /** Entrer dans un moment de la conversation : une question se tire à ce moment-là. */
   const enter = (t: Talk): Talk => {
@@ -205,6 +222,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
     return { ...t, quiz: { asked, fb: null, hidden: [], help: null } };
   };
   const open = (t: Pick<Talk, 'title' | 'npc' | 'beats'> & { goal?: Goal }) => {
+    efecto('hablar');
     setFr(false);
     setFlair(null);
     setTalk(enter({ goal: null, ...t, i: 0, picked: null, quiz: null }));
@@ -240,6 +258,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
       const r = prog.objeto(what.id);
       if (r.ok) {
         world.current?.remove(what.id);
+        efecto('hallazgo');
         save();
         const owner = r.mision!.pasos.find(p => p.tipo === 'volver');
         return open({ title: 'Totopo', npc: null, beats: [{ t: 'totopo', text: `Ouaf ! C'est bien ça : tu as trouvé ${name}.${owner?.tipo === 'volver' ? ` Rapporte-le à ${nombre(owner.npc)}.` : ''}` }] });
@@ -297,6 +316,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
     if (!talk?.quiz || talk.quiz.fb) return;
     const verdict = bank.answer(talk.quiz.asked, v);
     if (!verdict) return;
+    efecto(verdict === 'ko' ? 'mal' : 'bien');
     setTalk({ ...talk, quiz: { ...talk.quiz, fb: { verdict, given: v } } });
     save();
   };
@@ -312,6 +332,8 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
     if (goal?.k === 'voz' && talk.npc && npc) {
       if (ok) {
         const avances = prog.voz(talk.npc);
+        world.current?.celebrate(talk.npc);
+        efecto('voz');
         if (npc.gracias) more.push({ t: 'line', ...npc.gracias });
         for (const a of avances) more.push(...said(a, talk.npc));
         more.push({ t: 'totopo', text: `${npc.nombre.split(',')[0]} a retrouvé sa voix ! +1 🦴` });
@@ -334,6 +356,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
         const victoria = p?.tipo === 'prueba' ? p.victoria : null;
         const av = prog.resuelto(m);
         world.current?.remove(talk.npc);
+        efecto('victoria');
         rest = [];
         if (victoria) more.push({ t: 'line', ...victoria });
         more.push({ t: 'totopo', text: 'Le Silencio s’est dissipé !' }, ...said(av, null));
@@ -374,6 +397,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
   };
   const viajar = (id: string) => {
     if (!prog.viajar(id)) return;
+    efecto('viaje');
     save();
     setPanel(null);
     setZona(null);
@@ -417,7 +441,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
           <h2 id="intro-t">Totopo</h2>
           <p>{quartier.intro}</p>
           <p class="muted">Flèches (ou Z Q S D) pour marcher · Espace ou Entrée pour parler à quelqu'un, ou examiner un objet, en face de toi.</p>
-          <button class="btn" ref={autoF} onClick={() => setIntro(false)}>¡Vamos!</button>
+          <button class="btn" ref={autoF} onClick={() => { setIntro(false); musica(mapa); }}>¡Vamos!</button>
         </div>
       )}
 
@@ -546,8 +570,9 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
   );
 }
 
+type Opts = { dys: boolean; reduit: boolean; musica: boolean; efectos: boolean };
 function Opciones({ opts, setOpts, perfil, code, onRestore, onSalir, onClose }: {
-  opts: { dys: boolean; reduit: boolean }; setOpts: (o: { dys: boolean; reduit: boolean }) => void; perfil: Perfil; code: string;
+  opts: Opts; setOpts: (o: Opts) => void; perfil: Perfil; code: string;
   onRestore: (code: string) => string | null; onSalir: () => void; onClose: () => void;
 }) {
   const [input, setInput] = useState('');
@@ -560,6 +585,12 @@ function Opciones({ opts, setOpts, perfil, code, onRestore, onSalir, onClose }: 
       </label>
       <label class="check">
         <input type="checkbox" checked={opts.reduit} onChange={e => setOpts({ ...opts, reduit: (e.target as HTMLInputElement).checked })} /> Réduire les animations
+      </label>
+      <label class="check">
+        <input type="checkbox" checked={opts.musica} onChange={e => setOpts({ ...opts, musica: (e.target as HTMLInputElement).checked })} /> Musique
+      </label>
+      <label class="check">
+        <input type="checkbox" checked={opts.efectos} onChange={e => setOpts({ ...opts, efectos: (e.target as HTMLInputElement).checked })} /> Bruitages
       </label>
       <h3>Mon code de sauvegarde</h3>
       <p class="codigo" aria-label={`Code : ${code.split('').join(' ')}`}>{code}</p>
