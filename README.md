@@ -18,12 +18,13 @@ Projet en construction : le document de conception est dans [`docs/CONCEPTION.md
 - **Se déplacer** : flèches, ou Z Q S D, ou W A S D ; sur tablette et téléphone, la croix à l'écran.
 - **Parler** : Espace ou Entrée face à un habitant, ou le bouton « Parler ».
 - **Traduire** : dans un dialogue, le bouton 🐾 affiche la traduction française (gratuit, toujours).
+- **Combats** (⚔️) : rendre une voix, c'est un combat contre le Silencio caché dans l'habitant. Chaque bonne réponse lui fait perdre 1 PV (il en a 3), chaque erreur en fait perdre 1 à l'élève (3 aussi). À 0 PV, l'élève bat en retraite et peut revenir plus tard.
 - **Missions** (📜) : un habitant qui retrouve sa voix demande un service, avec un indice en espagnol (« Mi cesta está a la derecha de la fuente »). Il y a des leurres : il faut comprendre l'indice pour trouver le bon objet.
 - **Os de Totopo** (🦴) : 3 au départ, +1 par voix rendue, plus en fin de mission. Un os = deux mauvaises réponses retirées (ou un indice), ou la direction de l'objet cherché.
 - **Almas pendientes** (👻) : une question ratée revient plus tard, même lors d'une autre séance ; un habitant qui a déjà retrouvé sa voix propose de la réviser.
 - **Profils** : sur un PC partagé, chaque élève choisit son surnom ; sa progression est enregistrée à chaque pas.
 - **Itinéraires** : un habitant explique le chemin en espagnol (« toma la calle del Sol, sigue todo recto… »), l'élève le suit ; le nom de la rue s'affiche sous la carte (📍). Plus loin, c'est l'élève qui indique le chemin à un touriste.
-- **Le Silencio** bloque la gare : une épreuve de 5 questions (4 bonnes réponses). Ensuite, le train mène à Córdoba et à Granada.
+- **Le Silencio** bloque la gare : un combat plus dur (4 PV pour lui, 2 pour l'élève). Ensuite, le train mène à Córdoba et à Granada.
 - **Code de sauvegarde** (⚙️) : 22 caractères à recopier. Il sert à continuer sur un autre appareil, et c'est aussi le bilan à donner au professeur.
 - **Options** (⚙️) : police adaptée à la dyslexie, animations réduites.
 
@@ -50,7 +51,7 @@ Les documents de cours ne sont jamais publiés : leur texte est transcrit dans [
 ## Graphismes, musique
 
 - **Décors et habitants** : packs **« Tiny Town »** et **« RPG Urban Pack »** de Kenney (www.kenney.nl), sous licence **CC0** (domaine public : usage libre, même commercial, sans obligation de citer ; on le cite quand même). Les murs sont éclaircis à la chaux, la muraille de Granada rougie, deux habitants recolorés.
-- **Dessinés pour le jeu** : Totopo, le Silencio, le panier, le plan, le pont, les arcs de Córdoba (`scripts/dibujar.py`).
+- **Dessinés pour le jeu** : Totopo et le Silencio dans le style Kenney (`scripts/criaturas.py`) ; le panier, le plan, le pont, les arcs de Córdoba (`scripts/dibujar.py`).
 - **Musique et bruitages** : fabriqués par le navigateur (Web Audio), mélodies originales sur la cadence andalouse ; aucun fichier audio.
 - Pour refaire les planches après une modification : télécharger les deux packs (gratuits), les décompresser, puis `python3 scripts/atlas.py <dossier tiny-town> <dossier rpg-urban-pack>` et `python3 scripts/mapas.py`.
 

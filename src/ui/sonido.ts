@@ -61,6 +61,7 @@ const ESTILOS: Record<string, { paso: number; base: number; tipo: OscillatorType
   sevilla: { paso: 0.22, base: 57, tipo: 'triangle' },
   cordoba: { paso: 0.26, base: 55, tipo: 'sine' },
   granada: { paso: 0.3, base: 52, tipo: 'triangle' },
+  combate: { paso: 0.14, base: 45, tipo: 'square' },
 };
 // cadence andalouse en la mineur : la m – sol – fa – mi (accord de mi majeur), demi-tons depuis la base
 const ACORDES = [[0, 3, 7], [-2, 2, 5], [-4, 0, 3], [-5, -1, 2]];

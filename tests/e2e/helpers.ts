@@ -96,3 +96,15 @@ export async function answer(page: Page, wrong = false) {
   }
   throw new Error(`mode non géré : ${mode}`);
 }
+
+/** Répond juste à toutes les questions de la conversation en cours (combat compris), jusqu'à la fin. Renvoie les textes vus. */
+export async function talkThrough(page: Page): Promise<string[]> {
+  const seen: string[] = [];
+  for (let k = 0; k < 12; k++) {
+    seen.push(...(await advance(page)));
+    if (!(await page.locator('.dialogo-mundo .qa[data-qid]').count())) return seen;
+    await answer(page);
+    await page.locator('.dialogo-mundo').getByRole('button', { name: 'Continuer' }).click();
+  }
+  return seen;
+}

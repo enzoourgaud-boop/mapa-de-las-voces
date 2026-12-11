@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { advance, answer, position, start, walkOnto, walkTo } from './helpers';
+import { advance, answer, position, start, talkThrough, walkOnto, walkTo } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('./');
@@ -20,10 +20,11 @@ test('mission complète : rendre sa voix à Lola, trouver le bon panier, le lui 
   await dlg.getByRole('button', { name: /Traduire/ }).click();
   await expect(dlg.locator('.traduccion')).toContainText("Je m'appelle Lola");
   await page.keyboard.press('Enter');
+  // la question devient un combat contre le Silencio : 3 bonnes réponses le font tomber
   await advance(page);
-  await answer(page);
-  await page.locator('.dialogo-mundo').getByRole('button', { name: 'Continuer' }).click();
-  const said = await advance(page);
+  await expect(page.locator('.cb-escena')).toBeVisible();
+  await expect(page.locator('.cb-ficha-pv.cb-ene')).toContainText('3/3');
+  const said = await talkThrough(page);
   expect(said.join(' ')).toContain('a la derecha de la fuente');
   await expect(page.locator('.voces')).toContainText('1/5');
   await expect(page.locator('.huesos')).toContainText('4');
@@ -78,7 +79,10 @@ test('Totopo aide contre un os ; une erreur crée une alma pendiente, gardée ap
   await expect(dlg.locator('.pista')).toBeVisible();
   if (mode === 'qcm') await expect(dlg.locator('.op.out')).toHaveCount(2);
   await answer(page, true);
+  // le Silencio contre-attaque : un PV de moins, le combat continue
+  await expect(dlg.locator('.cb-ficha-pv.cb-yo')).toContainText('2/3');
   await dlg.getByRole('button', { name: 'Continuer' }).click();
+  await expect(dlg.locator('.qa[data-qid]')).toBeVisible();
   await expect(page.locator('.voces')).toContainText('0/5');
   await expect(page.locator('.almas')).toContainText('1');
   await page.reload();
@@ -94,16 +98,6 @@ test('les flèches ne servent plus à marcher quand un dialogue est ouvert', asy
   await page.waitForTimeout(300);
   expect(await position(page)).toEqual(pos);
 });
-
-/** Répond juste à toutes les questions de la conversation en cours (épreuve comprise), jusqu'à la fin. */
-async function talkThrough(page: import('@playwright/test').Page) {
-  for (let k = 0; k < 12; k++) {
-    await advance(page);
-    if (!(await page.locator('.dialogo-mundo .qa[data-qid]').count())) return;
-    await answer(page);
-    await page.locator('.dialogo-mundo').getByRole('button', { name: 'Continuer' }).click();
-  }
-}
 
 test('le train : vaincre le Silencio, répondre à Carmen, partir à Granada et y suivre un itinéraire', async ({ page }) => {
   const errors: string[] = [];

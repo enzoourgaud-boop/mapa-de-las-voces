@@ -15,6 +15,7 @@ import { Rng } from '../engine/rng';
 import { Grid, type Dir } from '../world/grid';
 import { type Controls, startWorld, type WorldApi } from '../world/World';
 import { QuizView } from './Answer';
+import { Escena, type Lucha } from './Combate';
 import { Profesor } from './Profesor';
 import { efecto, musica, setSonido } from './sonido';
 
@@ -124,10 +125,19 @@ function Perfiles({ onPick }: { onPick: (p: Perfil) => void }) {
 type Beat =
   | ({ t: 'line' } & Linea)
   | { t: 'totopo'; text: string }
+  | { t: 'combate'; text: string }
   | { t: 'quiz'; notions: string[]; review?: boolean; id?: string };
 
 /** Ce que la conversation fait avancer : rendre une voix, résoudre une étape « responder », gagner une épreuve. */
-type Goal = { k: 'voz' } | { k: 'responder'; mision: string } | { k: 'prueba'; mision: string; aciertos: number; need: number } | null;
+type Goal = ({ k: 'voz' } & Pv) | { k: 'responder'; mision: string } | ({ k: 'prueba'; mision: string } & Pv) | null;
+/** Un combat : il faut `need` bonnes réponses (les PV du Silencio) avant `vidas` erreurs (les tiens). */
+type Pv = { aciertos: number; need: number; fallos: number; vidas: number };
+/** Une voix se gagne en combat : 3 PV de chaque côté, donc 5 questions au plus. */
+const VOZ: Pv = { aciertos: 0, need: 3, fallos: 0, vidas: 3 };
+const lucha = (need: number, vidas: number): Beat[] => [
+  { t: 'combate', text: `Combat ! Chaque bonne réponse fait perdre 1 PV au Silencio (il en a ${need}). Chaque erreur t'en fait perdre 1 (tu en as ${vidas}).` },
+  ...Array.from({ length: need + vidas - 1 }, () => ({ t: 'quiz' as const, notions: [] as string[] })),
+];
 
 interface Talk {
   title: string;
@@ -200,6 +210,9 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
     store.set('opciones', opts);
   }, [opts]);
   useEffect(() => () => musica(null), []);
+  // la musique de combat pendant tout le combat, celle de la ville ensuite
+  const enCombate = !!talk?.goal && (talk.goal.k === 'voz' || talk.goal.k === 'prueba') && talk.beats.slice(talk.i).some(b => b.t === 'quiz');
+  useEffect(() => { if (!intro) musica(enCombate ? 'combate' : mapa); }, [enCombate]);
   // après chaque changement : « ! » sur les habitants qui attendent, couleurs selon les voix rendues
   useEffect(() => {
     const w = world.current;
@@ -285,12 +298,12 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
       return open({
         title: npc.nombre,
         npc: id,
-        goal: { k: 'prueba', mision: pend.m.id, aciertos: 0, need: p.aciertos },
-        beats: [{ t: 'line', ...p.texto }, { t: 'totopo', text: `L'épreuve du Silencio : ${p.preguntas} questions, il faut ${p.aciertos} bonnes réponses.` }, ...Array.from({ length: p.preguntas }, () => ({ t: 'quiz' as const, notions: p.notions }))],
+        goal: { k: 'prueba', mision: pend.m.id, aciertos: 0, need: p.aciertos, fallos: 0, vidas: p.preguntas - p.aciertos + 1 },
+        beats: [{ t: 'line', ...p.texto }, ...lucha(p.aciertos, p.preguntas - p.aciertos + 1).map(b => (b.t === 'quiz' ? { ...b, notions: p.notions } : b))],
       });
     }
     if (npc.pregunta && !prog.s.voces.includes(id)) {
-      return open({ title: npc.nombre, npc: id, goal: { k: 'voz' }, beats: [...npc.dialogo.map(l => ({ t: 'line' as const, ...l })), { t: 'quiz', notions: npc.pregunta.notions }] });
+      return open({ title: npc.nombre, npc: id, goal: { k: 'voz', ...VOZ }, beats: [...npc.dialogo.map(l => ({ t: 'line' as const, ...l })), ...lucha(VOZ.need, VOZ.vidas).map(b => (b.t === 'quiz' ? { ...b, notions: npc.pregunta!.notions } : b))] });
     }
     // voix déjà rendue (ou pas de voix à rendre) : révision des almas pendientes, sinon rappel de ce qu'il attend
     if (npc.pregunta && bank.missedFor(npc.pregunta.notions).length) {
@@ -329,15 +342,35 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
     let rest = talk.beats.slice(talk.i + 1);
     const more: Beat[] = [];
     if (ok && talk.quiz.asked.again) more.push({ t: 'totopo', text: '👻 Alma liberada : tu avais raté cette question, tu l’as réussie !' });
-    if (goal?.k === 'voz' && talk.npc && npc) {
-      if (ok) {
-        const avances = prog.voz(talk.npc);
-        world.current?.celebrate(talk.npc);
-        efecto('voz');
-        if (npc.gracias) more.push({ t: 'line', ...npc.gracias });
-        for (const a of avances) more.push(...said(a, talk.npc));
-        more.push({ t: 'totopo', text: `${npc.nombre.split(',')[0]} a retrouvé sa voix ! +1 🦴` });
-      } else more.push({ t: 'line', es: 'Hmm… Vuelve más tarde, por favor.', fr: 'Hmm… Reviens plus tard, s’il te plaît.' });
+    if ((goal?.k === 'voz' || goal?.k === 'prueba') && talk.npc && npc) {
+      goal = { ...goal, aciertos: goal.aciertos + (ok ? 1 : 0), fallos: goal.fallos + (ok ? 0 : 1) };
+      if (goal.aciertos >= goal.need) {
+        // le Silencio n'a plus de PV : les questions restantes ne sont plus posées
+        rest = [];
+        if (goal.k === 'voz') {
+          const avances = prog.voz(talk.npc);
+          world.current?.celebrate(talk.npc);
+          efecto('voz');
+          if (npc.gracias) more.push({ t: 'line', ...npc.gracias });
+          for (const a of avances) more.push(...said(a, talk.npc));
+          more.push({ t: 'totopo', text: `Le Silencio est vaincu : ${npc.nombre.split(',')[0]} a retrouvé sa voix ! +1 🦴` });
+        } else {
+          const p = prog.pendiente(talk.npc)?.paso;
+          const m = quartier.misiones.find(x => x.id === (goal as { mision: string }).mision)!;
+          const victoria = p?.tipo === 'prueba' ? p.victoria : null;
+          const av = prog.resuelto(m);
+          world.current?.remove(talk.npc);
+          efecto('victoria');
+          if (victoria) more.push({ t: 'line', ...victoria });
+          more.push({ t: 'totopo', text: 'Le Silencio s’est dissipé !' }, ...said(av, null));
+        }
+      } else if (goal.fallos >= goal.vidas) {
+        rest = [];
+        more.push(
+          goal.k === 'voz' ? { t: 'line', es: 'Hmm… Vuelve más tarde, por favor.', fr: 'Hmm… Reviens plus tard, s’il te plaît.' } : { t: 'line', es: 'Shhh… Vuelve cuando sepas más.', fr: 'Chut… Reviens quand tu en sauras plus.' },
+          { t: 'totopo', text: 'Plus de PV : on bat en retraite. Révise un peu et reviens, les questions ratées reviendront.' },
+        );
+      }
     } else if (goal?.k === 'responder' && talk.npc) {
       const p = prog.pendiente(talk.npc)?.paso;
       const mision = goal.mision;
@@ -345,25 +378,6 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
         const m = quartier.misiones.find(x => x.id === mision)!;
         more.push({ t: 'line', ...p.gracias }, ...said(prog.resuelto(m), talk.npc));
       } else more.push({ t: 'line', es: 'Perdona, no te entiendo. ¿Lo intentas otra vez?', fr: 'Pardon, je ne te comprends pas. Tu réessaies ?' });
-    } else if (goal?.k === 'prueba' && talk.npc) {
-      const mision = goal.mision;
-      goal = { ...goal, aciertos: goal.aciertos + (ok ? 1 : 0) };
-      const left = rest.filter(b => b.t === 'quiz').length;
-      if (goal.aciertos >= goal.need) {
-        // épreuve gagnée : les questions restantes ne sont plus posées
-        const p = prog.pendiente(talk.npc)?.paso;
-        const m = quartier.misiones.find(x => x.id === mision)!;
-        const victoria = p?.tipo === 'prueba' ? p.victoria : null;
-        const av = prog.resuelto(m);
-        world.current?.remove(talk.npc);
-        efecto('victoria');
-        rest = [];
-        if (victoria) more.push({ t: 'line', ...victoria });
-        more.push({ t: 'totopo', text: 'Le Silencio s’est dissipé !' }, ...said(av, null));
-      } else if (goal.aciertos + left < goal.need) {
-        rest = [];
-        more.push({ t: 'line', es: 'Shhh… Vuelve cuando sepas más.', fr: 'Chut… Reviens quand tu en sauras plus.' }, { t: 'totopo', text: `Il fallait ${goal.need} bonnes réponses. Révise un peu et retente ta chance : les questions ratées reviendront.` });
-      } else if (!ok) more.push({ t: 'totopo', text: 'Raté… mais l’épreuve continue !' });
     } else if (!ok) more.push({ t: 'totopo', text: 'Pas grave : cette question reviendra plus tard.' });
     save();
     const beats = [...talk.beats.slice(0, talk.i + 1), ...more, ...rest];
@@ -416,7 +430,23 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
       🐾 {fr ? 'Cacher la traduction' : 'Traduire'}
     </button>
   );
-  const pruebaInfo = talk?.goal?.k === 'prueba' ? talk.goal : null;
+  const g = talk?.goal?.k === 'voz' || talk?.goal?.k === 'prueba' ? talk.goal : null;
+  const golpe = talk?.quiz?.fb ? (talk.quiz.fb.verdict === 'ko' ? 'yo' : 'ene') : null;
+  const combate: Lucha | null =
+    talk?.npc && g && (beat?.t === 'combate' || beat?.t === 'quiz')
+      ? {
+          npc: talk.npc,
+          nombre: talk.title,
+          sprite: quartier.npcs[talk.npc].sprite,
+          mapa,
+          ene: g.need - g.aciertos - (golpe === 'ene' ? 1 : 0),
+          eneMax: g.need,
+          pv: g.vidas - g.fallos - (golpe === 'yo' ? 1 : 0),
+          pvMax: g.vidas,
+          golpe,
+          intro: beat.t === 'combate',
+        }
+      : null;
 
   return (
     <main id="app" class="mundo">
@@ -446,10 +476,10 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
       )}
 
       {talk && beat && (
-        <div class="panel dialogo-mundo" role="dialog" aria-modal="true" aria-labelledby="npc-t">
-          <h2 id="npc-t">{beat.t === 'totopo' ? 'Totopo' : talk.title}</h2>
-          {pruebaInfo && <p class="prueba" aria-label={`Épreuve : ${pruebaInfo.aciertos} bonnes réponses sur ${pruebaInfo.need} nécessaires`}>{'🔊'.repeat(pruebaInfo.aciertos)}{'·'.repeat(Math.max(0, pruebaInfo.need - pruebaInfo.aciertos))} {pruebaInfo.aciertos}/{pruebaInfo.need}</p>}
-          {beat.t === 'totopo' && <p class="totopo" role="status">🐾 {beat.text}</p>}
+        <div class={`panel dialogo-mundo${combate ? ' combate' : ''}`} role="dialog" aria-modal="true" aria-labelledby="npc-t">
+          <h2 id="npc-t">{beat.t === 'totopo' ? 'Totopo' : combate ? `⚔️ ${talk.title}` : talk.title}</h2>
+          {combate && <Escena {...combate} />}
+          {(beat.t === 'totopo' || beat.t === 'combate') && <p class="totopo" role="status">🐾 {beat.text}</p>}
           {beat.t === 'line' && (
             <>
               <p class="replica" lang="es" aria-live="polite">{beat.es}</p>
@@ -497,7 +527,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
               {beat.t === 'line' && frBtn}
               {!choosing && (
                 <button class="btn" key={`${talk.i}-${talk.picked}`} ref={el => { nextRef.current = el; autoF(el); }} onClick={next}>
-                  {talk.i + 1 >= talk.beats.length ? 'Au revoir' : 'Siguiente ▶'}
+                  {talk.i + 1 >= talk.beats.length ? 'Au revoir' : beat.t === 'combate' ? '¡A luchar! ▶' : 'Siguiente ▶'}
                 </button>
               )}
             </div>

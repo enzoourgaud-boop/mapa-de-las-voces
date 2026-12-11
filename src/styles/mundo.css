@@ -79,3 +79,64 @@
 .profesor table { border-collapse: collapse; width: 100%; font-size: .95rem; }
 .profesor th, .profesor td { border-bottom: 1px solid var(--noche-3); padding: 6px 8px; text-align: left; vertical-align: top; }
 .profesor tr.error td { color: var(--rosa); }
+
+/* --- combat : la conversation devient un duel contre le Silencio --- */
+.panel.combate { max-height: calc(100vh - 20px); width: min(820px, calc(100% - 16px)); }
+.cb-escena {
+  --s: 5; position: relative; flex: 0 0 auto; height: clamp(170px, 34vh, 280px); border-radius: 10px; overflow: hidden;
+  background: linear-gradient(#f6c77d, #e88f5a 55%, #8fbf6a 55%, #6fa14f);
+}
+.cb-escena.cordoba { background: linear-gradient(#f3d9a2, #d9895f 55%, #c9a46a 55%, #a7834d); }
+.cb-escena.granada { background: linear-gradient(#b9d7ef, #8bb3d9 55%, #7fb26a 55%, #5b8f4c); }
+@media (max-width: 640px) { .cb-escena { --s: 4; height: clamp(150px, 28vh, 220px); } }
+
+.cb-sprite {
+  width: calc(16px * var(--s)); height: calc(16px * var(--s)); position: absolute; image-rendering: pixelated;
+  background-repeat: no-repeat; /* l'image est donnée par le composant : chemin relatif à la page */
+  background-size: calc(128px * var(--s)) calc(160px * var(--s));
+  background-position: calc(-16px * var(--s) * var(--c)) calc(-16px * var(--s) * var(--r));
+}
+.cb-lado { position: absolute; width: calc(48px * var(--s)); height: calc(24px * var(--s)); }
+.cb-lado.cb-ene { right: 6%; top: 10%; }
+.cb-lado.cb-yo { left: 4%; bottom: 2%; }
+.cb-suelo { position: absolute; left: 0; right: 0; bottom: 0; height: calc(8px * var(--s)); border-radius: 50%; background: rgba(40, 60, 30, .35); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .15); }
+.cb-lado .cb-grande { left: calc(12px * var(--s)); bottom: calc(3px * var(--s)); animation: respira 1.6s ease-in-out infinite; }
+.cb-lado.cb-yo .cb-grande { left: calc(10px * var(--s)); }
+.cb-lado .cb-perro { left: calc(24px * var(--s)); bottom: calc(1px * var(--s)); animation: respira 1.2s ease-in-out infinite; }
+/* l'habitant pris par le Silencio : gris, et le fantôme qui flotte derrière son épaule */
+.cb-callado { filter: grayscale(1) brightness(.85); }
+.cb-fantasma { left: calc(24px * var(--s)); bottom: calc(12px * var(--s)); transform: scale(.75); animation: flota 2s ease-in-out infinite; }
+@keyframes respira { 50% { transform: translateY(calc(-1px * var(--s) / 2)); } }
+@keyframes flota { 50% { transform: scale(.75) translateY(-8px); } }
+
+.cb-ficha-pv { position: absolute; background: var(--papel); color: var(--tinta); border: 3px solid var(--noche-3); border-radius: 10px; padding: 4px 10px; min-width: 150px; font-size: .9rem; box-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+.cb-ficha-pv.cb-ene { left: 3%; top: 6%; }
+.cb-ficha-pv.cb-yo { right: 3%; bottom: 8%; }
+.cb-pv { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: .8rem; }
+.cb-tubo { width: 90px; height: 8px; border-radius: 4px; background: #5a4f6b; overflow: hidden; }
+.cb-tubo i { display: block; height: 100%; background: #3fbf5a; transition: width .5s ease-out; }
+.cb-pv i.cb-medio { background: #f2c230; } .cb-pv i.cb-bajo { background: #e5484d; }
+.cb-accion { position: absolute; left: 0; right: 0; top: 45%; width: fit-content; margin: 0 auto; background: rgba(20, 14, 30, .8); color: #fff; padding: 4px 12px; border-radius: 99px; font-weight: 700; max-width: 90%; text-align: center; animation: entra .3s both; }
+
+/* la cinématique d'entrée : bandes noires, éclair, chacun glisse à sa place */
+.cb-bandas { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.cb-bandas::before, .cb-bandas::after { content: ''; position: absolute; left: 0; right: 0; height: 50%; background: #0d0a14; animation: abre .7s .35s ease-in both; }
+.cb-bandas::before { top: 0; } .cb-bandas::after { bottom: 0; animation-name: abre2; }
+@keyframes abre { from { transform: none; } to { transform: translateY(-100%); } }
+@keyframes abre2 { from { transform: none; } to { transform: translateY(100%); } }
+.cb-intro { animation: eclair .35s steps(2) 2; }
+@keyframes eclair { 50% { filter: brightness(2.2) contrast(.6); } }
+.cb-intro .cb-lado.cb-ene { animation: llega-der .6s .9s ease-out both; }
+.cb-intro .cb-lado.cb-yo { animation: llega-izq .6s .9s ease-out both; }
+.cb-intro .cb-ficha-pv { animation: entra .4s 1.4s both; }
+@keyframes llega-der { from { transform: translateX(120%); } }
+@keyframes llega-izq { from { transform: translateX(-120%); } }
+
+/* les coups : le Silencio clignote, ou l'écran tremble quand il attaque */
+.cb-golpe-ene .cb-lado.cb-ene .cb-grande, .cb-golpe-ene .cb-fantasma { animation: toque .12s steps(2) 4; }
+@keyframes toque { 50% { opacity: .1; } }
+.cb-golpe-yo { animation: tiembla .4s; }
+.cb-golpe-yo .cb-lado.cb-yo .cb-grande { animation: toque .12s steps(2) 4; }
+@keyframes tiembla { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .cb-escena, .cb-escena * , .cb-bandas { animation: none !important; } .cb-bandas { display: none; } }
+html.reduit .cb-bandas { display: none; }

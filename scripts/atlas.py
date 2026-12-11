@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 from PIL import Image
 
+import criaturas
 import dibujar
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -134,9 +135,8 @@ def main(town_dir, urban_dir):
         'vecina': urbano(1, ropa([(0.0, 0.015, 0.55, 0.5, 0.8), (0.98, 1.0, 0.55, 0.5, 0.8)])),
         'jardinero': urbano(3),
     }
-    mine_frames = lambda rows: [dibujar.tile(f) for f in rows]
-    cast['totopo'] = mine_frames(dibujar.frames(dibujar.DOG, {'E': 'y'}))
-    cast['silencio'] = mine_frames([dibujar.SILENCIO, dibujar.walk(dibujar.SILENCIO)] * 4)
+    cast['totopo'] = criaturas.totopo()
+    cast['silencio'] = criaturas.silencio()
     chars = Image.new('RGBA', (T * 8, T * len(cast)), (0, 0, 0, 0))
     for r, frames in enumerate(cast.values()):
         for c, im in enumerate(frames):

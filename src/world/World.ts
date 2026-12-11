@@ -31,6 +31,9 @@ type Tint = { colorMatrix: { reset(): unknown; saturate(v: number, multiply?: bo
 
 /** Temps d'un pas (ms) : assez lent pour s'arrêter pile où l'on veut. */
 const PASO = 260;
+/** Sur ordinateur (souris, clavier) le même pas paraît trop rapide : on marche plus posément. */
+const PASO_PC = 360;
+const paso = () => (typeof matchMedia === 'function' && matchMedia('(pointer: fine)').matches ? PASO_PC : PASO);
 /** Appui plus court que ça dans une nouvelle direction : on se tourne seulement, sans avancer. */
 const GIRO = 140;
 
@@ -285,7 +288,7 @@ class Plaza extends Phaser.Scene {
     this.moving = true;
     this.player.play(`jugador-${d}`, true);
     this.dog.play(`totopo-${dogDir}`, true);
-    const dur = this.reduced() ? 1 : PASO;
+    const dur = this.reduced() ? 1 : paso();
     this.tweens.add({ targets: this.dog, x: this.dogPos.x * T + T / 2, y: this.dogPos.y * T + T / 2, duration: dur });
     this.tweens.add({
       targets: this.player, x: nx * T + T / 2, y: ny * T + T / 2, duration: dur,
