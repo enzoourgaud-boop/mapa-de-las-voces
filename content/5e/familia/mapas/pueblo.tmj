@@ -10,7 +10,7 @@
  "tileheight": 16,
  "infinite": false,
  "nextlayerid": 5,
- "nextobjectid": 28,
+ "nextobjectid": 34,
  "layers": [
   {
    "type": "tilelayer",
@@ -2598,6 +2598,72 @@
     },
     {
      "id": 22,
+     "name": "presentarse",
+     "type": "salida",
+     "x": 0,
+     "y": 160,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 23,
+     "name": "presentarse",
+     "type": "entrada",
+     "x": 16,
+     "y": 160,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 24,
+     "name": "sevilla",
+     "type": "salida",
+     "x": 496,
+     "y": 176,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 25,
+     "name": "sevilla",
+     "type": "entrada",
+     "x": 480,
+     "y": 176,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 26,
+     "name": "Camino del colegio",
+     "type": "zona",
+     "x": 0,
+     "y": 144,
+     "width": 48,
+     "height": 48,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 27,
+     "name": "Camino de Sevilla",
+     "type": "zona",
+     "x": 464,
+     "y": 160,
+     "width": 48,
+     "height": 48,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 28,
      "name": "Casa de Lucía",
      "type": "zona",
      "x": 0,
@@ -2608,7 +2674,7 @@
      "visible": true
     },
     {
-     "id": 23,
+     "id": 29,
      "name": "Casa de los abuelos",
      "type": "zona",
      "x": 128,
@@ -2619,7 +2685,7 @@
      "visible": true
     },
     {
-     "id": 24,
+     "id": 30,
      "name": "El colegio",
      "type": "zona",
      "x": 288,
@@ -2630,7 +2696,7 @@
      "visible": true
     },
     {
-     "id": 25,
+     "id": 31,
      "name": "La plaza",
      "type": "zona",
      "x": 144,
@@ -2641,7 +2707,7 @@
      "visible": true
     },
     {
-     "id": 26,
+     "id": 32,
      "name": "El restaurante",
      "type": "zona",
      "x": 0,
@@ -2652,7 +2718,7 @@
      "visible": true
     },
     {
-     "id": 27,
+     "id": 33,
      "name": "El parque",
      "type": "zona",
      "x": 288,

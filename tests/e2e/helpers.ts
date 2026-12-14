@@ -19,11 +19,15 @@ export async function position(page: Page) {
   return { x, y };
 }
 
-/** Crée un profil et entre dans la plaza. */
-export async function start(page: Page, pseudo = 'Bot', secuencia = /Sevilla/) {
+/** Crée un profil et entre dans un quartier (Sevilla par défaut ; les autres sont rejoints directement, sans finir les précédents). */
+export async function start(page: Page, pseudo = 'Bot', lugar: 'sevilla' | 'presentarse' | 'familia' = 'sevilla') {
   await page.fill('#pseudo', pseudo);
   await page.getByRole('button', { name: 'Créer et jouer' }).click();
-  await page.getByRole('button', { name: secuencia }).click();
+  await page.getByRole('button', { name: lugar === 'sevilla' ? /4e/ : /5e/ }).click();
+  if (lugar === 'familia') {
+    await page.evaluate(() => localStorage.setItem(`mapa:secuencia:${JSON.parse(localStorage.getItem('mapa:perfil')!)}`, '"familia"'));
+    await page.reload();
+  }
   await page.getByRole('button', { name: '¡Vamos!' }).click();
 }
 
@@ -43,7 +47,7 @@ export async function advance(page: Page): Promise<string[]> {
 export async function walkTo(page: Page, target: string, gone: string[] = []) {
   const g = new Grid(mapOf((await page.locator('.lienzo').getAttribute('data-mapa')) ?? 'sevilla'));
   for (const id of gone) g.gone.add(id);
-  const path = g.pathTo(await position(page), g.npcs.get(target) ?? g.objetos.get(target) ?? g.estaciones.get(target) ?? g.lugares.get(target)!);
+  const path = g.pathTo(await position(page), g.npcs.get(target) ?? g.objetos.get(target) ?? g.estaciones.get(target) ?? g.lugares.get(target) ?? g.salidas.get(target)!);
   if (!path) throw new Error(`pas de chemin vers ${target}`);
   const pos = () => page.locator('.lienzo').getAttribute('data-pos');
   const press = async (d: Dir) => {
@@ -58,8 +62,9 @@ export async function walkTo(page: Page, target: string, gone: string[] = []) {
     if (g.free(p.x + dx, p.y + dy)) await press(d);
   }
   const end = await position(page);
-  const t = g.npcs.get(target) ?? g.objetos.get(target) ?? g.estaciones.get(target) ?? g.lugares.get(target)!;
-  if (Math.abs(end.x - t.x) + Math.abs(end.y - t.y) > 1) throw new Error(`arrivé en ${end.x},${end.y}, pas à côté de ${target}`);
+  const t = g.npcs.get(target) ?? g.objetos.get(target) ?? g.estaciones.get(target) ?? g.lugares.get(target) ?? g.salidas.get(target)!;
+  // un chemin vers un autre quartier se franchit : on est alors ailleurs
+  if (!g.salidas.has(target) && Math.abs(end.x - t.x) + Math.abs(end.y - t.y) > 1) throw new Error(`arrivé en ${end.x},${end.y}, pas à côté de ${target}`);
 }
 
 /** Marche jusque sur un lieu (fin d'itinéraire). */

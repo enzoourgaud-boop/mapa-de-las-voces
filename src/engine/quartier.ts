@@ -159,7 +159,7 @@ export function coherence({ quartier, questions, maps }: Loaded): string[] {
     for (const o of objs) if (o.type === 'npc' && (!quartier.npcs[o.name] || npcMap(quartier, o.name) !== m.id)) out.push(`mapas/${m.id}.tmj : habitant « ${o.name} » inconnu, ou déclaré sur une autre carte`);
   }
   const names = new Map<string, number>();
-  for (const o of all) if (o.type !== 'zona' && o.type !== 'inicio') names.set(o.name, (names.get(o.name) ?? 0) + 1);
+  for (const o of all) if (o.type !== 'zona' && o.type !== 'inicio' && o.type !== 'entrada') names.set(o.name, (names.get(o.name) ?? 0) + 1);
   for (const [n, k] of names) if (k > 1) out.push(`cartes : le nom « ${n} » est utilisé ${k} fois (il doit être unique)`);
   for (const [nid, npc] of Object.entries(quartier.npcs)) {
     if (npc.mapa && !mapIds.has(npc.mapa)) out.push(`habitant ${nid} : carte inconnue « ${npc.mapa} »`);

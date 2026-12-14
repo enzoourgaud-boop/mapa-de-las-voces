@@ -10,7 +10,7 @@
  "tileheight": 16,
  "infinite": false,
  "nextlayerid": 5,
- "nextobjectid": 19,
+ "nextobjectid": 22,
  "layers": [
   {
    "type": "tilelayer",
@@ -2186,6 +2186,39 @@
     },
     {
      "id": 14,
+     "name": "familia",
+     "type": "salida",
+     "x": 464,
+     "y": 320,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 15,
+     "name": "familia",
+     "type": "entrada",
+     "x": 448,
+     "y": 320,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 16,
+     "name": "Camino del barrio de Lucía",
+     "type": "zona",
+     "x": 384,
+     "y": 320,
+     "width": 96,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 17,
      "name": "El colegio",
      "type": "zona",
      "x": 0,
@@ -2196,7 +2229,7 @@
      "visible": true
     },
     {
-     "id": 15,
+     "id": 18,
      "name": "El patio",
      "type": "zona",
      "x": 96,
@@ -2207,7 +2240,7 @@
      "visible": true
     },
     {
-     "id": 16,
+     "id": 19,
      "name": "El jardín",
      "type": "zona",
      "x": 0,
@@ -2218,7 +2251,7 @@
      "visible": true
     },
     {
-     "id": 17,
+     "id": 20,
      "name": "La clase de música",
      "type": "zona",
      "x": 384,
@@ -2229,7 +2262,7 @@
      "visible": true
     },
     {
-     "id": 18,
+     "id": 21,
      "name": "La entrada",
      "type": "zona",
      "x": 96,

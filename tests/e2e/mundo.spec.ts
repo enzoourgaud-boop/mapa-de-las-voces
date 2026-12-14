@@ -192,7 +192,7 @@ test('à la souris ou au doigt : on clique une case, l’élève y va ; un appui
 test('5e La familia : reconnaître la mère de Lucía d’après sa description, malgré ses sosies', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
-  await start(page, 'Fam', /La familia/);
+  await start(page, 'Fam', 'familia');
   await expect(page.locator('.lugar')).toContainText('Valencia');
   // Lucía d'abord : un combat pour sa voix, puis elle décrit sa mère
   await walkTo(page, 'lucia');
@@ -245,9 +245,9 @@ test('5e Presentarse : le jour de la rentrée, faire l’appel en reconnaissant 
   page.on('pageerror', e => errors.push(e.message));
   await page.fill('#pseudo', 'Pre');
   await page.getByRole('button', { name: 'Créer et jouer' }).click();
-  // les séquences de 5e dans l'ordre de l'année
-  await expect(page.locator('.btn.secuencia').first()).toContainText('Presentarse');
-  await page.getByRole('button', { name: /Presentarse/ }).click();
+  // en 5e, on commence au collège : la première séquence de l'année
+  await expect(page.getByRole('button', { name: /5e/ })).toContainText('Presentarse → La familia');
+  await page.getByRole('button', { name: /5e/ }).click();
   await page.getByRole('button', { name: '¡Vamos!' }).click();
   await expect(page.locator('.lugar')).toContainText('El colegio');
   await walkTo(page, 'sara');
@@ -272,4 +272,43 @@ test('5e Presentarse : le jour de la rentrée, faire l’appel en reconnaissant 
   await talkThrough(page);
   await expect(page.locator('.voces')).toContainText('3/7');
   expect(errors).toEqual([]);
+});
+
+test('un monde continu : le chemin du quartier suivant s’ouvre quand tout est fini ; on peut toujours revenir en arrière', async ({ page }) => {
+  await start(page, 'Camino', 'familia');
+  await expect(page.locator('.lugar')).toContainText('Valencia');
+  // un chemin se franchit en marchant dessus
+  // vers Sevilla (4e) : les missions de Lucía ne sont pas finies, le Silencio bloque la route
+  await walkTo(page, 'sevilla');
+  await expect(page.locator('.dialogo-mundo .totopo')).toContainText('bloque encore la route');
+  await page.getByRole('button', { name: 'Au revoir' }).click();
+  // vers le collège (la séquence d'avant) : toujours ouvert, on arrive par la rue du collège
+  await walkTo(page, 'presentarse');
+  await expect(page.locator('.lugar')).toContainText('El colegio');
+  await expect(page.locator('.lienzo')).toHaveAttribute('data-pos', /^28,20,/);
+  // et l'on revient dans le quartier de Lucía, à l'entrée du chemin du collège
+  await walkTo(page, 'familia');
+  await expect(page.locator('.lugar')).toContainText('Valencia');
+  await expect(page.locator('.lienzo')).toHaveAttribute('data-pos', /^1,10,/);
+  // après un rechargement, on reprend là où l'on était
+  await page.reload();
+  await expect(page.locator('.lugar')).toContainText('Valencia');
+});
+
+test('le collège terminé, le chemin mène au quartier de Lucía, où Totopo accueille l’élève', async ({ page }) => {
+  await start(page, 'Fin', 'presentarse');
+  // une sauvegarde où toutes les missions du collège sont finies
+  await page.evaluate(() => {
+    const id = JSON.parse(localStorage.getItem('mapa:perfil')!);
+    const k = `mapa:save:${id}:presentarse`;
+    const s = JSON.parse(localStorage.getItem(k)!);
+    s.misiones = { llegada: 2, hugo: 2, nina: 2, diego: 2, fecha: 2, musica: 1, patio: 2 };
+    localStorage.setItem(k, JSON.stringify(s));
+  });
+  await page.reload();
+  await walkTo(page, 'familia');
+  await expect(page.locator('.lugar')).toContainText('Valencia');
+  await expect(page.getByRole('dialog', { name: 'Totopo' })).toContainText('quartier de Lucía');
+  await page.getByRole('button', { name: '¡Vamos!' }).click();
+  await expect(page.locator('.lienzo')).toHaveAttribute('data-pos', /^1,10,/);
 });

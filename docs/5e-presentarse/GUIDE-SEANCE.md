@@ -4,7 +4,7 @@ Le quartier « El colegio » reprend tes séquences 0 et 1 de 5e : l'alphabet, l
 
 ## Ce que fait l'élève
 
-1. Il choisit son surnom, puis **« 5e · El colegio »**.
+1. Il choisit son surnom, puis **« 5e »** : il commence au collège.
 2. C'est le jour de la rentrée, mais le Silencio a pris les voix. Sara, à l'entrée, se présente (*« Me llamo Sara, tengo doce años »*) : premier **combat** pour lui rendre sa voix.
 3. La professeure d'espagnol, la señora Ruiz, retrouve sa voix (combat sur les consignes : *¡Abrid los libros!*, *No entiendo*…) et fait l'appel : **trois élèves manquent**.
 4. Il faut les retrouver d'après un indice, en parlant aux autres élèves qui se présentent :
@@ -13,7 +13,7 @@ Le quartier « El colegio » reprend tes séquences 0 et 1 de 5e : l'alphabet, l
    - le troisième : il a **douze ans** et son **anniversaire** est le **22 mars** (les autres sont nés le 12 mars, le 2 mars, le 22 mai).
 5. Le concierge parle de la **météo** ; puis l'élève aide la professeure à écrire la **date au tableau** (*Hoy es jueves quince de octubre*, comme dans l'évaluation).
 6. La professeure de musique montre la pochette de **Karol G** (animaux et objets).
-7. Pour finir, le Silencio s'est installé dans la cour : un combat plus dur qui mélange tout (6 questions, 4 bonnes réponses). La professeure invite alors l'élève à se présenter à la classe : c'est le pont vers ta tâche finale orale.
+7. Pour finir, le Silencio s'est installé dans la cour : un combat plus dur qui mélange tout (6 questions, 4 bonnes réponses). La professeure invite alors l'élève à se présenter à la classe : c'est le pont vers ta tâche finale orale. Le chemin de la rue (à droite, après le portail) mène ensuite au quartier de Lucía, la séquence suivante.
 
 110 questions, toutes reliées à tes documents (ce qui vient de moi est listé dans `docs/A_VERIFIER.md`).
 

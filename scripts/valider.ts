@@ -28,6 +28,7 @@ if (process.argv[1]?.endsWith('valider.ts')) {
           const targets = [...[...g.npcs].filter(([n]) => npcMap(data.quartier, n) === m.id && !partis.includes(n)), ...g.objetos, ...g.estaciones].map(([n, c]) => [n, c] as const);
           for (const [n, c] of targets) if (!g.pathTo(g.start, c)) errors.push(`${m.id} : « ${n} » impossible à atteindre depuis le départ`);
           for (const [n, c] of g.lugares) if (!g.pathTo(g.start, c) && !g.free(c.x, c.y)) errors.push(`${m.id} : lieu « ${n} » impossible à atteindre`);
+          for (const [n, c] of g.salidas) if (!g.routeTo(g.start, c)) errors.push(`${m.id} : le chemin vers « ${n} » est impossible à atteindre`);
         }
       }
       if (errors.length) {

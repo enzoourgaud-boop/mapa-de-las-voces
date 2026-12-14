@@ -24,7 +24,8 @@ Projet en construction : le document de conception est dans [`docs/CONCEPTION.md
 - **Missions** (📜) : un habitant qui retrouve sa voix demande un service, avec un indice en espagnol (« Mi cesta está a la derecha de la fuente »). Il y a des leurres : il faut comprendre l'indice pour trouver le bon objet.
 - **Os de Totopo** (🦴) : 3 au départ, +1 par voix rendue, plus en fin de mission. Un os = deux mauvaises réponses retirées (ou un indice), ou la direction de l'objet cherché.
 - **Almas pendientes** (👻) : une question ratée revient plus tard, même lors d'une autre séance ; un habitant qui a déjà retrouvé sa voix propose de la réviser.
-- **Profils et séquences** : sur un PC partagé, chaque élève choisit son surnom, puis la séquence (5e Presentarse, 5e La familia, 4e Sevilla…), dans l'ordre de l'année. Sa progression est enregistrée à chaque pas, séparément pour chaque séquence ; ⚙️ › « Changer de séquence » pour passer de l'une à l'autre.
+- **Profils et classe** : sur un PC partagé, chaque élève choisit son surnom, puis sa classe (5e ou 4e) la première fois. Il commence au premier lieu de l'année, et reprend ensuite toujours là où il s'était arrêté. ⚙️ › « Changer de classe » pour recommencer le choix.
+- **Un monde continu** : les quartiers sont reliés par des chemins au bord des cartes. En 5e, la rue du collège (Presentarse) mène au quartier de Lucía (La familia) ; de là, la route de l'est mène à Sevilla (4e). Un chemin vers la séquence suivante reste bloqué par le Silencio tant que toutes les missions du lieu ne sont pas finies ; revenir en arrière, ou retourner dans un lieu déjà visité, est toujours possible. La progression reste enregistrée séparément pour chaque séquence (un code de sauvegarde par séquence).
 - **Retrouver quelqu'un** (5e La familia) : sans voix, les habitants ne font que marmonner. Il faut reconnaître la personne décrite (cheveux, lunettes, barbe, casquette, tresses…) parmi des sosies qui se décrivent eux-mêmes.
 - **Itinéraires** : un habitant explique le chemin en espagnol (« toma la calle del Sol, sigue todo recto… »), l'élève le suit ; le nom de la rue s'affiche sous la carte (📍). Plus loin, c'est l'élève qui indique le chemin à un touriste.
 - **Le Silencio** bloque la gare : un combat plus dur (4 PV pour lui, 2 pour l'élève). Ensuite, le train mène à Córdoba et à Granada.
@@ -39,7 +40,7 @@ Ajoute `#prof` à l'adresse du jeu (ou lien « Espace professeur » sur l'écran
 
 ## Le contenu : où le modifier
 
-Chaque quartier est un dossier `content/<niveau>/<quartier>/` (aujourd'hui `content/5e/presentarse/`, `content/5e/familia/` et `content/4e/sevilla/`). Un nouveau dossier apparaît tout seul dans le choix des séquences (le champ `orden` de `quartier.json` fixe sa place dans l'année) :
+Chaque quartier est un dossier `content/<niveau>/<quartier>/` (aujourd'hui `content/5e/presentarse/`, `content/5e/familia/` et `content/4e/sevilla/`). Un nouveau dossier apparaît tout seul dans le choix des séquences (le champ `orden` de `quartier.json` fixe sa place dans l'année ; sur les cartes, un objet `salida` au bord mène au quartier qui porte ce nom, et l'on arrive dans l'autre quartier sur son objet `entrada` du même nom) :
 
 | Fichier | Ce qu'il contient |
 |---|---|

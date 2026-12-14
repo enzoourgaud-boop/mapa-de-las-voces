@@ -4,7 +4,7 @@ Le quartier « El barrio de Lucía » reprend ta séquence 2 de 5e : le texte *L
 
 ## Ce que fait l'élève
 
-1. Il choisit son surnom, puis **« 5e · El barrio de Lucía »**.
+1. Il choisit son surnom et **« 5e »**, puis il rejoint le quartier de Lucía par la rue du collège (à droite, après le portail). Le chemin s'ouvre quand toutes les missions du collège (séquence Presentarse) sont finies : un élève qui a fini le collège y va directement.
 2. Lucía a perdu sa voix : premier **combat** (3 bonnes réponses font tomber le Silencio, 3 erreurs font battre en retraite).
 3. Le Silencio a pris la voix de toute la famille : sans voix, on ne sait plus qui est qui. Lucía décrit sa mère (*« tiene el pelo largo y castaño y lleva gafas »*) et l'élève doit **la reconnaître parmi des sosies**. Chaque sosie se décrit (*« Tengo el pelo largo y castaño, pero no llevo gafas »*) : il faut lire jusqu'au bout.
 4. La bonne personne reconnue se présente, puis combat pour sa voix. Et ainsi de suite : le père, le frère et la sœur (au parc, avec Toby), les grands-parents.

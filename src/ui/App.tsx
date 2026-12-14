@@ -22,14 +22,15 @@ const quartiers = import.meta.glob('../../content/*/*/quartier.json', { import: 
 const preguntas = import.meta.glob('../../content/*/*/questions.json', { import: 'default', eager: true }) as Record<string, unknown>;
 const mapFiles = import.meta.glob('../../content/*/*/mapas/*.tmj', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const NIVELES = ['5e', '4e', '3e', '2de', '1re', 'Tle'];
+/** Place d'une séquence dans la scolarité : niveau, puis rang dans l'année. */
+const rango = (q?: { nivel: string; orden?: number }) => NIVELES.indexOf(q?.nivel ?? '') * 100 + (q?.orden ?? 99);
 function cargar() {
   const out = Object.keys(quartiers).map(f => {
     const dir = f.slice(0, -'quartier.json'.length);
     const maps = Object.fromEntries(Object.entries(mapFiles).filter(([m]) => m.startsWith(`${dir}mapas/`)).map(([m, raw]) => [m.split('/').pop()!.slice(0, -4), JSON.parse(raw)]));
     return { dir, ...parseQuartier({ quartier: quartiers[f], questions: preguntas[`${dir}questions.json`], maps }) };
   });
-  const rango = (x: (typeof out)[number]) => NIVELES.indexOf(x.data?.quartier.nivel ?? '') * 100 + (x.data?.quartier.orden ?? 99);
-  return out.sort((a, b) => rango(a) - rango(b));
+  return out.sort((a, b) => rango(a.data?.quartier) - rango(b.data?.quartier));
 }
 const NO_SCENES = { decors: [], objects: [] };
 const VOICES = ['es-ES', 'es-MX', 'es'];
@@ -78,7 +79,8 @@ export function App() {
     const id = store.get<string | null>('perfil', null);
     return store.get<Perfil[]>('perfiles', []).find(p => p.id === id) ?? null;
   });
-  const [sec, setSec] = useState(() => store.get<string | null>('secuencia', null));
+  // chaque profil reprend là où il s'était arrêté
+  const [sec, setSec] = useState(() => (perfil ? store.get<string | null>(`secuencia:${perfil.id}`, null) : null));
   const bad = all.filter(x => !x.data);
   if (bad.length) {
     return (
@@ -95,28 +97,44 @@ export function App() {
   }
   const lista = all.map(x => x.data!);
   if (hash === '#prof') return <Profesor lista={lista} />;
-  if (!perfil) return <Perfiles onPick={p => { store.set('perfil', p.id); setPerfil(p); }} />;
-  const elegir = (id: string | null) => { store.set('secuencia', id); setSec(id); };
+  if (!perfil) return <Perfiles onPick={p => { store.set('perfil', p.id); setPerfil(p); setSec(store.get(`secuencia:${p.id}`, null)); }} />;
+  const elegir = (id: string | null) => { store.set(`secuencia:${perfil.id}`, id); setSec(id); };
   const data = lista.find(d => d.quartier.id === sec);
-  if (!data) return <Secuencias lista={lista} perfil={perfil} onPick={elegir} />;
-  return <Mundo key={`${perfil.id}-${data.quartier.id}`} data={data} perfil={perfil} onCambiar={() => elegir(null)} onSalir={() => { store.set('perfil', null); setPerfil(null); elegir(null); }} />;
+  if (!data) return <Cursos lista={lista} perfil={perfil} onPick={elegir} />;
+  // un chemin au bord de la carte mène à un autre quartier : on y arrive par l'entrée qui vient d'ici
+  const ir = (destino: string) => {
+    const d = lista.find(x => x.quartier.id === destino);
+    const llegada = d && d.quartier.mapas.map(m => ({ mapa: m.id, c: new Grid(d.maps[m.id]).entradas.get(data.quartier.id) })).find(e => e.c);
+    if (!llegada) return;
+    store.set('llegada', { q: destino, mapa: llegada.mapa, x: llegada.c!.x, y: llegada.c!.y });
+    elegir(destino);
+  };
+  const adelante = (destino: string) => rango(lista.find(x => x.quartier.id === destino)?.quartier) > rango(data.quartier);
+  return (
+    <Mundo key={`${perfil.id}-${data.quartier.id}`} data={data} perfil={perfil} onIr={ir} adelante={adelante}
+      onCambiar={() => elegir(null)} onSalir={() => { store.set('perfil', null); setPerfil(null); setSec(null); }} />
+  );
 }
 
-/** Choisir sa séquence : un quartier par séquence, rangés par niveau. */
-function Secuencias({ lista, perfil, onPick }: { lista: Loaded[]; perfil: Perfil; onPick: (id: string) => void }) {
+/** Au premier lancement : choisir sa classe. On commence au premier lieu de l'année ; les suivants s'ouvrent en jouant. */
+function Cursos({ lista, perfil, onPick }: { lista: Loaded[]; perfil: Perfil; onPick: (id: string) => void }) {
+  const niveles = NIVELES.filter(n => lista.some(d => d.quartier.nivel === n));
   return (
     <main id="app" class="perfiles">
       <h1>El Mapa de las Voces</h1>
-      <h2>¿Adónde vas, {perfil.nombre}?</h2>
+      <h2>¿En qué curso estás, {perfil.nombre}?</h2>
       <div class="secuencias">
-        {lista.map((d, k) => (
-          <button key={d.quartier.id} class="btn secuencia" ref={k === 0 ? autoF : undefined} onClick={() => onPick(d.quartier.id)}>
-            <small>{d.quartier.nivel}</small> {d.quartier.nombre}
-            <span>{d.quartier.secuencia}</span>
-          </button>
-        ))}
+        {niveles.map((n, k) => {
+          const lugares = lista.filter(d => d.quartier.nivel === n);
+          return (
+            <button key={n} class="btn secuencia" ref={k === 0 ? autoF : undefined} onClick={() => onPick(lugares[0].quartier.id)}>
+              <small>{n}</small> {lugares[0].quartier.nombre}
+              <span>{lugares.map(d => d.quartier.secuencia).join(' → ')}</span>
+            </button>
+          );
+        })}
       </div>
-      <p class="muted">Choisis la séquence que tu étudies en classe. Ta progression est gardée pour chacune.</p>
+      <p class="muted">Choisis ta classe. Tu commences au premier lieu de l'année ; un chemin mène au suivant quand tu as tout terminé.</p>
     </main>
   );
 }
@@ -191,10 +209,24 @@ interface Talk {
   quiz: { asked: Asked; fb: { verdict: Verdict; given: string } | null; hidden: string[]; help: string | null } | null;
 }
 
-function Mundo({ data, perfil, onSalir, onCambiar }: { data: Loaded; perfil: Perfil; onSalir: () => void; onCambiar: () => void }) {
+function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
+  data: Loaded; perfil: Perfil; onSalir: () => void; onCambiar: () => void; onIr: (destino: string) => void; adelante: (destino: string) => boolean;
+}) {
   const { quartier } = data;
   const key = `save:${perfil.id}:${quartier.id}`;
-  const prog = useMemo(() => new Progress(quartier, readSave(store.get(key, null))), []);
+  const [prog, nuevo] = useMemo(() => {
+    const p = new Progress(quartier, readSave(store.get(key, null)));
+    const nuevo = !p.s.pos && !Object.keys(p.s.misiones).length;
+    // on arrive d'un autre quartier : à l'entrée qui vient de là-bas
+    const l = store.get<{ q: string; mapa: string; x: number; y: number } | null>('llegada', null);
+    if (l?.q === quartier.id && data.maps[l.mapa]) {
+      p.s.mapa = l.mapa;
+      p.s.pos = { x: l.x, y: l.y };
+      store.set(key, p.s);
+    }
+    store.set('llegada', null);
+    return [p, nuevo] as const;
+  }, []);
   const bank = useMemo(() => new Bank(quartier, data.questions, new Rng(`${Date.now()}`), prog.s), []);
   const objetos = useMemo(() => objetoIds(data), []);
   const [mapa, setMapa] = useState(prog.s.mapa!);
@@ -206,7 +238,7 @@ function Mundo({ data, perfil, onSalir, onCambiar }: { data: Loaded; perfil: Per
     store.set(key, prog.s);
     rerender(x => x + 1);
   };
-  const [intro, setIntro] = useState(() => !prog.s.pos && !Object.keys(prog.s.misiones).length);
+  const [intro, setIntro] = useState(nuevo);
   const [talk, setTalk] = useState<Talk | null>(null);
   const [fr, setFr] = useState(false);
   const [panel, setPanel] = useState<'misiones' | 'opciones' | 'viaje' | null>(null);
@@ -221,6 +253,7 @@ function Mundo({ data, perfil, onSalir, onCambiar }: { data: Loaded; perfil: Per
   busy.current = intro || !!talk || !!panel;
   const onTalk = useRef<(w: { kind: 'npc' | 'objeto' | 'estacion'; id: string }) => void>(() => {});
   const onStep = useRef<(x: number, y: number) => void>(() => {});
+  const ultimo = useRef(prog.s.pos ? `${prog.s.pos.x},${prog.s.pos.y}` : '');
 
   // une carte = un monde Phaser ; changer de ville relance le monde sur la nouvelle carte
   useEffect(() => {
@@ -297,6 +330,16 @@ function Mundo({ data, perfil, onSalir, onCambiar }: { data: Loaded; perfil: Per
 
   onStep.current = (x, y) => {
     setZona(grid.zonaAt(x, y));
+    // se tourner sur place ne compte pas : seul un pas sur le chemin fait changer de quartier
+    const aqui = `${x},${y}`, paso = aqui !== ultimo.current;
+    ultimo.current = aqui;
+    const salida = paso && grid.salidaAt(x, y);
+    if (salida) {
+      // en avant (la séquence suivante), seulement une fois toutes les missions d'ici terminées ; en arrière, ou vers un lieu déjà visité, toujours
+      const visitado = !!store.get<{ pos?: unknown } | null>(`save:${perfil.id}:${salida}`, null)?.pos;
+      if (!adelante(salida) || visitado || quartier.misiones.every(m => prog.terminada(m))) return onIr(salida);
+      return open({ title: 'Totopo', npc: null, beats: [{ t: 'totopo', text: "Grrr… Le Silencio bloque encore la route. Termine d'abord toutes les missions d'ici (📜 Misiones), et le chemin s'ouvrira." }] });
+    }
     const lugar = grid.lugarAt(x, y);
     const r = lugar && prog.llegar(lugar);
     if (!r) return;
@@ -701,7 +744,7 @@ function Opciones({ opts, setOpts, perfil, code, onRestore, onSalir, onCambiar, 
       <p class="muted">Profil : <b>{perfil.nombre}</b>. Ta progression est enregistrée sur cet appareil à chaque pas.</p>
       <div class="fila">
         <button class="btn sec" onClick={onSalir}>Changer de profil</button>
-        <button class="btn sec" onClick={onCambiar}>Changer de séquence</button>
+        <button class="btn sec" onClick={onCambiar}>Changer de classe</button>
         <button class="btn" ref={autoF} onClick={onClose}>Fermer</button>
       </div>
     </div>
