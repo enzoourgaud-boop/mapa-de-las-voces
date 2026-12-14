@@ -34,7 +34,7 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 - ☑ **Les émotions** : *contento* (😊, *feliz* accepté), *triste*, *enfadado*, *asustado*, *cansado*, *enamorado* — **confirmées par le professeur** (vues en classe). Le 6e visage de l'évaluation n'est pas dans le jeu.
 - ☐ **Karol G** : « una cantante colombiana » et la pochette « Mañana será bonito » (le cœur aux couleurs de la Colombie). J'écris *arcoíris* avec accent (orthographe de la RAE) ; la fiche écrit *arcoiris*, les deux sont acceptés à l'écrit.
 - ☐ **L'alphabet** : je suis la fiche « El abecedario » (27 lettres, Q = cu, W = uve doble). La fiche « Spanish » ajoute CH, LL et RR, qui ne sont plus des lettres depuis 2010 : je ne les mets pas dans les questions.
-- ☐ **Phrases de présentation** (« Me llamo… », « Tengo doce años », « Soy española », « ¿Qué tal? », « Mi color preferido es… », se llama / tiene) : tirées de ta progression, pas d'un document. Vérifie que *¿Qué tal?* a bien été vu.
+- ☑ **Phrases de présentation** (« Me llamo… », « Tengo doce años », « Soy española », « ¿Qué tal? », « Mi color preferido es… », se llama / tiene) : tirées de la progression — **confirmées par le professeur** (vues en classe).
 - ☐ **Nombre 31** (« treinta y uno ») : seulement dans l'évaluation, pas sur la fiche (qui s'arrête à 30).
 - ☐ **Pas encore dans le jeu** : le matériel scolaire et « comida hispana, ciudades, famosos » (dans la progression, absents des documents reçus) ; *hay* et *estar* hors émotions.
 
