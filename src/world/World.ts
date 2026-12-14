@@ -291,15 +291,20 @@ class Plaza extends Phaser.Scene {
     this.moving = true;
     this.player.play(`jugador-${d}`, true);
     this.dog.play(`totopo-${dogDir}`, true);
-    const dur = this.reduced() ? 1 : this.teclado || souris() ? PASO_PC : PASO;
+    const dur = this.teclado || souris() ? PASO_PC : PASO;
+    const fin = () => {
+      this.moving = false;
+      this.opts.onMove?.(nx, ny, d);
+    };
+    if (this.reduced()) {
+      // animations réduites (souvent réglé ainsi sur les PC Windows) : on saute de case, mais au même rythme
+      this.dog.setPosition(this.dogPos.x * T + T / 2, this.dogPos.y * T + T / 2);
+      this.player.setPosition(nx * T + T / 2, ny * T + T / 2);
+      this.time.delayedCall(dur, fin);
+      return;
+    }
     this.tweens.add({ targets: this.dog, x: this.dogPos.x * T + T / 2, y: this.dogPos.y * T + T / 2, duration: dur });
-    this.tweens.add({
-      targets: this.player, x: nx * T + T / 2, y: ny * T + T / 2, duration: dur,
-      onComplete: () => {
-        this.moving = false;
-        this.opts.onMove?.(nx, ny, d);
-      },
-    });
+    this.tweens.add({ targets: this.player, x: nx * T + T / 2, y: ny * T + T / 2, duration: dur, onComplete: fin });
   }
 
   private reduced() {

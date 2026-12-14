@@ -228,3 +228,14 @@ test('5e La familia : reconnaître la mère de Lucía d’après sa description,
   await expect(page.locator('.dialogo-mundo .totopo')).toContainText('busca a Javier');
   expect(errors).toEqual([]);
 });
+
+test('animations réduites (réglage fréquent sur PC) : l’élève saute de case, mais toujours au rythme de la marche', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await start(page);
+  const box = (await page.locator('.lienzo canvas').boundingBox())!;
+  const scale = box.width / 240;
+  await page.mouse.click(box.x + box.width / 2 - 3 * 16 * scale, box.y + box.height / 2);
+  await page.waitForTimeout(500);
+  expect((await position(page)).x).toBeGreaterThan(9);
+  await expect(page.locator('.lienzo')).toHaveAttribute('data-pos', /^9,12,/);
+});
