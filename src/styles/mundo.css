@@ -93,7 +93,7 @@
 .cb-sprite {
   width: calc(16px * var(--s)); height: calc(16px * var(--s)); position: absolute; image-rendering: pixelated;
   background-repeat: no-repeat; /* l'image est donnée par le composant : chemin relatif à la page */
-  background-size: calc(128px * var(--s)) calc(160px * var(--s));
+  background-size: calc(128px * var(--s)) auto; /* la planche grandit avec chaque personnage : seule la largeur est fixe */
   background-position: calc(-16px * var(--s) * var(--c)) calc(-16px * var(--s) * var(--r));
 }
 .cb-lado { position: absolute; width: calc(48px * var(--s)); height: calc(24px * var(--s)); }
@@ -140,3 +140,9 @@
 @keyframes tiembla { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { .cb-escena, .cb-escena * , .cb-bandas { animation: none !important; } .cb-bandas { display: none; } }
 html.reduit .cb-bandas { display: none; }
+
+/* --- choix de la séquence --- */
+.secuencias { display: flex; flex-direction: column; gap: 12px; align-items: stretch; max-width: 520px; }
+.btn.secuencia { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; text-align: left; padding: 12px 18px; }
+.btn.secuencia small { grid-row: span 2; align-self: center; background: var(--noche); color: var(--cempa); border-radius: 8px; padding: 4px 8px; font-size: .95rem; }
+.btn.secuencia span { font-weight: 400; font-size: .95rem; }

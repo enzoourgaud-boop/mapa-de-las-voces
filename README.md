@@ -11,7 +11,8 @@ Projet en construction : le document de conception est dans [`docs/CONCEPTION.md
 | **0** | base technique : une plaza de test, l'élève marche, parle à 3 habitants, répond à des questions tirées de la séquence Sevilla | **faite** |
 | **1** | profils, missions (trouver le bon objet d'après un indice en espagnol), réponses à choisir dans les dialogues, aide de Totopo contre des os, almas pendientes, sauvegarde | **faite** |
 | **2** | le quartier Sevilla complet : 3 villes reliées en train (Sevilla, Córdoba, Granada), suivre et donner des itinéraires, épreuve du Silencio, futur proche, 90 questions, code de sauvegarde et de bilan, espace professeur | **faite** |
-| **3** | test en classe : jeu jouable hors ligne, mise en ligne automatique dès que le dépôt est public, guide de séance, grille d'observation, questionnaire élèves ([`docs/etape-3/`](docs/etape-3/GUIDE-SEANCE.md)) | **prêt, à mener en classe** |
+| **3** | test en classe : jeu jouable hors ligne, mise en ligne automatique dès que le dépôt est public, guide de séance, grille d'observation, questionnaire élèves ([`docs/etape-3/`](docs/etape-3/GUIDE-SEANCE.md)) | **prêt** |
+| **5e · La familia** | « El barrio de Lucía » : retrouver chaque membre de la famille de Lucía d'après sa description, parmi des sosies ; 106 questions tirées de la séquence ; guide de séance ([`docs/5e-familia/`](docs/5e-familia/GUIDE-SEANCE.md)) | **prêt, à tester en classe** |
 
 ## Jouer
 
@@ -22,7 +23,8 @@ Projet en construction : le document de conception est dans [`docs/CONCEPTION.md
 - **Missions** (📜) : un habitant qui retrouve sa voix demande un service, avec un indice en espagnol (« Mi cesta está a la derecha de la fuente »). Il y a des leurres : il faut comprendre l'indice pour trouver le bon objet.
 - **Os de Totopo** (🦴) : 3 au départ, +1 par voix rendue, plus en fin de mission. Un os = deux mauvaises réponses retirées (ou un indice), ou la direction de l'objet cherché.
 - **Almas pendientes** (👻) : une question ratée revient plus tard, même lors d'une autre séance ; un habitant qui a déjà retrouvé sa voix propose de la réviser.
-- **Profils** : sur un PC partagé, chaque élève choisit son surnom ; sa progression est enregistrée à chaque pas.
+- **Profils et séquences** : sur un PC partagé, chaque élève choisit son surnom, puis la séquence (5e La familia, 4e Sevilla…). Sa progression est enregistrée à chaque pas, séparément pour chaque séquence ; ⚙️ › « Changer de séquence » pour passer de l'une à l'autre.
+- **Retrouver quelqu'un** (5e La familia) : sans voix, les habitants ne font que marmonner. Il faut reconnaître la personne décrite (cheveux, lunettes, barbe, casquette, tresses…) parmi des sosies qui se décrivent eux-mêmes.
 - **Itinéraires** : un habitant explique le chemin en espagnol (« toma la calle del Sol, sigue todo recto… »), l'élève le suit ; le nom de la rue s'affiche sous la carte (📍). Plus loin, c'est l'élève qui indique le chemin à un touriste.
 - **Le Silencio** bloque la gare : un combat plus dur (4 PV pour lui, 2 pour l'élève). Ensuite, le train mène à Córdoba et à Granada.
 - **Code de sauvegarde** (⚙️) : 22 caractères à recopier. Il sert à continuer sur un autre appareil, et c'est aussi le bilan à donner au professeur.
@@ -32,11 +34,11 @@ Rien n'est envoyé sur Internet : aucun compte, aucune donnée personnelle. La p
 
 ## Espace professeur
 
-Ajoute `#prof` à l'adresse du jeu (ou lien « Espace professeur » sur l'écran des profils). Colle les codes des élèves, un par ligne, avec un prénom devant : le tableau montre pour chacun les voix rendues, les missions terminées, les questions réussies et à revoir, les notions à retravailler, et en dessous les notions les plus ratées de la classe. Rien n'est envoyé ni enregistré.
+Ajoute `#prof` à l'adresse du jeu (ou lien « Espace professeur » sur l'écran des profils). Choisis la séquence, puis colle les codes des élèves, un par ligne, avec un prénom devant : le tableau montre pour chacun les voix rendues, les missions terminées, les questions réussies et à revoir, les notions à retravailler, et en dessous les notions les plus ratées de la classe. Rien n'est envoyé ni enregistré.
 
 ## Le contenu : où le modifier
 
-Chaque quartier est un dossier `content/<niveau>/<quartier>/` :
+Chaque quartier est un dossier `content/<niveau>/<quartier>/` (aujourd'hui `content/5e/familia/` et `content/4e/sevilla/`). Un nouveau dossier apparaît tout seul dans le choix des séquences :
 
 | Fichier | Ce qu'il contient |
 |---|---|
@@ -50,7 +52,7 @@ Les documents de cours ne sont jamais publiés : leur texte est transcrit dans [
 
 ## Graphismes, musique
 
-- **Décors et habitants** : packs **« Tiny Town »** et **« RPG Urban Pack »** de Kenney (www.kenney.nl), sous licence **CC0** (domaine public : usage libre, même commercial, sans obligation de citer ; on le cite quand même). Les murs sont éclaircis à la chaux, la muraille de Granada rougie, deux habitants recolorés.
+- **Décors et habitants** : packs **« Tiny Town »** et **« RPG Urban Pack »** de Kenney (www.kenney.nl), sous licence **CC0** (domaine public : usage libre, même commercial, sans obligation de citer ; on le cite quand même). Les murs sont éclaircis à la chaux, la muraille de Granada rougie, des habitants recolorés ; pour la 5e, cheveux, lunettes, barbes, moustaches, casquettes et tresses sont ajoutés pixel par pixel (`scripts/rasgos.py`).
 - **Dessinés pour le jeu** : Totopo et le Silencio dans le style Kenney (`scripts/criaturas.py`) ; le panier, le plan, le pont, les arcs de Córdoba (`scripts/dibujar.py`).
 - **Musique et bruitages** : fabriqués par le navigateur (Web Audio), mélodies originales sur la cadence andalouse ; aucun fichier audio.
 - Pour refaire les planches après une modification : télécharger les deux packs (gratuits), les décompresser, puis `python3 scripts/atlas.py <dossier tiny-town> <dossier rpg-urban-pack>` et `python3 scripts/mapas.py`.

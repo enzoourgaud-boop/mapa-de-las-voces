@@ -157,6 +157,7 @@ test('code de sauvegarde : continuer sur un autre profil, et le professeur le li
   await expect(page.locator('.voces')).toContainText('1/');
   // espace professeur
   await page.goto('./#prof');
+  await page.selectOption('#sec-prof', 'sevilla');
   await page.fill('#codes', `Ana ${code}\nHugo ZZZZZ-ZZZZZ-ZZZZZ-ZZZZZ-ZZ`);
   await expect(page.locator('table')).toContainText('Ana');
   await expect(page.locator('table')).toContainText('1/5');
@@ -186,4 +187,44 @@ test('à la souris ou au doigt : on clique une case, l’élève y va ; un appui
   const scale = box.width / 240;
   await page.mouse.click(box.x + box.width / 2 - 3 * 16 * scale, box.y + box.height / 2);
   await expect(page.locator('.lienzo')).toHaveAttribute('data-pos', /^9,12,/);
+});
+
+test('5e La familia : reconnaître la mère de Lucía d’après sa description, malgré ses sosies', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await start(page, 'Fam', /La familia/);
+  await expect(page.locator('.lugar')).toContainText('Valencia');
+  // Lucía d'abord : un combat pour sa voix, puis elle décrit sa mère
+  await walkTo(page, 'lucia');
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialogo-mundo .replica')).toContainText('Me llamo Lucía');
+  const said = await talkThrough(page);
+  expect(said.join(' ')).toContain('Busca a Carmen');
+  await expect(page.locator('.voces')).toContainText('1/7');
+  // une sosie : cheveux longs et châtains, mais pas de lunettes
+  await walkTo(page, 'elena');
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialogo-mundo .replica')).toContainText('no llevo gafas');
+  await page.locator('.dialogo-mundo .fila .btn:not(.sec)').click();
+  await expect(page.locator('.dialogo-mundo .totopo')).toContainText('pas la personne décrite');
+  await advance(page);
+  // Totopo flaire la personne cherchée
+  await page.getByRole('button', { name: /Misiones/ }).click();
+  await expect(page.locator('.misiones')).toContainText('Busca a Carmen');
+  await page.getByRole('button', { name: /flaire la piste/ }).click();
+  await expect(page.locator('.pista')).toContainText('Totopo tire vers');
+  await page.keyboard.press('Escape');
+  // la bonne personne : elle se présente, puis le combat pour sa voix
+  await walkTo(page, 'carmen');
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('dialog', { name: /Carmen/ }).locator('.replica')).toContainText('¡Sí, soy yo!');
+  await talkThrough(page);
+  await expect(page.locator('.voces')).toContainText('2/7');
+  // le grand-père : on ne le cherche pas encore, on ne sait pas qui c'est, il marmonne
+  await walkTo(page, 'antonio');
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('dialog', { name: 'Un señor mayor' }).locator('.replica')).toContainText('Mmm');
+  await page.locator('.dialogo-mundo .fila .btn:not(.sec)').click();
+  await expect(page.locator('.dialogo-mundo .totopo')).toContainText('busca a Javier');
+  expect(errors).toEqual([]);
 });

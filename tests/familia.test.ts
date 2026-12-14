@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest';
+import { decodeCodigo, encodeCodigo, LIMITS, orders } from '../src/engine/codigo';
+import { freshSave, Progress } from '../src/engine/progress';
+import { objetoIds } from '../src/engine/quartier';
+import { familia } from './helpers';
+
+const data = familia();
+const q = data.quartier;
+
+describe('5e La familia : reconnaître les membres de la famille', () => {
+  it('on ne sait qui est qui qu’une fois la personne reconnue, et seulement quand on la cherche', () => {
+    const p = new Progress(q, freshSave());
+    expect(p.oculto('carmen')).toBe(true);
+    expect(p.oculto('lucia')).toBe(false);
+    expect(p.encontrar('carmen')).toBeNull(); // Lucía n'a pas encore parlé
+    const av = p.voz('lucia');
+    expect(av[0].pista?.es).toContain('Busca a Carmen');
+    expect(p.buscando()?.npc).toBe('carmen');
+    expect(p.buscado()).toEqual({ tipo: 'npc', id: 'carmen' });
+    expect(p.encontrar('elena')).toBeNull(); // une sosie
+    expect(p.encontrar('javier')).toBeNull(); // pas encore cherché
+    expect(p.encontrar('carmen')?.texto.es).toContain('Soy Carmen');
+    expect(p.oculto('carmen')).toBe(false);
+    expect(p.oculto('javier')).toBe(true);
+    // sa voix rendue, la mission suivante s'ouvre et on cherche le père
+    const next = p.voz('carmen');
+    expect(next[0].fin).toBe(true);
+    expect(next[0].pista?.es).toContain('busca a Javier');
+  });
+
+  it('tient dans le code de sauvegarde', () => {
+    const o = orders(q, objetoIds(data));
+    expect(o.voces.length).toBeLessThanOrEqual(LIMITS.voces);
+    expect(o.misiones.length).toBeLessThanOrEqual(LIMITS.misiones);
+    expect(o.notions.length).toBeLessThanOrEqual(LIMITS.notions);
+    for (const m of q.misiones) expect(m.pasos.length).toBeLessThanOrEqual(LIMITS.pasos);
+    const p = new Progress(q, freshSave());
+    p.voz('lucia');
+    p.encontrar('carmen');
+    const r = decodeCodigo(q, objetoIds(data), encodeCodigo(q, objetoIds(data), p.s, data.questions));
+    expect(r.ok && r.bilan.misiones.madre).toBe(2);
+  });
+
+  it('chaque combat a assez de questions sur ses notions (au moins 6)', () => {
+    for (const npc of Object.values(q.npcs)) {
+      for (const n of npc.pregunta?.notions ?? []) expect(data.questions.filter(x => x.notions.includes(n)).length, n).toBeGreaterThanOrEqual(6);
+    }
+  });
+});

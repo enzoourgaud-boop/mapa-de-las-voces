@@ -207,6 +207,8 @@ export const CANCIONES: Record<string, Cancion> = {
   sevilla,
   cordoba: arpegio(0.26, 55, 'sine'),
   granada: arpegio(0.3, 52, 'triangle'),
+  // 5e La familia : le quartier de Lucía, un arpège plus vif et plus aigu
+  pueblo: arpegio(0.2, 60, 'triangle'),
   combate,
 };
 

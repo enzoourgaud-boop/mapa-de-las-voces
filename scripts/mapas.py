@@ -1,6 +1,6 @@
 """
-Cartes du quartier 4e Sevilla : Sevilla, Córdoba, Granada (lieux inventés, qui évoquent sans reproduire).
-Produit content/4e/sevilla/mapas/<carte>.tmj, au format de Tiled (on peut les ouvrir et les modifier dans Tiled).
+Cartes des quartiers : 4e Sevilla (Sevilla, Córdoba, Granada : lieux inventés, qui évoquent sans reproduire)
+et 5e La familia (El Pueblo, un village inventé). Produit content/<niveau>/<quartier>/mapas/<carte>.tmj, au format de Tiled (on peut les ouvrir et les modifier dans Tiled).
 Les tuiles viennent de public/graficos/teselas.png (scripts/atlas.py) ; leur ordre est lu dans src/world/graficos.ts.
 Attention : relancer ce script écrase les modifications faites dans Tiled.
 
@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'content' / '4e' / 'sevilla' / 'mapas'
+CONTENT = ROOT / 'content'
 TILE_ORDER = eval(re.search(r'TESELAS = (\[.*?\]);', (ROOT / 'src' / 'world' / 'graficos.ts').read_text()).group(1))
 GID = {n: i + 1 for i, n in enumerate(TILE_ORDER)}
 # ce qui bloque le passage (le reste se traverse)
@@ -255,9 +255,85 @@ def granada():
     return m
 
 
+def pueblo():
+    """5e La familia : le village de Lucía. Sa maison et celle des grands-parents (« cerca de mi casa »),
+    le collège où travaille sa mère, le restaurant de son père, le parc, et la plaza où l'on mange le dimanche."""
+    m = Mapa(32, 24)
+    # en haut : la maison de Lucía, celle des grands-parents, le collège (bois, panneau)
+    m.casas(0, 1, 'WVWPWV')
+    m.casas(0, 9, 'VWPWV')
+    m.casas(0, 19, 'wwwwDwwwwww')
+    m.alto[3][18] = 'i'
+    for x in (0, 7, 8, 15, 16, 17, 30, 31):
+        m.alto[2][x] = 'n' if x in (0, 7, 31) else '.'
+    m.alto[2][15] = 'u'
+    # devant les maisons : jardinet et banc des grands-parents
+    m.suelo[3][10] = m.suelo[3][12] = 'f'
+    m.alto[4][14] = 'b'
+    # la plaza : dalles, fontaine, et la grande table du dimanche
+    m.rect('suelo', 9, 8, 14, 7, 'B')
+    m.agua(19, 9, 2, 2)
+    m.row(11, 12, 'kKk')
+    for x, y in [(9, 8), (22, 8), (9, 14), (22, 14)]:
+        m.alto[y][x] = 'n'
+    for x, y in [(11, 9), (20, 13)]:
+        m.farola(x, y)
+    m.alto[13][12] = m.alto[13][14] = 'b'
+    # en bas à gauche : le restaurant de Javier et sa terrasse
+    m.casas(15, 0, 'WVWPWVW')
+    m.row(19, 1, 'k.K.k')
+    m.alto[19][7] = 'q'
+    # en bas à droite : le parc (herbe, arbres, fleurs), clôturé en haut
+    m.rect('suelo', 18, 16, 14, 8, 'g')
+    for x in range(18, 32):
+        m.suelo[16][x] = 'f' if x % 4 == 0 else 'g'
+    m.row(16, 18, 'vvvvv....vvvvv')
+    for x, y in [(19, 18), (30, 18), (24, 22), (19, 23), (30, 23)]:
+        m.alto[y][x] = 'a'
+    m.alto[21][27] = 'u'
+    m.alto[20][21] = 'b'
+    for x, y in [(3, 9), (28, 9), (8, 22)]:
+        m.farola(x, y)
+    m.alto[6][1] = 'e'
+
+    m.obj('inicio', 'inicio', 5, 5)
+    m.obj('lucia', 'npc', 4, 4)
+    m.obj('silencio-mesa', 'npc', 13, 10)
+    # la mère et ses sosies, devant le collège
+    m.obj('carmen', 'npc', 27, 5)
+    m.obj('elena', 'npc', 21, 5)
+    m.obj('marta', 'npc', 24, 6)
+    # le père et ses sosies, devant le restaurant
+    m.obj('javier', 'npc', 2, 21)
+    m.obj('luis', 'npc', 6, 18)
+    m.obj('miguel', 'npc', 4, 21)
+    # dans le parc : les frères et sœurs, le chien, les sosies
+    m.obj('pablo', 'npc', 28, 20)
+    m.obj('diego', 'npc', 22, 18)
+    m.obj('hugo', 'npc', 25, 18)
+    m.obj('sara', 'npc', 21, 22)
+    m.obj('toby', 'npc', 22, 22)
+    m.obj('ines', 'npc', 27, 23)
+    m.obj('nuria', 'npc', 25, 21)
+    # devant la maison des grands-parents
+    m.obj('antonio', 'npc', 13, 4)
+    m.obj('ramon', 'npc', 10, 5)
+    m.obj('rosa', 'npc', 16, 6)
+    m.obj('pilar', 'npc', 8, 6)
+    m.obj('mercedes', 'npc', 12, 6)
+    m.obj('Casa de Lucía', 'zona', 0, 3, 8, 4)
+    m.obj('Casa de los abuelos', 'zona', 8, 3, 10, 4)
+    m.obj('El colegio', 'zona', 18, 3, 14, 4)
+    m.obj('La plaza', 'zona', 9, 8, 14, 7)
+    m.obj('El restaurante', 'zona', 0, 15, 9, 9)
+    m.obj('El parque', 'zona', 18, 16, 14, 8)
+    return m
+
+
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    for name, make in [('sevilla', sevilla), ('cordoba', cordoba), ('granada', granada)]:
+    for nivel, sec, name, make in [('4e', 'sevilla', 'sevilla', sevilla), ('4e', 'sevilla', 'cordoba', cordoba), ('4e', 'sevilla', 'granada', granada), ('5e', 'familia', 'pueblo', pueblo)]:
+        OUT = CONTENT / nivel / sec / 'mapas'
+        OUT.mkdir(parents=True, exist_ok=True)
         m = make()
         (OUT / f'{name}.tmj').write_text(json.dumps(m.tmj(), ensure_ascii=False, indent=1) + '\n')
         print(f'mapas/{name}.tmj', f'{m.w} × {m.h}', f'{len(m.objs)} objets')

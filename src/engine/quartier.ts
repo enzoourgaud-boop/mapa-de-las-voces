@@ -18,11 +18,13 @@ export type Linea = z.infer<typeof Linea>;
  * Étapes de quête :
  * hablar : rendre sa voix à un habitant · buscar : trouver un objet d'après un indice (avec des leurres) ·
  * volver : rapporter l'objet · ir : suivre un itinéraire jusqu'à un lieu · responder : répondre à une question précise
- * (donner un itinéraire, dire ce qu'on va faire) · prueba : l'épreuve du Silencio, plusieurs questions d'affilée.
+ * (donner un itinéraire, dire ce qu'on va faire) · prueba : l'épreuve du Silencio, plusieurs questions d'affilée ·
+ * encontrar : reconnaître un habitant d'après sa description (avec des sosies) ; avant, il ne fait que marmonner.
  */
 const Paso = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('hablar'), npc: z.string() }).strict(),
   z.object({ tipo: z.literal('buscar'), objeto: z.string(), pista: Texto }).strict(),
+  z.object({ tipo: z.literal('encontrar'), npc: z.string(), pista: Texto, hallado: Texto }).strict(),
   z.object({ tipo: z.literal('volver'), npc: z.string(), texto: Texto }).strict(),
   z.object({ tipo: z.literal('ir'), lugar: z.string(), pista: Texto, llegada: Texto }).strict(),
   z.object({ tipo: z.literal('responder'), npc: z.string(), texto: Texto, pregunta: z.string(), gracias: Texto }).strict(),
@@ -62,6 +64,8 @@ export const QuartierSchema = z
       z
         .object({
           nombre: z.string().min(1),
+          /** Ce qu'on voit tant qu'on ne sait pas qui c'est (étape encontrar), par exemple « Una señora ». */
+          desconocido: z.string().min(1).optional(),
           /** Carte où se trouve l'habitant (par défaut la première). */
           mapa: z.string().optional(),
           sprite: z.string().min(1),
@@ -173,6 +177,7 @@ export function coherence({ quartier, questions, maps }: Loaded): string[] {
       if (p.tipo === 'buscar' && !all.some(o => o.type === 'objeto' && o.name === p.objeto)) out.push(`mission ${m.id} : objet « ${p.objeto} » absent des cartes`);
       if (p.tipo === 'ir' && !all.some(o => o.type === 'lugar' && o.name === p.lugar)) out.push(`mission ${m.id} : lieu « ${p.lugar} » absent des cartes`);
       if ('npc' in p && !quartier.npcs[p.npc]) out.push(`mission ${m.id} : habitant « ${p.npc} » inconnu`);
+      if (p.tipo === 'encontrar' && !m.pasos.some(x => x.tipo === 'hablar' && x.npc === p.npc)) out.push(`mission ${m.id} : après avoir trouvé « ${p.npc} », il faut lui rendre sa voix (étape hablar)`);
       if (p.tipo === 'hablar' && !quartier.npcs[p.npc]?.pregunta) out.push(`mission ${m.id} : « ${p.npc} » ne pose pas de question, sa voix ne peut pas revenir`);
       if (p.tipo === 'responder' && !qids.has(p.pregunta)) out.push(`mission ${m.id} : question « ${p.pregunta} » inconnue`);
       if (p.tipo === 'prueba') {

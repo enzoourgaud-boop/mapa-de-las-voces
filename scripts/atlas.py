@@ -14,6 +14,7 @@ from PIL import Image
 
 import criaturas
 import dibujar
+from rasgos import perro, rasgos
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public' / 'graficos'
@@ -137,6 +138,33 @@ def main(town_dir, urban_dir):
     }
     cast['totopo'] = criaturas.totopo()
     cast['silencio'] = criaturas.silencio()
+
+    # 5e « La familia » : la famille de Lucía et des voisins qui leur ressemblent (les leurres)
+    camisa = lambda h0, h1, nh: ropa([(h0, h1, 0.3, 0.3, nh)])
+    verde = lambda nh: camisa(0.3, 0.5, nh)         # chemise verte (personnages 0 et 2)
+    rojo_ = lambda nh: ropa([(0.0, 0.015, 0.55, 0.5, nh), (0.98, 1.0, 0.55, 0.5, nh)])  # haut rouge (personnage 1)
+    fam = lambda n, fn=None, **r: rasgos(urbano(n, fn), n, dibujar.DIRS, **r)
+    cast.update({
+        'lucia': fam(1, pelo='negro'),
+        'carmen': fam(1, rojo_(0.8), pelo='castano', gafas=True),
+        'elena': fam(1, rojo_(0.5), pelo='castano'),
+        'marta': fam(0, verde(0.9), pelo='castano', gafas=True),
+        'javier': fam(0, verde(0.6), pelo='negro', barba=True),
+        'luis': fam(0, verde(0.15), pelo='negro'),
+        'miguel': fam(0, verde(0.0), pelo='castano', barba=True),
+        'pablo': fam(0, pelo='rubio', gorra=True),
+        'diego': fam(0, verde(0.75), pelo='rubio'),
+        'hugo': fam(0, pelo='negro', gorra=True),
+        'sara': fam(1, rojo_(0.92), pelo='rubio', trenzas=True),
+        'ines': fam(1, rojo_(0.92), pelo='rubio'),
+        'nuria': fam(1, rojo_(0.55), pelo='pelirrojo', trenzas=True),
+        'toby': perro(criaturas.totopo()),
+        'antonio': fam(2, pelo='gris', bigote=True),
+        'ramon': fam(2, verde(0.6), pelo='gris', barba=True),
+        'rosa': fam(5, pelo='blanco', gafas=True),
+        'pilar': fam(5, pelo='blanco'),
+        'mercedes': fam(5, pelo='gris', gafas=True),
+    })
     chars = Image.new('RGBA', (T * 8, T * len(cast)), (0, 0, 0, 0))
     for r, frames in enumerate(cast.values()):
         for c, im in enumerate(frames):

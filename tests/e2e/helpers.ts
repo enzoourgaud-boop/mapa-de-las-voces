@@ -5,9 +5,10 @@ import type { Page } from '@playwright/test';
 import { Grid, type Dir, STEP } from '../../src/world/grid';
 
 const DIR = join(import.meta.dirname, '..', '..', 'content', '4e', 'sevilla');
-const mapOf = (id: string) => JSON.parse(readFileSync(join(DIR, 'mapas', `${id}.tmj`), 'utf8'));
+const FAM = join(import.meta.dirname, '..', '..', 'content', '5e', 'familia');
+const mapOf = (id: string) => JSON.parse(readFileSync(join(id === 'pueblo' ? FAM : DIR, 'mapas', `${id}.tmj`), 'utf8'));
 export const bank: Record<string, { answer?: string; tokens?: string[]; type: string }> = Object.fromEntries(
-  (JSON.parse(readFileSync(join(DIR, 'questions.json'), 'utf8')) as { id: string; answer?: string; type: string }[]).map(q => [q.id, q]),
+  [DIR, FAM].flatMap(d => JSON.parse(readFileSync(join(d, 'questions.json'), 'utf8')) as { id: string; answer?: string; type: string }[]).map(q => [q.id, q]),
 );
 const KEY: Record<Dir, string> = { abajo: 'ArrowDown', arriba: 'ArrowUp', izquierda: 'ArrowLeft', derecha: 'ArrowRight' };
 
@@ -19,9 +20,10 @@ export async function position(page: Page) {
 }
 
 /** Crée un profil et entre dans la plaza. */
-export async function start(page: Page, pseudo = 'Bot') {
+export async function start(page: Page, pseudo = 'Bot', secuencia = /Sevilla/) {
   await page.fill('#pseudo', pseudo);
   await page.getByRole('button', { name: 'Créer et jouer' }).click();
+  await page.getByRole('button', { name: secuencia }).click();
   await page.getByRole('button', { name: '¡Vamos!' }).click();
 }
 

@@ -1,0 +1,560 @@
+{
+  "id": "familia",
+  "nivel": "5e",
+  "nombre": "El barrio de Lucía",
+  "secuencia": "La familia",
+  "intro": "Ouaf ! Le Silencio est passé dans le quartier de Lucía, à Valence. C'est dimanche, le jour où toute la famille mange ensemble… mais il a pris leurs voix ! Sans voix, on ne sait plus qui est qui : il faudra reconnaître chaque membre de la famille d'après sa description. Va d'abord parler à Lucía, devant sa maison. Si tu es bloqué, je t'aide contre un os 🦴.",
+  "themes": [
+    {
+      "id": "vocabulario",
+      "label": "Vocabulario",
+      "color": "#22d1c6",
+      "check": {
+        "ignoreArticles": true
+      }
+    },
+    {
+      "id": "gramatica",
+      "label": "Gramática",
+      "color": "#9b6cff"
+    },
+    {
+      "id": "comprension",
+      "label": "Comprensión",
+      "color": "#ff3d8b"
+    }
+  ],
+  "notions": [
+    {
+      "id": "familia-miembros",
+      "label": "La famille : les membres (padre, madre, hermano…)"
+    },
+    {
+      "id": "familia-relaciones",
+      "label": "Les liens de parenté (tío, primo, hijo único…)"
+    },
+    {
+      "id": "pelo-ojos",
+      "label": "Les cheveux et les yeux"
+    },
+    {
+      "id": "fisico",
+      "label": "Le physique (alto, bajo, delgado, joven…)"
+    },
+    {
+      "id": "complementos",
+      "label": "Ce qu’on porte : gafas, barba, bigote, gorra, trenzas"
+    },
+    {
+      "id": "ser-tener",
+      "label": "Ser et tener au présent (et l’âge)"
+    },
+    {
+      "id": "llamarse-llevar",
+      "label": "Llamarse et llevar au présent"
+    },
+    {
+      "id": "posesivos",
+      "label": "Les adjectifs possessifs"
+    },
+    {
+      "id": "numeros",
+      "label": "Les nombres (jusqu’à 100) et l’âge"
+    },
+    {
+      "id": "lucia",
+      "label": "Compréhension écrite : La familia de Lucía"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lucia",
+      "title": "La familia de Lucía (compréhension écrite)",
+      "file": "La_familia_de_Lucia_comprension_escrita_eleves_standard.pdf"
+    },
+    {
+      "id": "cancion",
+      "title": "¿Cómo es tu familia? (chanson) et La apariencia física",
+      "file": "Dime_como_es_tu_familia.pdf"
+    },
+    {
+      "id": "posesivos",
+      "title": "Séance 2 : les adjectifs possessifs",
+      "file": "Séance_2_Les_adjectifs_possessifs.pdf"
+    },
+    {
+      "id": "querida",
+      "title": "Séance 2 : fiche de lecture Querida familia",
+      "file": "Séance_2_Fiche_lecture_QUERIDA_FAMILIA.pdf"
+    },
+    {
+      "id": "progresion",
+      "title": "Progression 2026-27, 5e séquence 2 (nombres de 31 à 100)",
+      "file": "Progression_2026-27.docx"
+    }
+  ],
+  "mapas": [
+    {
+      "id": "pueblo",
+      "nombre": "Valencia"
+    }
+  ],
+  "npcs": {
+    "lucia": {
+      "nombre": "Lucía",
+      "sprite": "lucia",
+      "dialogo": [
+        {
+          "es": "¡Hola! Me llamo Lucía, tengo doce años y vivo en Valencia, en España.",
+          "fr": "Salut ! Je m’appelle Lucía, j’ai douze ans et j’habite à Valence, en Espagne."
+        },
+        {
+          "es": "Pero… el Silencio me quita la voz. ¡Ayúdame!",
+          "fr": "Mais… le Silencio me prend ma voix. Aide-moi !"
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "familia-miembros"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! Hoy es domingo: los domingos comemos todos juntos. Pero el Silencio ha robado las voces de mi familia y no sé dónde están.",
+        "fr": "Merci ! Aujourd’hui c’est dimanche : le dimanche, nous mangeons tous ensemble. Mais le Silencio a volé les voix de ma famille et je ne sais pas où ils sont."
+      }
+    },
+    "carmen": {
+      "nombre": "Carmen, la madre",
+      "desconocido": "Una señora",
+      "sprite": "carmen",
+      "dialogo": [
+        {
+          "es": "Soy Carmen. Tengo treinta y ocho años y soy profesora en el colegio.",
+          "fr": "Je suis Carmen. J’ai trente-huit ans et je suis professeure au collège."
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "pelo-ojos",
+          "fisico"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! Mi hija Lucía es muy simpática.",
+        "fr": "Merci ! Ma fille Lucía est très gentille."
+      }
+    },
+    "javier": {
+      "nombre": "Javier, el padre",
+      "desconocido": "Un señor",
+      "sprite": "javier",
+      "dialogo": [
+        {
+          "es": "Me llamo Javier, tengo cuarenta años y soy cocinero. ¡Hoy cocino para toda la familia!",
+          "fr": "Je m’appelle Javier, j’ai quarante ans et je suis cuisinier. Aujourd’hui, je cuisine pour toute la famille !"
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "ser-tener"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! Vamos a comer todos juntos en la plaza.",
+        "fr": "Merci ! Nous allons manger tous ensemble sur la place."
+      }
+    },
+    "pablo": {
+      "nombre": "Pablo, el hermano",
+      "desconocido": "Un chico",
+      "sprite": "pablo",
+      "dialogo": [
+        {
+          "es": "Soy Pablo, el hermano de Lucía. Tengo quince años.",
+          "fr": "Je suis Pablo, le frère de Lucía. J’ai quinze ans."
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "llamarse-llevar",
+          "complementos"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! Mi hermana pequeña está en el parque con Toby.",
+        "fr": "Merci ! Ma petite sœur est au parc avec Toby."
+      }
+    },
+    "sara": {
+      "nombre": "Sara, la hermana",
+      "desconocido": "Una niña",
+      "sprite": "sara",
+      "dialogo": [
+        {
+          "es": "Me llamo Sara y tengo seis años. ¡Toby es nuestro perro!",
+          "fr": "Je m’appelle Sara et j’ai six ans. Toby, c’est notre chien !"
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "numeros"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! ¡Guau, dice Toby!",
+        "fr": "Merci ! « Ouaf », dit Toby !"
+      }
+    },
+    "toby": {
+      "nombre": "Toby, el perro",
+      "sprite": "toby",
+      "dialogo": [
+        {
+          "es": "¡Guau, guau!",
+          "fr": "Ouaf, ouaf !"
+        }
+      ]
+    },
+    "antonio": {
+      "nombre": "Antonio, el abuelo",
+      "desconocido": "Un señor mayor",
+      "sprite": "antonio",
+      "dialogo": [
+        {
+          "es": "Soy Antonio, el abuelo de Lucía. Vivo cerca de su casa con mi mujer, Rosa.",
+          "fr": "Je suis Antonio, le grand-père de Lucía. J’habite près de chez elle avec ma femme, Rosa."
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "familia-relaciones"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! Mis nietos son muy simpáticos.",
+        "fr": "Merci ! Mes petits-enfants sont très gentils."
+      }
+    },
+    "rosa": {
+      "nombre": "Rosa, la abuela",
+      "desconocido": "Una señora mayor",
+      "sprite": "rosa",
+      "dialogo": [
+        {
+          "es": "Soy Rosa, la abuela de Lucía. ¡Me encanta comer con mi familia los domingos!",
+          "fr": "Je suis Rosa, la grand-mère de Lucía. J’adore manger avec ma famille le dimanche !"
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "posesivos"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! Ahora, ¡todos a la plaza!",
+        "fr": "Merci ! Maintenant, tous sur la place !"
+      }
+    },
+    "silencio-mesa": {
+      "nombre": "El Silencio",
+      "sprite": "silencio",
+      "dialogo": [
+        {
+          "es": "Shhh… Aquí no se habla.",
+          "fr": "Chut… Ici, on ne parle pas."
+        }
+      ]
+    },
+    "elena": {
+      "nombre": "Elena",
+      "sprite": "elena",
+      "dialogo": [
+        {
+          "es": "Hola, me llamo Elena. Tengo el pelo largo y castaño, pero no llevo gafas.",
+          "fr": "Bonjour, je m’appelle Elena. J’ai les cheveux longs et châtains, mais je ne porte pas de lunettes."
+        }
+      ]
+    },
+    "marta": {
+      "nombre": "Marta",
+      "sprite": "marta",
+      "dialogo": [
+        {
+          "es": "Me llamo Marta. Llevo gafas, pero tengo el pelo corto.",
+          "fr": "Je m’appelle Marta. Je porte des lunettes, mais j’ai les cheveux courts."
+        }
+      ]
+    },
+    "luis": {
+      "nombre": "Luis",
+      "sprite": "luis",
+      "dialogo": [
+        {
+          "es": "Soy Luis. Tengo el pelo negro, pero no llevo barba.",
+          "fr": "Je suis Luis. J’ai les cheveux noirs, mais je n’ai pas de barbe."
+        }
+      ]
+    },
+    "miguel": {
+      "nombre": "Miguel",
+      "sprite": "miguel",
+      "dialogo": [
+        {
+          "es": "Me llamo Miguel. Llevo barba, pero tengo el pelo castaño.",
+          "fr": "Je m’appelle Miguel. J’ai une barbe, mais j’ai les cheveux châtains."
+        }
+      ]
+    },
+    "diego": {
+      "nombre": "Diego",
+      "sprite": "diego",
+      "dialogo": [
+        {
+          "es": "Soy Diego. Tengo el pelo rubio, pero no llevo gorra.",
+          "fr": "Je suis Diego. J’ai les cheveux blonds, mais je ne porte pas de casquette."
+        }
+      ]
+    },
+    "hugo": {
+      "nombre": "Hugo",
+      "sprite": "hugo",
+      "dialogo": [
+        {
+          "es": "Me llamo Hugo. Llevo una gorra azul, pero tengo el pelo moreno.",
+          "fr": "Je m’appelle Hugo. Je porte une casquette bleue, mais j’ai les cheveux bruns."
+        }
+      ]
+    },
+    "ines": {
+      "nombre": "Inés",
+      "sprite": "ines",
+      "dialogo": [
+        {
+          "es": "Me llamo Inés. Tengo el pelo rubio, pero no llevo trenzas.",
+          "fr": "Je m’appelle Inés. J’ai les cheveux blonds, mais je n’ai pas de tresses."
+        }
+      ]
+    },
+    "nuria": {
+      "nombre": "Nuria",
+      "sprite": "nuria",
+      "dialogo": [
+        {
+          "es": "Soy Nuria. Llevo trenzas, pero soy pelirroja.",
+          "fr": "Je suis Nuria. J’ai des tresses, mais je suis rousse."
+        }
+      ]
+    },
+    "ramon": {
+      "nombre": "Ramón",
+      "sprite": "ramon",
+      "dialogo": [
+        {
+          "es": "Soy Ramón. Tengo el pelo gris y llevo barba.",
+          "fr": "Je suis Ramón. J’ai les cheveux gris et je porte la barbe."
+        }
+      ]
+    },
+    "pilar": {
+      "nombre": "Pilar",
+      "sprite": "pilar",
+      "dialogo": [
+        {
+          "es": "Me llamo Pilar. Tengo el pelo blanco, pero no llevo gafas.",
+          "fr": "Je m’appelle Pilar. J’ai les cheveux blancs, mais je ne porte pas de lunettes."
+        }
+      ]
+    },
+    "mercedes": {
+      "nombre": "Mercedes",
+      "sprite": "mercedes",
+      "dialogo": [
+        {
+          "es": "Soy Mercedes. Llevo gafas, pero tengo el pelo gris.",
+          "fr": "Je suis Mercedes. Je porte des lunettes, mais j’ai les cheveux gris."
+        }
+      ]
+    }
+  },
+  "misiones": [
+    {
+      "id": "madre",
+      "titulo": "La madre de Lucía",
+      "pasos": [
+        {
+          "tipo": "hablar",
+          "npc": "lucia"
+        },
+        {
+          "tipo": "encontrar",
+          "npc": "carmen",
+          "pista": {
+            "es": "Busca a Carmen, la madre: tiene el pelo largo y castaño y lleva gafas. Está delante del colegio.",
+            "fr": "Cherche Carmen, la mère : elle a les cheveux longs et châtains et elle porte des lunettes. Elle est devant le collège."
+          },
+          "hallado": {
+            "es": "Mmm… ¡Sí, soy yo! Soy Carmen, la madre de Lucía.",
+            "fr": "Mmm… Oui, c’est moi ! Je suis Carmen, la mère de Lucía."
+          }
+        },
+        {
+          "tipo": "hablar",
+          "npc": "carmen"
+        }
+      ],
+      "premio": {
+        "huesos": 1
+      }
+    },
+    {
+      "id": "padre",
+      "titulo": "El padre de Lucía",
+      "tras": "madre",
+      "pasos": [
+        {
+          "tipo": "encontrar",
+          "npc": "javier",
+          "pista": {
+            "es": "Ahora busca a Javier, el padre: es cocinero, tiene el pelo negro y lleva barba. Está delante del restaurante.",
+            "fr": "Maintenant, cherche Javier, le père : il est cuisinier, il a les cheveux noirs et il porte la barbe. Il est devant le restaurant."
+          },
+          "hallado": {
+            "es": "Mmm… ¡Sí! Soy Javier, el padre de Lucía.",
+            "fr": "Mmm… Oui ! Je suis Javier, le père de Lucía."
+          }
+        },
+        {
+          "tipo": "hablar",
+          "npc": "javier"
+        }
+      ],
+      "premio": {
+        "huesos": 1
+      }
+    },
+    {
+      "id": "hermanos",
+      "titulo": "Los hermanos de Lucía",
+      "tras": "padre",
+      "pasos": [
+        {
+          "tipo": "encontrar",
+          "npc": "pablo",
+          "pista": {
+            "es": "Busca a Pablo, el hermano: tiene quince años y el pelo rubio, y lleva una gorra azul. Está en el parque.",
+            "fr": "Cherche Pablo, le frère : il a quinze ans et les cheveux blonds, et il porte une casquette bleue. Il est au parc."
+          },
+          "hallado": {
+            "es": "Mmm… ¡Sí, soy Pablo, el hermano de Lucía!",
+            "fr": "Mmm… Oui, je suis Pablo, le frère de Lucía !"
+          }
+        },
+        {
+          "tipo": "hablar",
+          "npc": "pablo"
+        },
+        {
+          "tipo": "encontrar",
+          "npc": "sara",
+          "pista": {
+            "es": "Busca a Sara, la hermana: es muy pequeña, tiene el pelo rubio y lleva trenzas. Siempre juega con Toby, el perro.",
+            "fr": "Cherche Sara, la sœur : elle est toute petite, elle a les cheveux blonds et elle porte des tresses. Elle joue toujours avec Toby, le chien."
+          },
+          "hallado": {
+            "es": "Mmm… ¡Sí! Me llamo Sara.",
+            "fr": "Mmm… Oui ! Je m’appelle Sara."
+          }
+        },
+        {
+          "tipo": "hablar",
+          "npc": "sara"
+        }
+      ],
+      "premio": {
+        "huesos": 2
+      }
+    },
+    {
+      "id": "abuelos",
+      "titulo": "Los abuelos de Lucía",
+      "tras": "hermanos",
+      "pasos": [
+        {
+          "tipo": "encontrar",
+          "npc": "antonio",
+          "pista": {
+            "es": "Los abuelos viven en una casa cerca de la casa de Lucía. Busca a Antonio, el abuelo: tiene el pelo gris y lleva bigote, pero no lleva barba.",
+            "fr": "Les grands-parents habitent une maison près de chez Lucía. Cherche Antonio, le grand-père : il a les cheveux gris et une moustache, mais pas de barbe."
+          },
+          "hallado": {
+            "es": "Mmm… ¡Sí, soy Antonio, el abuelo!",
+            "fr": "Mmm… Oui, je suis Antonio, le grand-père !"
+          }
+        },
+        {
+          "tipo": "hablar",
+          "npc": "antonio"
+        },
+        {
+          "tipo": "encontrar",
+          "npc": "rosa",
+          "pista": {
+            "es": "Busca a Rosa, la abuela: tiene el pelo blanco y lleva gafas.",
+            "fr": "Cherche Rosa, la grand-mère : elle a les cheveux blancs et elle porte des lunettes."
+          },
+          "hallado": {
+            "es": "Mmm… ¡Sí, soy Rosa, la abuela de Lucía!",
+            "fr": "Mmm… Oui, je suis Rosa, la grand-mère de Lucía !"
+          }
+        },
+        {
+          "tipo": "hablar",
+          "npc": "rosa"
+        }
+      ],
+      "premio": {
+        "huesos": 2
+      }
+    },
+    {
+      "id": "comida",
+      "titulo": "La comida del domingo",
+      "tras": "abuelos",
+      "pasos": [
+        {
+          "tipo": "prueba",
+          "npc": "silencio-mesa",
+          "texto": {
+            "es": "Shhh… ¿Una familia? ¿Una comida? ¡Aquí no se habla! El Silencio está en la mesa de la plaza.",
+            "fr": "Chut… Une famille ? Un repas ? Ici, on ne parle pas ! Le Silencio est à la table de la place."
+          },
+          "notions": [
+            "lucia",
+            "familia-miembros",
+            "pelo-ojos",
+            "complementos",
+            "posesivos",
+            "ser-tener"
+          ],
+          "preguntas": 6,
+          "aciertos": 4,
+          "victoria": {
+            "es": "¡El Silencio se va! Ahora podemos comer todos juntos.",
+            "fr": "Le Silencio s’en va ! Maintenant, nous pouvons manger tous ensemble."
+          }
+        },
+        {
+          "tipo": "volver",
+          "npc": "lucia",
+          "texto": {
+            "es": "¡Gracias! Mi familia no es muy grande, pero es muy divertida. ¡Me encanta mi familia!",
+            "fr": "Merci ! Ma famille n’est pas très grande, mais elle est très amusante. J’adore ma famille !"
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 3
+      }
+    }
+  ]
+}

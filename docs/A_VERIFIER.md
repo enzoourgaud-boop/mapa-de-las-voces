@@ -25,3 +25,16 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 - ☐ **70 questions nouvelles** (`sev-…` dans `questions.json`) : lieux de la ville d'après le plan d'Eval-2, itinéraire, prépositions et *estar* pour situer, obligation (*tener que* / *hay que*), comparaison (*más… que*, *mucho*, *poco*, *mientras que*), futur proche (*ir a* + infinitif, tâche finale), monuments. La source « progression » (ta Progression 2026-27) est indiquée quand la notion vient de là sans phrase de tes documents : ces phrases sont les miennes.
 - ☐ **Images des associations** (🏊 🥖 📚 🌳 🏦 🛒 🍽️ 💇 🏫) : emoji choisis par moi.
 - ☐ **Nouveaux habitants** inventés : Hans le touriste, Carmen la taquillera, Rafaela la voisine (Córdoba), Lucas le jardinier (Granada), le Silencio.
+
+## 5e · La familia (El barrio de Lucía)
+
+- ☐ **Le quartier du jeu est celui de Lucía, à Valencia** (comme dans le texte), mais les lieux sont inventés : sa maison, celle des grands-parents, le collège, le restaurant, le parc, la plaza. Rien n'évoque un lieu réel de Valencia.
+- ☐ **L'apparence de la famille est inventée** (le texte ne la décrit pas) : Carmen a les cheveux longs et châtains et des lunettes ; Javier les cheveux noirs et une barbe ; Pablo les cheveux blonds et une casquette bleue ; Sara des cheveux blonds et des tresses ; Antonio les cheveux gris et une moustache ; Rosa les cheveux blancs et des lunettes. Lucía a les cheveux noirs.
+- ☐ **Les sosies** (Elena, Marta, Luis, Miguel, Diego, Hugo, Inés, Nuria, Ramón, Pilar, Mercedes) et leurs répliques sont inventés : chacun ressemble à un membre de la famille sauf sur un point, qu'il dit lui-même (« Tengo el pelo largo y castaño, pero no llevo gafas »).
+- ☐ **Répliques ajoutées aux membres de la famille** (inventées, à partir du texte) : Carmen professeure au collège ; Javier cuisine le repas du dimanche ; Antonio parle de « mi mujer, Rosa » et de « mis nietos » ; « el Silencio ha robado las voces » ; « Mmm… ¡Sí, soy yo! ». *Mujer* et *nietos* ne sont pas dans tes documents : dis-moi s'il faut les retirer.
+- ☐ **« Usa lentes » = « lleva gafas »** (question `fam-vf-lentes`) : la chanson dit « usa lentes », l'affiche dit « llevar gafas ». J'explique que *los lentes* = *las gafas* ; c'est l'usage d'Amérique latine, à confirmer selon ce que tu as dit en classe.
+- ☐ **« Los ojos cafés » = les yeux marron** (`fam-cafes`) : traduction à moi.
+- ☐ **Nombres de 31 à 100** : ils sont dans ta progression mais pas dans les documents envoyés. Les questions `fam-100`, `fam-65`, `fam-eco-43`, `fam-vf-setenta` sont de moi (source « progresion »).
+- ☐ **« Querida familia »** : le texte manque, je n'ai utilisé que le vocabulaire de la fiche (hijo único, prima, tío). Envoie-le si tu veux des questions dessus.
+- ☐ **Pas encore dans le jeu** : la comparaison (*más… que*), ser / estar et le caractère, prévus par la progression mais absents des documents reçus ; la famille Madrigal de la tâche finale (personnages d'un film : je ne les mets pas dans le jeu).
+- ☐ **Images des associations** (👨 👩 👵 🐶 👓 🧢 🧔) : emoji choisis par moi.

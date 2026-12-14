@@ -6,7 +6,22 @@ import { useMemo, useState } from 'preact/hooks';
 import { decodeCodigo } from '../engine/codigo';
 import { type Loaded, objetoIds } from '../engine/quartier';
 
-export function Profesor({ data }: { data: Loaded }) {
+/** Le professeur choisit la séquence : chaque code appartient à une séquence. */
+export function Profesor({ lista }: { lista: Loaded[] }) {
+  const [id, setId] = useState(lista[0].quartier.id);
+  const data = lista.find(d => d.quartier.id === id)!;
+  const choix = (
+    <p class="fila">
+      <label for="sec-prof">Séquence</label>
+      <select id="sec-prof" class="campo" value={id} onChange={e => setId((e.target as HTMLSelectElement).value)}>
+        {lista.map(d => <option key={d.quartier.id} value={d.quartier.id}>{d.quartier.nivel} · {d.quartier.secuencia}</option>)}
+      </select>
+    </p>
+  );
+  return <Tabla key={id} data={data} choix={choix} />;
+}
+
+function Tabla({ data, choix }: { data: Loaded; choix: preact.ComponentChildren }) {
   const { quartier } = data;
   const objetos = useMemo(() => objetoIds(data), []);
   const [text, setText] = useState('');
@@ -29,6 +44,7 @@ export function Profesor({ data }: { data: Loaded }) {
   return (
     <main id="app" class="profesor">
       <h1>Espace professeur</h1>
+      {choix}
       <p>
         {quartier.nivel} · {quartier.secuencia}. Colle les codes de tes élèves, un par ligne, avec un prénom devant si tu veux (le code se trouve dans ⚙️ chez l'élève).
         Rien n'est envoyé ni enregistré.

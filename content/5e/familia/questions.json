@@ -1,0 +1,2266 @@
+[
+ {
+  "id": "fam-madre",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-miembros"
+  ],
+  "level": 1,
+  "prompt": "la madre",
+  "explanation": "« la madre » = la mère.",
+  "source": "lucia",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "la mère",
+  "accept": [],
+  "distractors": [
+   "le père",
+   "la sœur",
+   "la grand-mère"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-hermano",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-miembros"
+  ],
+  "level": 1,
+  "prompt": "el hermano",
+  "explanation": "« el hermano » = le frère.",
+  "source": "lucia",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "le frère",
+  "accept": [],
+  "distractors": [
+   "le père",
+   "l’oncle",
+   "le cousin"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-abuela",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-miembros"
+  ],
+  "level": 1,
+  "prompt": "la abuela",
+  "explanation": "« la abuela » = la grand-mère.",
+  "source": "lucia",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "la grand-mère",
+  "accept": [],
+  "distractors": [
+   "la mère",
+   "la tante",
+   "la sœur"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-padre",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-miembros"
+  ],
+  "level": 1,
+  "prompt": "el padre",
+  "explanation": "« el padre » = le père.",
+  "source": "lucia",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "le père",
+  "accept": [],
+  "distractors": [
+   "le frère",
+   "le grand-père",
+   "l’oncle"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-hermana",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-miembros"
+  ],
+  "level": 1,
+  "prompt": "la sœur",
+  "explanation": "la sœur = la hermana.",
+  "source": "lucia",
+  "translation": "",
+  "label": "Comment dit-on en espagnol… ?",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "la hermana",
+  "accept": [],
+  "distractors": [
+   "la madre",
+   "la abuela",
+   "la prima"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-abuelo",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-miembros"
+  ],
+  "level": 1,
+  "prompt": "le grand-père",
+  "explanation": "le grand-père = el abuelo.",
+  "source": "lucia",
+  "translation": "",
+  "label": "Comment dit-on en espagnol… ?",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "el abuelo",
+  "accept": [],
+  "distractors": [
+   "el padre",
+   "el tío",
+   "el hermano"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-aso-familia",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-miembros"
+  ],
+  "level": 1,
+  "prompt": "Relie chaque mot espagnol à la bonne image.",
+  "explanation": "el padre = le père · la madre = la mère · la abuela = la grand-mère · el perro = le chien",
+  "source": "lucia",
+  "translation": "",
+  "label": "Associe chaque mot à son image",
+  "promptLang": "fr",
+  "type": "association",
+  "pairs": [
+   [
+    "el padre",
+    "👨"
+   ],
+   [
+    "la madre",
+    "👩"
+   ],
+   [
+    "la abuela",
+    "👵"
+   ],
+   [
+    "el perro",
+    "🐶"
+   ]
+  ]
+ },
+ {
+  "id": "fam-eco-hermano",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-miembros"
+  ],
+  "level": 2,
+  "prompt": "Écoute et choisis ce que tu entends.",
+  "explanation": "Tu as entendu « el hermano » (le frère) : il finit par -o.",
+  "source": "lucia",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "el hermano",
+  "accept": [],
+  "distractors": [
+   "la hermana",
+   "el abuelo",
+   "la madre"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-ecr-familia",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-miembros"
+  ],
+  "level": 1,
+  "prompt": "Écris « la famille » en espagnol.",
+  "explanation": "la familia = la famille.",
+  "source": "lucia",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "la familia",
+  "accept": [
+   "familia"
+  ],
+  "distractors": [
+   "la madre",
+   "la casa",
+   "el padre"
+  ]
+ },
+ {
+  "id": "fam-vf-abuelos",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-miembros"
+  ],
+  "level": 1,
+  "prompt": "« Los abuelos » = les grands-parents.",
+  "explanation": "Verdadero : los abuelos = les grands-parents (Rosa y Antonio para Lucía).",
+  "source": "lucia",
+  "translation": "",
+  "label": "Vrai ou faux ?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "fam-tio",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-relaciones"
+  ],
+  "level": 2,
+  "prompt": "El hermano de mi madre es mi ___.",
+  "explanation": "El hermano de mi madre es mi tío (mon oncle).",
+  "source": "cancion",
+  "translation": "Le frère de ma mère est mon oncle.",
+  "type": "qcm",
+  "answer": "tío",
+  "accept": [],
+  "distractors": [
+   "abuelo",
+   "primo",
+   "padre"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-prima",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-relaciones"
+  ],
+  "level": 2,
+  "prompt": "La hija de mi tía es mi ___.",
+  "explanation": "La hija de mi tía es mi prima (ma cousine).",
+  "source": "querida",
+  "translation": "La fille de ma tante est ma cousine.",
+  "type": "qcm",
+  "answer": "prima",
+  "accept": [],
+  "distractors": [
+   "hermana",
+   "tía",
+   "abuela"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-abuela-padre",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-relaciones"
+  ],
+  "level": 1,
+  "prompt": "La madre de mi padre es mi ___.",
+  "explanation": "La madre de mi padre es mi abuela.",
+  "source": "querida",
+  "translation": "La mère de mon père est ma grand-mère.",
+  "type": "qcm",
+  "answer": "abuela",
+  "accept": [],
+  "distractors": [
+   "tía",
+   "madre",
+   "prima"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-hijo-padres",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-relaciones"
+  ],
+  "level": 2,
+  "prompt": "El hijo de mis padres es mi ___.",
+  "explanation": "El hijo de mis padres es mi hermano.",
+  "source": "lucia",
+  "translation": "Le fils de mes parents est mon frère.",
+  "type": "qcm",
+  "answer": "hermano",
+  "accept": [],
+  "distractors": [
+   "primo",
+   "tío",
+   "abuelo"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-tia",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-relaciones"
+  ],
+  "level": 2,
+  "prompt": "La hermana de mi padre es mi ___.",
+  "explanation": "La hermana de mi padre es mi tía (ma tante).",
+  "source": "cancion",
+  "translation": "La sœur de mon père est ma tante.",
+  "type": "qcm",
+  "answer": "tía",
+  "accept": [],
+  "distractors": [
+   "prima",
+   "abuela",
+   "madre"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-hijo-unico",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-relaciones"
+  ],
+  "level": 2,
+  "prompt": "Carlos no tiene hermanos: es hijo ___.",
+  "explanation": "Hijo único = fils unique.",
+  "source": "querida",
+  "translation": "Carlos n’a pas de frères et sœurs : il est fils unique.",
+  "type": "qcm",
+  "answer": "único",
+  "accept": [],
+  "distractors": [
+   "solo",
+   "uno",
+   "primero"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-vf-abuelos-lucia",
+  "theme": "comprension",
+  "notions": [
+   "familia-relaciones"
+  ],
+  "level": 1,
+  "prompt": "Rosa y Antonio son los abuelos de Lucía.",
+  "explanation": "Verdadero : « Mis abuelos, Rosa y Antonio… »",
+  "source": "lucia",
+  "translation": "Rosa et Antonio sont les grands-parents de Lucía.",
+  "label": "¿Verdadero o falso?",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "fam-vf-primo",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-relaciones"
+  ],
+  "level": 2,
+  "prompt": "El hijo de mi tío es mi hermano.",
+  "explanation": "Falso : el hijo de mi tío es mi primo (mon cousin).",
+  "source": "querida",
+  "translation": "Le fils de mon oncle est mon frère.",
+  "label": "¿Verdadero o falso?",
+  "type": "vrai-faux",
+  "answer": "falso"
+ },
+ {
+  "id": "fam-ecr-tio",
+  "theme": "vocabulario",
+  "notions": [
+   "familia-relaciones"
+  ],
+  "level": 2,
+  "prompt": "Écris « l’oncle » en espagnol.",
+  "explanation": "el tío = l’oncle (la tía = la tante).",
+  "source": "cancion",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "el tío",
+  "accept": [
+   "tío"
+  ],
+  "distractors": [
+   "el primo",
+   "el abuelo",
+   "la tía"
+  ]
+ },
+ {
+  "id": "fam-sara-pablo",
+  "theme": "comprension",
+  "notions": [
+   "familia-relaciones"
+  ],
+  "level": 1,
+  "prompt": "Para Sara, Pablo es su ___.",
+  "explanation": "Pablo y Sara son los hermanos de Lucía : Pablo es el hermano de Sara.",
+  "source": "lucia",
+  "translation": "Pour Sara, Pablo est son…",
+  "type": "qcm",
+  "answer": "hermano",
+  "accept": [],
+  "distractors": [
+   "primo",
+   "padre",
+   "tío"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-rubio",
+  "theme": "vocabulario",
+  "notions": [
+   "pelo-ojos"
+  ],
+  "level": 1,
+  "prompt": "el pelo rubio",
+  "explanation": "« el pelo rubio » = les cheveux blonds.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "les cheveux blonds",
+  "accept": [],
+  "distractors": [
+   "les cheveux roux",
+   "les cheveux bruns",
+   "les cheveux gris"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-rizado",
+  "theme": "vocabulario",
+  "notions": [
+   "pelo-ojos"
+  ],
+  "level": 2,
+  "prompt": "el pelo rizado",
+  "explanation": "« el pelo rizado » = les cheveux frisés.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "les cheveux frisés",
+  "accept": [],
+  "distractors": [
+   "les cheveux lisses",
+   "les cheveux courts",
+   "les cheveux longs"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-liso",
+  "theme": "vocabulario",
+  "notions": [
+   "pelo-ojos"
+  ],
+  "level": 2,
+  "prompt": "el pelo liso",
+  "explanation": "« el pelo liso » = les cheveux lisses.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "les cheveux lisses",
+  "accept": [],
+  "distractors": [
+   "les cheveux frisés",
+   "les cheveux longs",
+   "les cheveux blancs"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-pelirrojo",
+  "theme": "vocabulario",
+  "notions": [
+   "pelo-ojos"
+  ],
+  "level": 1,
+  "prompt": "les cheveux roux",
+  "explanation": "les cheveux roux = el pelo pelirrojo.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Comment dit-on en espagnol… ?",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "el pelo pelirrojo",
+  "accept": [],
+  "distractors": [
+   "el pelo rubio",
+   "el pelo castaño",
+   "el pelo moreno"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-ojos-verdes",
+  "theme": "vocabulario",
+  "notions": [
+   "pelo-ojos"
+  ],
+  "level": 1,
+  "prompt": "les yeux verts",
+  "explanation": "les yeux verts = los ojos verdes.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Comment dit-on en espagnol… ?",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "los ojos verdes",
+  "accept": [],
+  "distractors": [
+   "los ojos azules",
+   "los ojos negros",
+   "los ojos cafés"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-azules",
+  "theme": "vocabulario",
+  "notions": [
+   "pelo-ojos"
+  ],
+  "level": 1,
+  "prompt": "Tiene los ojos ___. (bleus)",
+  "explanation": "Los ojos azules = les yeux bleus.",
+  "source": "cancion",
+  "translation": "Il a les yeux bleus.",
+  "type": "qcm",
+  "answer": "azules",
+  "accept": [],
+  "distractors": [
+   "verdes",
+   "negros",
+   "rubios"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-vf-canoso",
+  "theme": "vocabulario",
+  "notions": [
+   "pelo-ojos"
+  ],
+  "level": 2,
+  "prompt": "« El pelo canoso » = les cheveux gris ou blancs.",
+  "explanation": "Verdadero : el pelo canoso, c’est les cheveux qui grisonnent (el abuelo de la canción).",
+  "source": "cancion",
+  "translation": "",
+  "label": "Vrai ou faux ?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "fam-corto",
+  "theme": "vocabulario",
+  "notions": [
+   "pelo-ojos"
+  ],
+  "level": 1,
+  "prompt": "No tiene el pelo largo: tiene el pelo ___.",
+  "explanation": "Largo = long, corto = court.",
+  "source": "cancion",
+  "translation": "Elle n’a pas les cheveux longs : elle a les cheveux courts.",
+  "type": "qcm",
+  "answer": "corto",
+  "accept": [],
+  "distractors": [
+   "rizado",
+   "rubio",
+   "liso"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-eco-castano",
+  "theme": "vocabulario",
+  "notions": [
+   "pelo-ojos"
+  ],
+  "level": 2,
+  "prompt": "Écoute et choisis ce que tu entends.",
+  "explanation": "Tu as entendu « el pelo castaño » (les cheveux châtains).",
+  "source": "cancion",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "el pelo castaño",
+  "accept": [],
+  "distractors": [
+   "el pelo canoso",
+   "el pelo corto",
+   "el pelo largo"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-ecr-ojos-azules",
+  "theme": "vocabulario",
+  "notions": [
+   "pelo-ojos"
+  ],
+  "level": 2,
+  "prompt": "Écris « les yeux bleus » en espagnol.",
+  "explanation": "los ojos azules = les yeux bleus.",
+  "source": "cancion",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "los ojos azules",
+  "accept": [
+   "ojos azules"
+  ],
+  "distractors": [
+   "los ojos verdes",
+   "el pelo azul",
+   "los ojos negros"
+  ]
+ },
+ {
+  "id": "fam-cafes",
+  "theme": "vocabulario",
+  "notions": [
+   "pelo-ojos"
+  ],
+  "level": 2,
+  "prompt": "los ojos cafés",
+  "explanation": "« los ojos cafés » = les yeux marron.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "les yeux marron",
+  "accept": [],
+  "distractors": [
+   "les yeux noirs",
+   "les yeux verts",
+   "les yeux bleus"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-alto",
+  "theme": "vocabulario",
+  "notions": [
+   "fisico"
+  ],
+  "level": 1,
+  "prompt": "alto",
+  "explanation": "« alto » = grand.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "grand",
+  "accept": [],
+  "distractors": [
+   "petit",
+   "mince",
+   "jeune"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-bajo",
+  "theme": "vocabulario",
+  "notions": [
+   "fisico"
+  ],
+  "level": 1,
+  "prompt": "bajo",
+  "explanation": "« bajo » = petit.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "petit",
+  "accept": [],
+  "distractors": [
+   "grand",
+   "gros",
+   "vieux"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-delgado",
+  "theme": "vocabulario",
+  "notions": [
+   "fisico"
+  ],
+  "level": 1,
+  "prompt": "delgado",
+  "explanation": "« delgado » = mince.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "mince",
+  "accept": [],
+  "distractors": [
+   "gros",
+   "grand",
+   "vieux"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-joven",
+  "theme": "vocabulario",
+  "notions": [
+   "fisico"
+  ],
+  "level": 1,
+  "prompt": "joven",
+  "explanation": "« joven » = jeune.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "jeune",
+  "accept": [],
+  "distractors": [
+   "vieux",
+   "petit",
+   "beau"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-vieja",
+  "theme": "vocabulario",
+  "notions": [
+   "fisico"
+  ],
+  "level": 1,
+  "prompt": "Mi abuela no es joven: es ___.",
+  "explanation": "Joven = jeune ; viejo / vieja = vieux / vieille.",
+  "source": "cancion",
+  "translation": "Ma grand-mère n’est pas jeune : elle est vieille.",
+  "type": "qcm",
+  "answer": "vieja",
+  "accept": [],
+  "distractors": [
+   "alta",
+   "rubia",
+   "delgada"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-alta",
+  "theme": "gramatica",
+  "notions": [
+   "fisico"
+  ],
+  "level": 2,
+  "prompt": "Mi madre es ___.",
+  "explanation": "L’adjectif s’accorde : mi madre (féminin singulier) → alta.",
+  "source": "cancion",
+  "translation": "Ma mère est grande.",
+  "type": "qcm",
+  "answer": "alta",
+  "accept": [],
+  "distractors": [
+   "alto",
+   "altos",
+   "altas"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-delgados",
+  "theme": "gramatica",
+  "notions": [
+   "fisico"
+  ],
+  "level": 2,
+  "prompt": "Mis hermanos son ___.",
+  "explanation": "Mis hermanos (masculin pluriel) → delgados.",
+  "source": "cancion",
+  "translation": "Mes frères sont minces.",
+  "type": "qcm",
+  "answer": "delgados",
+  "accept": [],
+  "distractors": [
+   "delgado",
+   "delgada",
+   "delgadas"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-vf-poco-alto",
+  "theme": "vocabulario",
+  "notions": [
+   "fisico"
+  ],
+  "level": 1,
+  "prompt": "« Es un poco alto » = il est un peu grand.",
+  "explanation": "Verdadero : un poco = un peu ; alto = grand (la canción).",
+  "source": "cancion",
+  "translation": "",
+  "label": "Vrai ou faux ?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "fam-eco-bonita",
+  "theme": "vocabulario",
+  "notions": [
+   "fisico"
+  ],
+  "level": 2,
+  "prompt": "Écoute et choisis ce que tu entends.",
+  "explanation": "Tu as entendu « es muy bonita » (elle est très jolie).",
+  "source": "cancion",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "es muy bonita",
+  "accept": [],
+  "distractors": [
+   "es muy alta",
+   "es muy joven",
+   "es muy pequeña"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-orden-baja",
+  "theme": "gramatica",
+  "notions": [
+   "fisico"
+  ],
+  "level": 2,
+  "prompt": "Ma sœur est petite et mince.",
+  "explanation": "Mi hermana es baja y delgada.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Remets la phrase dans l’ordre",
+  "promptLang": "fr",
+  "type": "ordre",
+  "answer": "Mi hermana es baja y delgada",
+  "accept": [],
+  "tokens": [
+   "Mi hermana",
+   "es",
+   "baja",
+   "y",
+   "delgada"
+  ],
+  "extra": [
+   "alta"
+  ]
+ },
+ {
+  "id": "fam-gafas",
+  "theme": "vocabulario",
+  "notions": [
+   "complementos"
+  ],
+  "level": 1,
+  "prompt": "las gafas",
+  "explanation": "« las gafas » = les lunettes.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "les lunettes",
+  "accept": [],
+  "distractors": [
+   "la moustache",
+   "la casquette",
+   "les tresses"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-bigote",
+  "theme": "vocabulario",
+  "notions": [
+   "complementos"
+  ],
+  "level": 1,
+  "prompt": "el bigote",
+  "explanation": "« el bigote » = la moustache.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "la moustache",
+  "accept": [],
+  "distractors": [
+   "la barbe",
+   "les lunettes",
+   "la casquette"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-barba",
+  "theme": "vocabulario",
+  "notions": [
+   "complementos"
+  ],
+  "level": 1,
+  "prompt": "la barba",
+  "explanation": "« la barba » = la barbe.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "la barbe",
+  "accept": [],
+  "distractors": [
+   "la moustache",
+   "les tresses",
+   "les lunettes"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-gorra",
+  "theme": "vocabulario",
+  "notions": [
+   "complementos"
+  ],
+  "level": 1,
+  "prompt": "la gorra",
+  "explanation": "« la gorra » = la casquette.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "la casquette",
+  "accept": [],
+  "distractors": [
+   "les lunettes",
+   "la barbe",
+   "les tresses"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-trenzas",
+  "theme": "vocabulario",
+  "notions": [
+   "complementos"
+  ],
+  "level": 2,
+  "prompt": "las trenzas",
+  "explanation": "« las trenzas » = les tresses.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "les tresses",
+  "accept": [],
+  "distractors": [
+   "les lunettes",
+   "la casquette",
+   "la moustache"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-lleva-gafas",
+  "theme": "gramatica",
+  "notions": [
+   "complementos"
+  ],
+  "level": 2,
+  "prompt": "Il porte des lunettes.",
+  "explanation": "Pour ce qu’on porte (lunettes, barbe, casquette) : llevar → lleva gafas.",
+  "source": "cancion",
+  "translation": "",
+  "label": "Comment dit-on en espagnol… ?",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "Lleva gafas.",
+  "accept": [],
+  "distractors": [
+   "Tiene gafas.",
+   "Es gafas.",
+   "Lleva gorra."
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-vf-lentes",
+  "theme": "vocabulario",
+  "notions": [
+   "complementos"
+  ],
+  "level": 2,
+  "prompt": "« Usa lentes » quiere decir « lleva gafas ».",
+  "explanation": "Verdadero : los lentes = las gafas (la canción dice « usa lentes »).",
+  "source": "cancion",
+  "translation": "« Usa lentes » veut dire « il porte des lunettes ».",
+  "label": "¿Verdadero o falso?",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "fam-aso-complementos",
+  "theme": "vocabulario",
+  "notions": [
+   "complementos"
+  ],
+  "level": 1,
+  "prompt": "Relie chaque mot espagnol à la bonne image.",
+  "explanation": "las gafas = les lunettes · la gorra = la casquette · la barba = la barbe",
+  "source": "cancion",
+  "translation": "",
+  "label": "Associe chaque mot à son image",
+  "promptLang": "fr",
+  "type": "association",
+  "pairs": [
+   [
+    "las gafas",
+    "👓"
+   ],
+   [
+    "la gorra",
+    "🧢"
+   ],
+   [
+    "la barba",
+    "🧔"
+   ]
+  ]
+ },
+ {
+  "id": "fam-ecr-gorra",
+  "theme": "vocabulario",
+  "notions": [
+   "complementos"
+  ],
+  "level": 1,
+  "prompt": "Écris « la casquette » en espagnol.",
+  "explanation": "la gorra = la casquette.",
+  "source": "cancion",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "la gorra",
+  "accept": [
+   "gorra"
+  ],
+  "distractors": [
+   "la barba",
+   "las gafas",
+   "el bigote"
+  ]
+ },
+ {
+  "id": "fam-javier-barba",
+  "theme": "comprension",
+  "notions": [
+   "complementos"
+  ],
+  "level": 1,
+  "prompt": "Javier, el padre de Lucía, tiene el pelo negro y lleva ___.",
+  "explanation": "En el juego, Javier lleva barba (et pas de lunettes).",
+  "source": "cancion",
+  "translation": "Javier, le père de Lucía, a les cheveux noirs et porte…",
+  "type": "qcm",
+  "answer": "barba",
+  "accept": [],
+  "distractors": [
+   "gafas",
+   "trenzas",
+   "gorra"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-tengo",
+  "theme": "gramatica",
+  "notions": [
+   "ser-tener"
+  ],
+  "level": 1,
+  "prompt": "Yo ___ doce años.",
+  "explanation": "Tener : yo tengo. Pour l’âge, on utilise tener.",
+  "source": "cancion",
+  "translation": "J’ai douze ans.",
+  "type": "qcm",
+  "answer": "tengo",
+  "accept": [],
+  "distractors": [
+   "tiene",
+   "tienes",
+   "tenemos"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-tiene",
+  "theme": "gramatica",
+  "notions": [
+   "ser-tener"
+  ],
+  "level": 1,
+  "prompt": "Mi hermano ___ quince años.",
+  "explanation": "Tener : él / ella tiene.",
+  "source": "cancion",
+  "translation": "Mon frère a quinze ans.",
+  "type": "qcm",
+  "answer": "tiene",
+  "accept": [],
+  "distractors": [
+   "tengo",
+   "tienen",
+   "tienes"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-tenemos",
+  "theme": "gramatica",
+  "notions": [
+   "ser-tener"
+  ],
+  "level": 2,
+  "prompt": "Nosotros ___ un perro.",
+  "explanation": "Tener : nosotros tenemos (« También tenemos un perro »).",
+  "source": "lucia",
+  "translation": "Nous avons un chien.",
+  "type": "qcm",
+  "answer": "tenemos",
+  "accept": [],
+  "distractors": [
+   "tenéis",
+   "tienen",
+   "tengo"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-tienen",
+  "theme": "gramatica",
+  "notions": [
+   "ser-tener"
+  ],
+  "level": 2,
+  "prompt": "Mis abuelos ___ una casa cerca de mi casa.",
+  "explanation": "Tener : ellos tienen.",
+  "source": "cancion",
+  "translation": "Mes grands-parents ont une maison près de chez moi.",
+  "type": "qcm",
+  "answer": "tienen",
+  "accept": [],
+  "distractors": [
+   "tiene",
+   "tenemos",
+   "tenéis"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-es",
+  "theme": "gramatica",
+  "notions": [
+   "ser-tener"
+  ],
+  "level": 1,
+  "prompt": "Mi madre ___ profesora.",
+  "explanation": "Ser : él / ella es.",
+  "source": "lucia",
+  "translation": "Ma mère est professeure.",
+  "type": "qcm",
+  "answer": "es",
+  "accept": [],
+  "distractors": [
+   "soy",
+   "son",
+   "eres"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-son",
+  "theme": "gramatica",
+  "notions": [
+   "ser-tener"
+  ],
+  "level": 1,
+  "prompt": "Mis padres ___ muy simpáticos.",
+  "explanation": "Ser : ellos son.",
+  "source": "cancion",
+  "translation": "Mes parents sont très sympathiques.",
+  "type": "qcm",
+  "answer": "son",
+  "accept": [],
+  "distractors": [
+   "es",
+   "somos",
+   "sois"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-eres",
+  "theme": "gramatica",
+  "notions": [
+   "ser-tener"
+  ],
+  "level": 2,
+  "prompt": "¿Tú ___ alto?",
+  "explanation": "Ser : tú eres.",
+  "source": "cancion",
+  "translation": "Tu es grand ?",
+  "type": "qcm",
+  "answer": "eres",
+  "accept": [],
+  "distractors": [
+   "es",
+   "soy",
+   "sois"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-sois",
+  "theme": "gramatica",
+  "notions": [
+   "ser-tener"
+  ],
+  "level": 3,
+  "prompt": "Vosotros ___ hermanos.",
+  "explanation": "Ser : vosotros sois.",
+  "source": "cancion",
+  "translation": "Vous êtes frères.",
+  "type": "qcm",
+  "answer": "sois",
+  "accept": [],
+  "distractors": [
+   "son",
+   "somos",
+   "es"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-orden-doce",
+  "theme": "gramatica",
+  "notions": [
+   "ser-tener"
+  ],
+  "level": 1,
+  "prompt": "J’ai douze ans.",
+  "explanation": "Tengo doce años.",
+  "source": "lucia",
+  "translation": "",
+  "label": "Remets la phrase dans l’ordre",
+  "promptLang": "fr",
+  "type": "ordre",
+  "answer": "Tengo doce años",
+  "accept": [],
+  "tokens": [
+   "Tengo",
+   "doce",
+   "años"
+  ],
+  "extra": [
+   "Soy"
+  ]
+ },
+ {
+  "id": "fam-vf-edad",
+  "theme": "gramatica",
+  "notions": [
+   "ser-tener"
+  ],
+  "level": 1,
+  "prompt": "Pour dire son âge en espagnol, on utilise « tener » : tengo doce años.",
+  "explanation": "Verdadero : tengo doce años (et pas « soy doce años »).",
+  "source": "lucia",
+  "translation": "",
+  "label": "Vrai ou faux ?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "fam-ecr-tienes",
+  "theme": "gramatica",
+  "notions": [
+   "ser-tener"
+  ],
+  "level": 2,
+  "prompt": "Conjugue « tener » avec « tú » : tú ___ un hermano.",
+  "explanation": "Tener : tú tienes.",
+  "source": "cancion",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "tienes",
+  "accept": [],
+  "distractors": [
+   "tiene",
+   "tengo",
+   "tenéis"
+  ]
+ },
+ {
+  "id": "fam-se-llama",
+  "theme": "gramatica",
+  "notions": [
+   "llamarse-llevar"
+  ],
+  "level": 1,
+  "prompt": "Mi madre ___ Carmen.",
+  "explanation": "Llamarse : él / ella se llama.",
+  "source": "lucia",
+  "translation": "Ma mère s’appelle Carmen.",
+  "type": "qcm",
+  "answer": "se llama",
+  "accept": [],
+  "distractors": [
+   "me llamo",
+   "se llaman",
+   "te llamas"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-me-llamo",
+  "theme": "gramatica",
+  "notions": [
+   "llamarse-llevar"
+  ],
+  "level": 1,
+  "prompt": "Yo ___ Lucía.",
+  "explanation": "Llamarse : yo me llamo.",
+  "source": "lucia",
+  "translation": "Je m’appelle Lucía.",
+  "type": "qcm",
+  "answer": "me llamo",
+  "accept": [],
+  "distractors": [
+   "se llama",
+   "te llamas",
+   "nos llamamos"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-te-llamas",
+  "theme": "gramatica",
+  "notions": [
+   "llamarse-llevar"
+  ],
+  "level": 1,
+  "prompt": "¿Cómo ___ tú?",
+  "explanation": "Llamarse : tú te llamas.",
+  "source": "cancion",
+  "translation": "Comment tu t’appelles ?",
+  "type": "qcm",
+  "answer": "te llamas",
+  "accept": [],
+  "distractors": [
+   "se llama",
+   "me llamo",
+   "os llamáis"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-se-llaman",
+  "theme": "gramatica",
+  "notions": [
+   "llamarse-llevar"
+  ],
+  "level": 2,
+  "prompt": "Mis abuelos ___ Rosa y Antonio.",
+  "explanation": "Llamarse : ellos se llaman.",
+  "source": "lucia",
+  "translation": "Mes grands-parents s’appellent Rosa et Antonio.",
+  "type": "qcm",
+  "answer": "se llaman",
+  "accept": [],
+  "distractors": [
+   "se llama",
+   "nos llamamos",
+   "os llamáis"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-lleva",
+  "theme": "gramatica",
+  "notions": [
+   "llamarse-llevar"
+  ],
+  "level": 1,
+  "prompt": "Mi padre ___ barba.",
+  "explanation": "Llevar : él / ella lleva.",
+  "source": "cancion",
+  "translation": "Mon père porte la barbe.",
+  "type": "qcm",
+  "answer": "lleva",
+  "accept": [],
+  "distractors": [
+   "llevo",
+   "llevas",
+   "llevan"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-llevo",
+  "theme": "gramatica",
+  "notions": [
+   "llamarse-llevar"
+  ],
+  "level": 1,
+  "prompt": "Yo ___ gafas.",
+  "explanation": "Llevar : yo llevo.",
+  "source": "cancion",
+  "translation": "Je porte des lunettes.",
+  "type": "qcm",
+  "answer": "llevo",
+  "accept": [],
+  "distractors": [
+   "lleva",
+   "llevas",
+   "llevamos"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-llevamos",
+  "theme": "gramatica",
+  "notions": [
+   "llamarse-llevar"
+  ],
+  "level": 2,
+  "prompt": "Nosotros ___ gorra.",
+  "explanation": "Llevar : nosotros llevamos.",
+  "source": "cancion",
+  "translation": "Nous portons une casquette.",
+  "type": "qcm",
+  "answer": "llevamos",
+  "accept": [],
+  "distractors": [
+   "lleváis",
+   "llevan",
+   "llevo"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-llevan",
+  "theme": "gramatica",
+  "notions": [
+   "llamarse-llevar"
+  ],
+  "level": 2,
+  "prompt": "Mis hermanas ___ trenzas.",
+  "explanation": "Llevar : ellos / ellas llevan.",
+  "source": "cancion",
+  "translation": "Mes sœurs portent des tresses.",
+  "type": "qcm",
+  "answer": "llevan",
+  "accept": [],
+  "distractors": [
+   "lleva",
+   "llevamos",
+   "lleváis"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-orden-como-se-llama",
+  "theme": "gramatica",
+  "notions": [
+   "llamarse-llevar"
+  ],
+  "level": 2,
+  "prompt": "Comment s’appelle ton frère ?",
+  "explanation": "¿Cómo se llama tu hermano?.",
+  "source": "lucia",
+  "translation": "",
+  "label": "Remets la phrase dans l’ordre",
+  "promptLang": "fr",
+  "type": "ordre",
+  "answer": "¿Cómo se llama tu hermano?",
+  "accept": [],
+  "tokens": [
+   "¿Cómo",
+   "se llama",
+   "tu hermano?"
+  ],
+  "extra": [
+   "te llamas"
+  ]
+ },
+ {
+  "id": "fam-ecr-te-llamas",
+  "theme": "gramatica",
+  "notions": [
+   "llamarse-llevar"
+  ],
+  "level": 2,
+  "prompt": "Complète avec « llamarse » : ¿Cómo ___ tú?",
+  "explanation": "Llamarse : tú te llamas.",
+  "source": "cancion",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "te llamas",
+  "accept": [],
+  "distractors": [
+   "se llama",
+   "me llamo",
+   "os llamáis"
+  ]
+ },
+ {
+  "id": "fam-vuestros",
+  "theme": "gramatica",
+  "notions": [
+   "posesivos"
+  ],
+  "level": 2,
+  "prompt": "___ amigos son españoles. (vosotros)",
+  "explanation": "Vosotros → vuestro(s), vuestra(s) : vuestros amigos.",
+  "source": "posesivos",
+  "translation": "Vos amis sont espagnols.",
+  "type": "qcm",
+  "answer": "Vuestros",
+  "accept": [],
+  "distractors": [
+   "Nuestros",
+   "Sus",
+   "Tus"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-nuestra",
+  "theme": "gramatica",
+  "notions": [
+   "posesivos"
+  ],
+  "level": 2,
+  "prompt": "___ abuela nos cuenta historias. (nosotros)",
+  "explanation": "Nuestro prend la marque du féminin : nuestra abuela.",
+  "source": "posesivos",
+  "translation": "Notre grand-mère nous raconte des histoires.",
+  "type": "qcm",
+  "answer": "Nuestra",
+  "accept": [],
+  "distractors": [
+   "Nuestro",
+   "Vuestra",
+   "Su"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-sus-primos",
+  "theme": "gramatica",
+  "notions": [
+   "posesivos"
+  ],
+  "level": 2,
+  "prompt": "¿Son ___ primos? (ellos)",
+  "explanation": "Ellos → su(s) ; primos est au pluriel → sus primos.",
+  "source": "posesivos",
+  "translation": "Ce sont leurs cousins ?",
+  "type": "qcm",
+  "answer": "sus",
+  "accept": [],
+  "distractors": [
+   "su",
+   "tus",
+   "nuestros"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-mi-madre",
+  "theme": "gramatica",
+  "notions": [
+   "posesivos"
+  ],
+  "level": 1,
+  "prompt": "Lucía: « ___ madre se llama Carmen. »",
+  "explanation": "Yo → mi : mi madre (mi pour le masculin et le féminin).",
+  "source": "posesivos",
+  "translation": "Lucía : « Ma mère s’appelle Carmen. »",
+  "type": "qcm",
+  "answer": "Mi",
+  "accept": [],
+  "distractors": [
+   "Mis",
+   "Tu",
+   "Nuestra"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-mis-abuelos",
+  "theme": "gramatica",
+  "notions": [
+   "posesivos"
+  ],
+  "level": 1,
+  "prompt": "Lucía: « ___ abuelos viven cerca de mi casa. »",
+  "explanation": "Abuelos est au pluriel → mis abuelos.",
+  "source": "lucia",
+  "translation": "Lucía : « Mes grands-parents habitent près de chez moi. »",
+  "type": "qcm",
+  "answer": "Mis",
+  "accept": [],
+  "distractors": [
+   "Mi",
+   "Sus",
+   "Nuestros"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-nuestro-perro",
+  "theme": "gramatica",
+  "notions": [
+   "posesivos"
+  ],
+  "level": 2,
+  "prompt": "Lucía y Pablo: « ___ perro se llama Toby. »",
+  "explanation": "Nosotros → nuestro ; perro est masculin singulier → nuestro perro.",
+  "source": "posesivos",
+  "translation": "Lucía et Pablo : « Notre chien s’appelle Toby. »",
+  "type": "qcm",
+  "answer": "Nuestro",
+  "accept": [],
+  "distractors": [
+   "Nuestra",
+   "Vuestro",
+   "Su"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-vf-mi-tu-su",
+  "theme": "gramatica",
+  "notions": [
+   "posesivos"
+  ],
+  "level": 1,
+  "prompt": "« Mi, tu, su » s’utilisent pour des noms masculins et féminins.",
+  "explanation": "Verdadero : mi padre, mi madre.",
+  "source": "posesivos",
+  "translation": "",
+  "label": "Vrai ou faux ?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "fam-vf-nuestro",
+  "theme": "gramatica",
+  "notions": [
+   "posesivos"
+  ],
+  "level": 2,
+  "prompt": "« Nuestro » ne change jamais au féminin.",
+  "explanation": "Falso : nuestro devient nuestra devant un nom féminin (nuestra abuela).",
+  "source": "posesivos",
+  "translation": "",
+  "label": "Vrai ou faux ?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "falso"
+ },
+ {
+  "id": "fam-tu-hermana",
+  "theme": "gramatica",
+  "notions": [
+   "posesivos"
+  ],
+  "level": 1,
+  "prompt": "¿Cómo se llama ___ hermana? (tú)",
+  "explanation": "Tú → tu (sans accent) : tu hermana.",
+  "source": "posesivos",
+  "translation": "Comment s’appelle ta sœur ?",
+  "type": "qcm",
+  "answer": "tu",
+  "accept": [],
+  "distractors": [
+   "tus",
+   "su",
+   "mi"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-nuestros-padres",
+  "theme": "gramatica",
+  "notions": [
+   "posesivos"
+  ],
+  "level": 2,
+  "prompt": "nos parents",
+  "explanation": "Nosotros → nuestros padres (masculin pluriel).",
+  "source": "posesivos",
+  "translation": "",
+  "label": "Comment dit-on en espagnol… ?",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "nuestros padres",
+  "accept": [],
+  "distractors": [
+   "vuestros padres",
+   "sus padres",
+   "nuestro padre"
+  ],
+  "writable": true
+ },
+ {
+  "id": "fam-ecr-mis-hermanos",
+  "theme": "gramatica",
+  "notions": [
+   "posesivos"
+  ],
+  "level": 1,
+  "prompt": "Écris « mes frères » en espagnol.",
+  "explanation": "Yo → mi(s) : mis hermanos.",
+  "source": "posesivos",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "mis hermanos",
+  "accept": [],
+  "distractors": [
+   "mi hermano",
+   "tus hermanos",
+   "sus hermanos"
+  ]
+ },
+ {
+  "id": "fam-38",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 2,
+  "prompt": "38",
+  "explanation": "38 = treinta y ocho (l’âge de Carmen).",
+  "source": "lucia",
+  "translation": "",
+  "label": "Comment se dit ce nombre ?",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "treinta y ocho",
+  "accept": [],
+  "distractors": [
+   "veintiocho",
+   "treinta y seis",
+   "cuarenta y ocho"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-40",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 2,
+  "prompt": "40",
+  "explanation": "40 = cuarenta (l’âge de Javier).",
+  "source": "lucia",
+  "translation": "",
+  "label": "Comment se dit ce nombre ?",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "cuarenta",
+  "accept": [],
+  "distractors": [
+   "catorce",
+   "cincuenta",
+   "cuatro"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-15",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 1,
+  "prompt": "15",
+  "explanation": "15 = quince (l’âge de Pablo).",
+  "source": "lucia",
+  "translation": "",
+  "label": "Comment se dit ce nombre ?",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "quince",
+  "accept": [],
+  "distractors": [
+   "cinco",
+   "cincuenta",
+   "doce"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-100",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 2,
+  "prompt": "100",
+  "explanation": "100 = cien.",
+  "source": "progresion",
+  "translation": "",
+  "label": "Comment se dit ce nombre ?",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "cien",
+  "accept": [],
+  "distractors": [
+   "diez",
+   "mil",
+   "noventa"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-65",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 3,
+  "prompt": "sesenta y cinco",
+  "explanation": "sesenta = 60 ; sesenta y cinco = 65.",
+  "source": "progresion",
+  "translation": "",
+  "label": "Quel nombre ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "65",
+  "accept": [],
+  "distractors": [
+   "56",
+   "75",
+   "15"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-eco-43",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 3,
+  "prompt": "Écoute et choisis ce que tu entends.",
+  "explanation": "Tu as entendu « tengo cuarenta y tres años » : 43 ans.",
+  "source": "progresion",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "answerLang": "fr",
+  "type": "ecoute",
+  "answer": "43 ans",
+  "accept": [],
+  "distractors": [
+   "33 ans",
+   "53 ans",
+   "34 ans"
+  ],
+  "writable": false,
+  "say": "Tengo cuarenta y tres años."
+ },
+ {
+  "id": "fam-ecr-doce",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 1,
+  "prompt": "Écris 12 en lettres, en espagnol.",
+  "explanation": "12 = doce (l’âge de Lucía).",
+  "source": "lucia",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "doce",
+  "accept": [],
+  "distractors": [
+   "dos",
+   "diez",
+   "trece"
+  ]
+ },
+ {
+  "id": "fam-edad-carmen",
+  "theme": "comprension",
+  "notions": [
+   "numeros"
+  ],
+  "level": 2,
+  "prompt": "La madre de Lucía tiene ___ años.",
+  "explanation": "« Mi madre se llama Carmen. Tiene treinta y ocho años. »",
+  "source": "lucia",
+  "translation": "La mère de Lucía a … ans.",
+  "type": "qcm",
+  "answer": "treinta y ocho",
+  "accept": [],
+  "distractors": [
+   "cuarenta",
+   "quince",
+   "seis"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-vf-setenta",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 2,
+  "prompt": "« Setenta » = 70.",
+  "explanation": "Verdadero : setenta = 70 (sesenta = 60).",
+  "source": "progresion",
+  "translation": "",
+  "label": "Vrai ou faux ?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "fam-edad-sara",
+  "theme": "comprension",
+  "notions": [
+   "numeros"
+  ],
+  "level": 1,
+  "prompt": "¿Cuántos años tiene Sara?",
+  "explanation": "« Es muy pequeña porque solo tiene seis años. »",
+  "source": "lucia",
+  "translation": "Quel âge a Sara ?",
+  "type": "qcm",
+  "answer": "Tiene seis años.",
+  "accept": [],
+  "distractors": [
+   "Tiene siete años.",
+   "Tiene doce años.",
+   "Tiene dieciséis años."
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-vf-doce",
+  "theme": "comprension",
+  "notions": [
+   "lucia"
+  ],
+  "level": 1,
+  "prompt": "Lucía tiene doce años.",
+  "explanation": "Verdadero : « tengo doce años » (párrafo 1).",
+  "source": "lucia",
+  "translation": "Lucía a douze ans.",
+  "label": "¿Verdadero o falso?",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "fam-vf-madrid",
+  "theme": "comprension",
+  "notions": [
+   "lucia"
+  ],
+  "level": 1,
+  "prompt": "Lucía vive en Madrid.",
+  "explanation": "Falso : vive en Valencia (párrafo 1).",
+  "source": "lucia",
+  "translation": "Lucía habite à Madrid.",
+  "label": "¿Verdadero o falso?",
+  "type": "vrai-faux",
+  "answer": "falso"
+ },
+ {
+  "id": "fam-vf-cocinero",
+  "theme": "comprension",
+  "notions": [
+   "lucia"
+  ],
+  "level": 1,
+  "prompt": "El padre de Lucía es cocinero.",
+  "explanation": "Verdadero : « Él es cocinero » (párrafo 2).",
+  "source": "lucia",
+  "translation": "Le père de Lucía est cuisinier.",
+  "label": "¿Verdadero o falso?",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "fam-vf-pablo-seis",
+  "theme": "comprension",
+  "notions": [
+   "lucia"
+  ],
+  "level": 1,
+  "prompt": "Pablo tiene seis años.",
+  "explanation": "Falso : Pablo tiene quince años ; Sara tiene seis años (párrafo 3).",
+  "source": "lucia",
+  "translation": "Pablo a six ans.",
+  "label": "¿Verdadero o falso?",
+  "type": "vrai-faux",
+  "answer": "falso"
+ },
+ {
+  "id": "fam-vf-gato",
+  "theme": "comprension",
+  "notions": [
+   "lucia"
+  ],
+  "level": 1,
+  "prompt": "Lucía tiene un gato.",
+  "explanation": "Falso : tienen un perro, Toby (párrafo 3).",
+  "source": "lucia",
+  "translation": "Lucía a un chat.",
+  "label": "¿Verdadero o falso?",
+  "type": "vrai-faux",
+  "answer": "falso"
+ },
+ {
+  "id": "fam-donde-vive",
+  "theme": "comprension",
+  "notions": [
+   "lucia"
+  ],
+  "level": 1,
+  "prompt": "¿Dónde vive Lucía?",
+  "explanation": "« Vivo en Valencia, en España. »",
+  "source": "lucia",
+  "translation": "Où habite Lucía ?",
+  "type": "qcm",
+  "answer": "En Valencia.",
+  "accept": [],
+  "distractors": [
+   "En Barcelona.",
+   "En Madrid.",
+   "En Sevilla."
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-hermana-nombre",
+  "theme": "comprension",
+  "notions": [
+   "lucia"
+  ],
+  "level": 1,
+  "prompt": "¿Cómo se llama la hermana de Lucía?",
+  "explanation": "« Mi hermana se llama Sara. »",
+  "source": "lucia",
+  "translation": "Comment s’appelle la sœur de Lucía ?",
+  "type": "qcm",
+  "answer": "Sara",
+  "accept": [],
+  "distractors": [
+   "Carmen",
+   "Rosa",
+   "Lola"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-profesora",
+  "theme": "comprension",
+  "notions": [
+   "lucia"
+  ],
+  "level": 1,
+  "prompt": "¿Quién es profesora?",
+  "explanation": "« Mi madre se llama Carmen […] y es profesora. »",
+  "source": "lucia",
+  "translation": "Qui est professeure ?",
+  "type": "qcm",
+  "answer": "La madre.",
+  "accept": [],
+  "distractors": [
+   "La abuela.",
+   "La hermana.",
+   "Lucía."
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-domingos",
+  "theme": "comprension",
+  "notions": [
+   "lucia"
+  ],
+  "level": 1,
+  "prompt": "¿Cuándo comen todos juntos?",
+  "explanation": "« Los domingos comemos todos juntos. »",
+  "source": "lucia",
+  "translation": "Quand mangent-ils tous ensemble ?",
+  "type": "qcm",
+  "answer": "Los domingos.",
+  "accept": [],
+  "distractors": [
+   "Los sábados.",
+   "Los lunes.",
+   "Los viernes."
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-toby",
+  "theme": "comprension",
+  "notions": [
+   "lucia"
+  ],
+  "level": 1,
+  "prompt": "¿Cómo se llama el perro de Lucía?",
+  "explanation": "« También tenemos un perro, Toby. »",
+  "source": "lucia",
+  "translation": "Comment s’appelle le chien de Lucía ?",
+  "type": "qcm",
+  "answer": "Toby",
+  "accept": [],
+  "distractors": [
+   "Totopo",
+   "Pablo",
+   "Antonio"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-viven-abuelos",
+  "theme": "comprension",
+  "notions": [
+   "lucia"
+  ],
+  "level": 2,
+  "prompt": "¿Dónde viven los abuelos de Lucía?",
+  "explanation": "« Mis abuelos […] viven en una casa cerca de mi casa. »",
+  "source": "lucia",
+  "translation": "Où habitent les grands-parents de Lucía ?",
+  "type": "qcm",
+  "answer": "Cerca de su casa.",
+  "accept": [],
+  "distractors": [
+   "En Madrid.",
+   "Con Toby.",
+   "En el colegio."
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-divertida",
+  "theme": "comprension",
+  "notions": [
+   "lucia"
+  ],
+  "level": 2,
+  "prompt": "Mi familia no es muy grande, pero es muy ___.",
+  "explanation": "« Mi familia no es muy grande, pero es muy divertida. »",
+  "source": "lucia",
+  "translation": "Ma famille n’est pas très grande, mais elle est très amusante.",
+  "type": "qcm",
+  "answer": "divertida",
+  "accept": [],
+  "distractors": [
+   "grande",
+   "pequeña",
+   "triste"
+  ],
+  "writable": false
+ },
+ {
+  "id": "fam-orden-domingos",
+  "theme": "comprension",
+  "notions": [
+   "lucia"
+  ],
+  "level": 2,
+  "prompt": "Le dimanche, nous mangeons tous ensemble.",
+  "explanation": "Los domingos comemos todos juntos.",
+  "source": "lucia",
+  "translation": "",
+  "label": "Remets la phrase dans l’ordre",
+  "promptLang": "fr",
+  "type": "ordre",
+  "answer": "Los domingos comemos todos juntos",
+  "accept": [],
+  "tokens": [
+   "Los domingos",
+   "comemos",
+   "todos",
+   "juntos"
+  ],
+  "extra": [
+   "sábados"
+  ]
+ }
+]

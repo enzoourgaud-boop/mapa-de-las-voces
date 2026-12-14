@@ -92,7 +92,7 @@ export class Progress {
     }
     // la suite : l'étape suivante de cette mission, ou la première d'une mission qui s'ouvre
     const next = this.paso(m) ?? this.quartier.misiones.map(x => (x.tras === m.id ? this.paso(x) : null)).find(Boolean) ?? null;
-    const pista = next && (next.tipo === 'buscar' || next.tipo === 'ir') ? next.pista : next && (next.tipo === 'responder' || next.tipo === 'prueba') ? next.texto : null;
+    const pista = next && (next.tipo === 'buscar' || next.tipo === 'ir' || next.tipo === 'encontrar') ? next.pista : next && (next.tipo === 'responder' || next.tipo === 'prueba') ? next.texto : null;
     const quien = next && (next.tipo === 'responder' || next.tipo === 'prueba') ? next.npc : null;
     return { mision: m, pista, quien, fin, huesos: fin ? m.premio.huesos : 0, abre };
   }
@@ -147,6 +147,28 @@ export class Progress {
     return { llegada: p.llegada, avance: this.avanzar(m) };
   }
 
+  /** On parle à cet habitant : est-ce la personne décrite par une mission en cours ? */
+  encontrar(npc: string): { texto: { es: string; fr: string }; avance: Avance } | null {
+    const m = this.find(p => p.tipo === 'encontrar' && p.npc === npc);
+    if (!m) return null;
+    const p = this.paso(m) as Extract<Paso, { tipo: 'encontrar' }>;
+    return { texto: p.hallado, avance: this.avanzar(m) };
+  }
+
+  /** On ne sait pas encore qui est cet habitant : une étape encontrar le concernant n'est pas encore franchie. */
+  oculto(npc: string): boolean {
+    return this.quartier.misiones.some(m => m.pasos.some((p, i) => p.tipo === 'encontrar' && p.npc === npc && i >= (this.s.misiones[m.id] ?? 0)));
+  }
+
+  /** Étape « encontrar » en cours (la personne qu'on cherche). */
+  buscando(): Extract<Paso, { tipo: 'encontrar' }> | null {
+    for (const m of this.quartier.misiones) {
+      const p = this.paso(m);
+      if (p?.tipo === 'encontrar') return p;
+    }
+    return null;
+  }
+
   /** Étape « responder » ou « prueba » qui attend cet habitant. */
   pendiente(npc: string): { m: Mision; paso: Extract<Paso, { tipo: 'responder' | 'prueba' }> } | null {
     const m = this.find(p => (p.tipo === 'responder' || p.tipo === 'prueba') && p.npc === npc);
@@ -160,10 +182,11 @@ export class Progress {
     return this.avanzar(m);
   }
 
-  /** Objet ou lieu recherché en ce moment sur cette carte (pour le flair de Totopo). */
-  buscado(): { tipo: 'objeto' | 'lugar'; id: string } | null {
+  /** Objet, lieu ou personne recherché en ce moment sur cette carte (pour le flair de Totopo). */
+  buscado(): { tipo: 'objeto' | 'lugar' | 'npc'; id: string } | null {
     for (const m of this.quartier.misiones) {
       const p = this.paso(m);
+      if (p?.tipo === 'encontrar') return { tipo: 'npc', id: p.npc };
       if (p?.tipo === 'buscar') return { tipo: 'objeto', id: p.objeto };
       if (p?.tipo === 'ir') return { tipo: 'lugar', id: p.lugar };
     }

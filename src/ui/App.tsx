@@ -3,8 +3,6 @@
  * Tout ce qui se lit est du texte HTML (police dyslexie, lecteur d'écran, zoom) ; Phaser ne dessine que le monde.
  */
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import quartierRaw from '../../content/4e/sevilla/quartier.json';
-import questionsRaw from '../../content/4e/sevilla/questions.json';
 import { autoHint, type Verdict } from '../engine/answer';
 import { type Asked, Bank } from '../engine/bank';
 import { decodeCodigo, encodeCodigo, saveFromBilan } from '../engine/codigo';
@@ -19,8 +17,19 @@ import { Escena, type Lucha } from './Combate';
 import { Profesor } from './Profesor';
 import { efecto, musica, setSonido } from './sonido';
 
-const mapFiles = import.meta.glob('../../content/4e/sevilla/mapas/*.tmj', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const maps = Object.fromEntries(Object.entries(mapFiles).map(([f, raw]) => [f.split('/').pop()!.slice(0, -4), JSON.parse(raw)]));
+// chaque dossier content/<niveau>/<séquence>/ est un quartier : il apparaît tout seul dans le jeu
+const quartiers = import.meta.glob('../../content/*/*/quartier.json', { import: 'default', eager: true }) as Record<string, unknown>;
+const preguntas = import.meta.glob('../../content/*/*/questions.json', { import: 'default', eager: true }) as Record<string, unknown>;
+const mapFiles = import.meta.glob('../../content/*/*/mapas/*.tmj', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const NIVELES = ['5e', '4e', '3e', '2de', '1re', 'Tle'];
+function cargar() {
+  const out = Object.keys(quartiers).map(f => {
+    const dir = f.slice(0, -'quartier.json'.length);
+    const maps = Object.fromEntries(Object.entries(mapFiles).filter(([m]) => m.startsWith(`${dir}mapas/`)).map(([m, raw]) => [m.split('/').pop()!.slice(0, -4), JSON.parse(raw)]));
+    return { dir, ...parseQuartier({ quartier: quartiers[f], questions: preguntas[`${dir}questions.json`], maps }) };
+  });
+  return out.sort((a, b) => NIVELES.indexOf(a.data?.quartier.nivel ?? '') - NIVELES.indexOf(b.data?.quartier.nivel ?? ''));
+}
 const NO_SCENES = { decors: [], objects: [] };
 const VOICES = ['es-ES', 'es-MX', 'es'];
 
@@ -57,7 +66,7 @@ interface Perfil {
 }
 
 export function App() {
-  const loaded = useMemo(() => parseQuartier({ quartier: quartierRaw, questions: questionsRaw, maps }), []);
+  const all = useMemo(cargar, []);
   const [hash, setHash] = useState(() => location.hash);
   useEffect(() => {
     const on = () => setHash(location.hash);
@@ -68,17 +77,47 @@ export function App() {
     const id = store.get<string | null>('perfil', null);
     return store.get<Perfil[]>('perfiles', []).find(p => p.id === id) ?? null;
   });
-  if (!loaded.data) {
+  const [sec, setSec] = useState(() => store.get<string | null>('secuencia', null));
+  const bad = all.filter(x => !x.data);
+  if (bad.length) {
     return (
       <main id="app">
         <h1>Contenu invalide</h1>
-        <ul>{loaded.errors.slice(0, 30).map((e, k) => <li key={k}>{e}</li>)}</ul>
+        {bad.map(b => (
+          <section key={b.dir}>
+            <h2>{b.dir.replace('../../', '')}</h2>
+            <ul>{b.errors.slice(0, 30).map((e, k) => <li key={k}>{e}</li>)}</ul>
+          </section>
+        ))}
       </main>
     );
   }
-  if (hash === '#prof') return <Profesor data={loaded.data} />;
+  const lista = all.map(x => x.data!);
+  if (hash === '#prof') return <Profesor lista={lista} />;
   if (!perfil) return <Perfiles onPick={p => { store.set('perfil', p.id); setPerfil(p); }} />;
-  return <Mundo key={perfil.id} data={loaded.data} perfil={perfil} onSalir={() => { store.set('perfil', null); setPerfil(null); }} />;
+  const elegir = (id: string | null) => { store.set('secuencia', id); setSec(id); };
+  const data = lista.find(d => d.quartier.id === sec);
+  if (!data) return <Secuencias lista={lista} perfil={perfil} onPick={elegir} />;
+  return <Mundo key={`${perfil.id}-${data.quartier.id}`} data={data} perfil={perfil} onCambiar={() => elegir(null)} onSalir={() => { store.set('perfil', null); setPerfil(null); elegir(null); }} />;
+}
+
+/** Choisir sa séquence : un quartier par séquence, rangés par niveau. */
+function Secuencias({ lista, perfil, onPick }: { lista: Loaded[]; perfil: Perfil; onPick: (id: string) => void }) {
+  return (
+    <main id="app" class="perfiles">
+      <h1>El Mapa de las Voces</h1>
+      <h2>¿Adónde vas, {perfil.nombre}?</h2>
+      <div class="secuencias">
+        {lista.map((d, k) => (
+          <button key={d.quartier.id} class="btn secuencia" ref={k === 0 ? autoF : undefined} onClick={() => onPick(d.quartier.id)}>
+            <small>{d.quartier.nivel}</small> {d.quartier.nombre}
+            <span>{d.quartier.secuencia}</span>
+          </button>
+        ))}
+      </div>
+      <p class="muted">Choisis la séquence que tu étudies en classe. Ta progression est gardée pour chacune.</p>
+    </main>
+  );
 }
 
 /** Choisir ou créer son profil : sur un PC partagé, chacun garde sa progression. */
@@ -151,7 +190,7 @@ interface Talk {
   quiz: { asked: Asked; fb: { verdict: Verdict; given: string } | null; hidden: string[]; help: string | null } | null;
 }
 
-function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSalir: () => void }) {
+function Mundo({ data, perfil, onSalir, onCambiar }: { data: Loaded; perfil: Perfil; onSalir: () => void; onCambiar: () => void }) {
   const { quartier } = data;
   const key = `save:${perfil.id}:${quartier.id}`;
   const prog = useMemo(() => new Progress(quartier, readSave(store.get(key, null))), []);
@@ -218,7 +257,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
     const w = world.current;
     if (!w) return;
     const attend = Object.keys(quartier.npcs).filter(id => {
-      if (prog.s.cogidos.includes(id)) return false;
+      if (prog.s.cogidos.includes(id) || prog.oculto(id)) return false;
       if (prog.pendiente(id)) return true;
       if (quartier.npcs[id].pregunta && !prog.s.voces.includes(id)) return true;
       return prog.misiones().some(x => x.paso?.tipo === 'volver' && x.paso.npc === id);
@@ -234,11 +273,15 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
     const asked = (b.id ? bank.pickId(b.id) : null) ?? (b.review ? bank.pickMissed(b.notions) : null) ?? bank.pick(b.notions);
     return { ...t, quiz: { asked, fb: null, hidden: [], help: null } };
   };
+  /** Ce qui doit être dit avant la prochaine conversation (« ¡Sí, soy yo! » quand on trouve la bonne personne). */
+  const pre = useRef<Beat[]>([]);
   const open = (t: Pick<Talk, 'title' | 'npc' | 'beats'> & { goal?: Goal }) => {
     efecto('hablar');
     setFr(false);
     setFlair(null);
-    setTalk(enter({ goal: null, ...t, i: 0, picked: null, quiz: null }));
+    const beats = [...pre.current, ...t.beats];
+    pre.current = [];
+    setTalk(enter({ goal: null, ...t, beats, i: 0, picked: null, quiz: null }));
   };
   const nombre = (npc: string) => quartier.npcs[npc].nombre;
   /** Ce qu'une étape franchie fait dire : la suite de l'itinéraire, la récompense, les villes qui s'ouvrent. */
@@ -284,6 +327,21 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
       });
     }
     const id = what.id, npc = quartier.npcs[id];
+    const buscando = prog.buscando();
+    const noEs: Beat[] = buscando && buscando.npc !== id ? [{ t: 'totopo', text: `Ce n'est pas la personne décrite. Relis l'indice : « ${buscando.pista.es} »` }] : [];
+    // la personne décrite : on l'a reconnue, elle se présente, puis le combat pour sa voix commence
+    const found = prog.encontrar(id);
+    if (found) {
+      efecto('hallazgo');
+      save();
+      pre.current = [{ t: 'line', ...found.texto }];
+    } else if (prog.oculto(id)) {
+      return open({
+        title: npc.desconocido ?? '¿…?',
+        npc: id,
+        beats: [{ t: 'line', es: 'Mmm… mmm…', fr: '(Le Silencio lui a pris sa voix : on ne sait pas qui c’est.)' }, ...(noEs.length ? noEs : [{ t: 'totopo' as const, text: 'Le Silencio lui a pris sa voix. On ne sait pas encore qui c’est.' }])],
+      });
+    }
     const back = prog.volver(id);
     if (back) {
       save();
@@ -309,9 +367,10 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
     if (npc.pregunta && bank.missedFor(npc.pregunta.notions).length) {
       return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', es: '¿Repasamos? Tengo una pregunta para ti.', fr: 'On révise ? J’ai une question pour toi.' }, { t: 'quiz', notions: npc.pregunta.notions, review: true }] });
     }
-    const waiting = prog.misiones().find(x => (x.paso?.tipo === 'buscar' || x.paso?.tipo === 'ir') && x.m.pasos.some(p => 'npc' in p && p.npc === id));
-    if (waiting?.paso?.tipo === 'buscar' || waiting?.paso?.tipo === 'ir') return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...waiting.paso.pista }] });
-    if (!npc.pregunta) return open({ title: npc.nombre, npc: id, beats: npc.dialogo.map(l => ({ t: 'line' as const, ...l })) });
+    // les habitants qui ont retrouvé leur voix rappellent l'indice en cours (la famille aide à chercher)
+    const waiting = prog.misiones().find(x => (x.paso?.tipo === 'buscar' || x.paso?.tipo === 'ir' || x.paso?.tipo === 'encontrar') && (x.paso.tipo === 'encontrar' ? !!npc.pregunta : x.m.pasos.some(p => 'npc' in p && p.npc === id)));
+    if (waiting?.paso?.tipo === 'buscar' || waiting?.paso?.tipo === 'ir' || waiting?.paso?.tipo === 'encontrar') return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...waiting.paso.pista }] });
+    if (!npc.pregunta) return open({ title: npc.nombre, npc: id, beats: [...npc.dialogo.map(l => ({ t: 'line' as const, ...l })), ...noEs] });
     open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...(npc.gracias ?? npc.dialogo[npc.dialogo.length - 1]) }] });
   };
 
@@ -400,7 +459,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
   /** Totopo flaire l'objet ou le lieu recherché et montre la direction. */
   const sniff = () => {
     const b = prog.buscado();
-    const c = b && (b.tipo === 'objeto' ? grid.objetos.get(b.id) : grid.lugares.get(b.id));
+    const c = b && (b.tipo === 'objeto' ? grid.objetos.get(b.id) : b.tipo === 'npc' ? grid.npcs.get(b.id) : grid.lugares.get(b.id));
     if (!c) return setFlair('Totopo renifle… Ce n’est pas dans cette ville !');
     if (!prog.gastarHueso()) return;
     const [x, y] = pos.split(',').map(Number);
@@ -543,7 +602,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
               <li key={m.id} class={paso ? '' : 'hecha'}>
                 <b>{m.titulo}</b>
                 {!paso && <span> ✔ terminée</span>}
-                {(paso?.tipo === 'buscar' || paso?.tipo === 'ir') && (
+                {(paso?.tipo === 'buscar' || paso?.tipo === 'ir' || paso?.tipo === 'encontrar') && (
                   <>
                     <p lang="es">{paso.pista.es}</p>
                     {fr && <p class="traduccion">{paso.pista.fr}</p>}
@@ -558,7 +617,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
           {flair && <p class="pista" role="status">🐾 {flair}</p>}
           <div class="fila">
             {prog.buscado() && <button class="btn sec" disabled={prog.s.huesos <= 0} onClick={sniff}>🐾 Totopo flaire la piste (−1 🦴)</button>}
-            {misiones.some(x => x.paso?.tipo === 'buscar' || x.paso?.tipo === 'ir') && frBtn}
+            {misiones.some(x => x.paso?.tipo === 'buscar' || x.paso?.tipo === 'ir' || x.paso?.tipo === 'encontrar') && frBtn}
             <button class="btn" ref={el => { nextRef.current = el; autoF(el); }} onClick={() => setPanel(null)}>Fermer</button>
           </div>
         </div>
@@ -593,6 +652,7 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
             return null;
           }}
           onSalir={onSalir}
+          onCambiar={onCambiar}
           onClose={() => setPanel(null)}
         />
       )}
@@ -601,9 +661,9 @@ function Mundo({ data, perfil, onSalir }: { data: Loaded; perfil: Perfil; onSali
 }
 
 type Opts = { dys: boolean; reduit: boolean; musica: boolean; efectos: boolean };
-function Opciones({ opts, setOpts, perfil, code, onRestore, onSalir, onClose }: {
+function Opciones({ opts, setOpts, perfil, code, onRestore, onSalir, onCambiar, onClose }: {
   opts: Opts; setOpts: (o: Opts) => void; perfil: Perfil; code: string;
-  onRestore: (code: string) => string | null; onSalir: () => void; onClose: () => void;
+  onRestore: (code: string) => string | null; onSalir: () => void; onCambiar: () => void; onClose: () => void;
 }) {
   const [input, setInput] = useState('');
   const [err, setErr] = useState<string | null>(null);
@@ -640,6 +700,7 @@ function Opciones({ opts, setOpts, perfil, code, onRestore, onSalir, onClose }: 
       <p class="muted">Profil : <b>{perfil.nombre}</b>. Ta progression est enregistrée sur cet appareil à chaque pas.</p>
       <div class="fila">
         <button class="btn sec" onClick={onSalir}>Changer de profil</button>
+        <button class="btn sec" onClick={onCambiar}>Changer de séquence</button>
         <button class="btn" ref={autoF} onClick={onClose}>Fermer</button>
       </div>
     </div>
