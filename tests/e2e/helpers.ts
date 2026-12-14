@@ -61,6 +61,10 @@ export async function walkTo(page: Page, target: string, gone: string[] = []) {
     const p = await position(page), [dx, dy] = STEP[d];
     if (g.free(p.x + dx, p.y + dy)) await press(d);
   }
+  // un chemin vers un autre quartier : si le tout premier appui s'est perdu (monde encore en train de s'ouvrir), on insiste
+  const mapa = await page.locator('.lienzo').getAttribute('data-mapa');
+  for (let k = 0; k < 2 && g.salidas.has(target) && (await page.locator('.lienzo').getAttribute('data-mapa')) === mapa && path.length; k++) await press(path.at(-1)!);
+  if (g.salidas.has(target)) return;
   const end = await position(page);
   const t = g.npcs.get(target) ?? g.objetos.get(target) ?? g.estaciones.get(target) ?? g.lugares.get(target) ?? g.salidas.get(target)!;
   // un chemin vers un autre quartier se franchit : on est alors ailleurs

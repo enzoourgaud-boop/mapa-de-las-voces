@@ -60,6 +60,7 @@ export interface WorldOptions {
   start?: { x: number; y: number } | null;
   gone?: string[];
   /** Position de l'élève, à chaque pas (sert aussi aux tests). */
+
   onMove?(x: number, y: number, dir: Dir): void;
 }
 
@@ -124,6 +125,17 @@ class Plaza extends Phaser.Scene {
     this.player = this.add.sprite(...at(this.pos.x, this.pos.y), 'personajes', SHEET_ROW.jugador * 8 + 6);
     // le haut des réverbères passe au-dessus des personnages
     map.createLayer('techo', tiles)?.setDepth(10);
+    // au bout de chaque chemin vers un autre quartier : une flèche qui bouge vers le bord (le nom du lieu s'affiche sous la carte)
+    const f = this.add.graphics();
+    f.fillStyle(0x1a0f2b).fillRect(0, 2, 6, 5).fillTriangle(5, 0, 11, 4.5, 5, 9);
+    f.fillStyle(0xffd23f).fillRect(1, 3, 6, 3).fillTriangle(6, 2, 9.5, 4.5, 6, 7);
+    f.generateTexture('flecha', 11, 9);
+    f.destroy();
+    for (const c of this.grid.salidas.values()) {
+      const [dx, dy] = c.x === 0 ? [-1, 0] : c.x === this.grid.w - 1 ? [1, 0] : c.y === 0 ? [0, -1] : [0, 1];
+      const a = this.add.image(c.x * T + T / 2, c.y * T + T / 2, 'flecha').setDepth(6).setAngle(dx < 0 ? 180 : dy < 0 ? -90 : dy > 0 ? 90 : 0);
+      if (!this.reduced()) this.tweens.add({ targets: a, x: a.x + dx * 3, y: a.y + dy * 3, duration: 500, yoyo: true, repeat: -1 });
+    }
 
     const cam = this.cameras.main;
     cam.setBounds(0, 0, this.grid.w * T, this.grid.h * T);

@@ -324,6 +324,9 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
     if (av.pista && (!av.quien || av.quien === npc)) out.push({ t: 'line', ...av.pista });
     else if (av.quien && av.quien !== npc) out.push({ t: 'totopo', text: `Va parler à ${nombre(av.quien)}.` });
     if (av.fin) out.push({ t: 'totopo', text: `Mission accomplie : ${av.mision.titulo} !${av.huesos ? ` +${av.huesos} 🦴` : ''}` });
+    // tout est fini ici : le chemin vers la séquence suivante s'ouvre
+    const nuevos = av.fin && quartier.misiones.every(m => prog.terminada(m)) ? [...grid.salidas.entries()].filter(([id]) => adelante(id)) : [];
+    for (const [, c] of nuevos) out.push({ t: 'totopo', text: `Ouaf ! Tout est fini ici. Un nouveau chemin s'ouvre : « ${grid.zonaAt(c.x, c.y) ?? 'au bord de la carte'} ». Suis la flèche jaune au bord de la carte !` });
     if (av.abre.length) out.push({ t: 'totopo', text: `Nouveau : le train t'emmène à ${av.abre.map(a => quartier.mapas.find(m => m.id === a)!.nombre).join(' et à ')}. Va à la gare !` });
     return out;
   };
