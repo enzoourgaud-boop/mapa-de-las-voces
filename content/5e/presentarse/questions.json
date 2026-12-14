@@ -1,0 +1,2457 @@
+[
+ {
+  "id": "pre-me-llamo",
+  "theme": "vocabulario",
+  "notions": [
+   "presentarse"
+  ],
+  "level": 1,
+  "prompt": "¿Cómo te llamas? — ___ Sara.",
+  "explanation": "« Me llamo Sara » = je m’appelle Sara.",
+  "source": "progresion",
+  "translation": "Comment tu t’appelles ? — Je m’appelle Sara.",
+  "type": "qcm",
+  "answer": "Me llamo",
+  "accept": [],
+  "distractors": [
+   "Tengo",
+   "Soy de",
+   "Estoy"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-tengo-anos",
+  "theme": "vocabulario",
+  "notions": [
+   "presentarse"
+  ],
+  "level": 1,
+  "prompt": "¿Cuántos años tienes? — ___ doce años.",
+  "explanation": "En espagnol, on « a » son âge, comme en français : tengo doce años = j’ai douze ans.",
+  "source": "progresion",
+  "translation": "Quel âge as-tu ? — J’ai douze ans.",
+  "type": "qcm",
+  "answer": "Tengo",
+  "accept": [],
+  "distractors": [
+   "Soy",
+   "Me llamo",
+   "Hay"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-como-te-llamas",
+  "theme": "vocabulario",
+  "notions": [
+   "presentarse"
+  ],
+  "level": 1,
+  "prompt": "¿Cómo te llamas?",
+  "explanation": "¿Cómo te llamas? = Comment tu t’appelles ?",
+  "source": "progresion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "Comment tu t’appelles ?",
+  "accept": [],
+  "distractors": [
+   "Quel âge as-tu ?",
+   "Comment vas-tu ?",
+   "D’où es-tu ?"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-cuantos-anos",
+  "theme": "vocabulario",
+  "notions": [
+   "presentarse"
+  ],
+  "level": 1,
+  "prompt": "¿Cuántos años tienes?",
+  "explanation": "¿Cuántos años tienes? = Quel âge as-tu ? (mot à mot : combien d’années as-tu ?)",
+  "source": "progresion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "Quel âge as-tu ?",
+  "accept": [],
+  "distractors": [
+   "Comment tu t’appelles ?",
+   "Quelle est la date ?",
+   "Comment vas-tu ?"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-que-tal",
+  "theme": "vocabulario",
+  "notions": [
+   "presentarse"
+  ],
+  "level": 1,
+  "prompt": "¿Qué tal?",
+  "explanation": "¿Qué tal? = Comment ça va ?",
+  "source": "progresion",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "Comment ça va ?",
+  "accept": [],
+  "distractors": [
+   "Comment tu t’appelles ?",
+   "Quel âge as-tu ?",
+   "Qu’est-ce que c’est ?"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-se-llama",
+  "theme": "gramatica",
+  "notions": [
+   "presentarse"
+  ],
+  "level": 2,
+  "prompt": "Mi amiga ___ Nina.",
+  "explanation": "Pour parler de quelqu’un (3e personne) : se llama. Moi : me llamo.",
+  "source": "progresion",
+  "translation": "Mon amie s’appelle Nina.",
+  "type": "qcm",
+  "answer": "se llama",
+  "accept": [],
+  "distractors": [
+   "me llamo",
+   "te llamas",
+   "tengo"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-tiene",
+  "theme": "gramatica",
+  "notions": [
+   "presentarse"
+  ],
+  "level": 2,
+  "prompt": "Hugo ___ trece años.",
+  "explanation": "tener à la 3e personne : tiene. Moi : tengo.",
+  "source": "progresion",
+  "translation": "Hugo a treize ans.",
+  "type": "qcm",
+  "answer": "tiene",
+  "accept": [],
+  "distractors": [
+   "tengo",
+   "es",
+   "se llama"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-soy-es",
+  "theme": "gramatica",
+  "notions": [
+   "presentarse"
+  ],
+  "level": 2,
+  "prompt": "Yo ___ francés y Sara ___ española.",
+  "explanation": "ser : yo soy (je suis), él / ella es (il / elle est).",
+  "source": "progresion",
+  "translation": "Je suis français et Sara est espagnole.",
+  "type": "qcm",
+  "answer": "soy / es",
+  "accept": [],
+  "distractors": [
+   "es / soy",
+   "soy / soy",
+   "tengo / tiene"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-ord-me-llamo",
+  "theme": "vocabulario",
+  "notions": [
+   "presentarse"
+  ],
+  "level": 2,
+  "prompt": "Je m’appelle Hugo et j’ai treize ans.",
+  "explanation": "Me llamo Hugo y tengo trece años.",
+  "source": "progresion",
+  "translation": "",
+  "label": "Remets la phrase dans l’ordre",
+  "promptLang": "fr",
+  "type": "ordre",
+  "answer": "Me llamo Hugo y tengo trece años",
+  "accept": [],
+  "tokens": [
+   "Me llamo",
+   "Hugo",
+   "y",
+   "tengo",
+   "trece",
+   "años"
+  ],
+  "extra": [
+   "soy"
+  ]
+ },
+ {
+  "id": "pre-ord-color",
+  "theme": "vocabulario",
+  "notions": [
+   "presentarse"
+  ],
+  "level": 2,
+  "prompt": "Ma couleur préférée est le bleu.",
+  "explanation": "Mi color preferido es el azul.",
+  "source": "progresion",
+  "translation": "",
+  "label": "Remets la phrase dans l’ordre",
+  "promptLang": "fr",
+  "type": "ordre",
+  "answer": "Mi color preferido es el azul",
+  "accept": [],
+  "tokens": [
+   "Mi color",
+   "preferido",
+   "es",
+   "el azul"
+  ],
+  "extra": [
+   "tengo"
+  ]
+ },
+ {
+  "id": "pre-ecr-me-llamo",
+  "theme": "vocabulario",
+  "notions": [
+   "presentarse"
+  ],
+  "level": 2,
+  "prompt": "Écris « je m’appelle » en espagnol.",
+  "explanation": "me llamo = je m’appelle (du verbe llamarse).",
+  "source": "progresion",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "me llamo",
+  "accept": [],
+  "distractors": [
+   "tengo",
+   "soy",
+   "se llama"
+  ]
+ },
+ {
+  "id": "pre-vf-tengo",
+  "theme": "vocabulario",
+  "notions": [
+   "presentarse"
+  ],
+  "level": 1,
+  "prompt": "« Tengo doce años » = j’ai douze ans.",
+  "explanation": "Verdadero : tengo = j’ai, doce = douze, años = ans.",
+  "source": "progresion",
+  "translation": "",
+  "label": "¿Verdadero o falso?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "pre-eco-llamo",
+  "theme": "vocabulario",
+  "notions": [
+   "presentarse"
+  ],
+  "level": 2,
+  "prompt": "Écoute et choisis ce que tu entends.",
+  "explanation": "Tu as entendu « Me llamo Diego » : je m’appelle Diego.",
+  "source": "progresion",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "Me llamo Diego",
+  "accept": [],
+  "distractors": [
+   "Se llama Diego",
+   "Me llamo Hugo",
+   "Tengo doce años"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-cons-0",
+  "theme": "vocabulario",
+  "notions": [
+   "consignas"
+  ],
+  "level": 1,
+  "prompt": "¡Abrid los libros!",
+  "explanation": "¡Abrid los libros! = Ouvrez les livres !",
+  "source": "eval",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "Ouvrez les livres !",
+  "accept": [],
+  "distractors": [
+   "Fermez les cahiers !",
+   "Asseyez-vous !",
+   "Je ne comprends pas."
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-cons-1",
+  "theme": "vocabulario",
+  "notions": [
+   "consignas"
+  ],
+  "level": 1,
+  "prompt": "¡Sentaos!",
+  "explanation": "¡Sentaos! = Asseyez-vous !",
+  "source": "eval",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "Asseyez-vous !",
+  "accept": [],
+  "distractors": [
+   "Ouvrez les livres !",
+   "Peux-tu répéter ?",
+   "Fermez les cahiers !"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-cons-2",
+  "theme": "vocabulario",
+  "notions": [
+   "consignas"
+  ],
+  "level": 1,
+  "prompt": "¿Puedes repetir?",
+  "explanation": "¿Puedes repetir? = Peux-tu répéter ?",
+  "source": "eval",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "Peux-tu répéter ?",
+  "accept": [],
+  "distractors": [
+   "Je ne comprends pas.",
+   "Asseyez-vous !",
+   "Ouvrez les livres !"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-cons-3",
+  "theme": "vocabulario",
+  "notions": [
+   "consignas"
+  ],
+  "level": 1,
+  "prompt": "No entiendo.",
+  "explanation": "No entiendo. = Je ne comprends pas.",
+  "source": "eval",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "Je ne comprends pas.",
+  "accept": [],
+  "distractors": [
+   "Peux-tu répéter ?",
+   "Fermez les cahiers !",
+   "Asseyez-vous !"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-cons-4",
+  "theme": "vocabulario",
+  "notions": [
+   "consignas"
+  ],
+  "level": 1,
+  "prompt": "¡Cerrad los cuadernos!",
+  "explanation": "¡Cerrad los cuadernos! = Fermez les cahiers !",
+  "source": "eval",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "Fermez les cahiers !",
+  "accept": [],
+  "distractors": [
+   "Ouvrez les livres !",
+   "Asseyez-vous !",
+   "Peux-tu répéter ?"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-cons-ecr-entiendo",
+  "theme": "vocabulario",
+  "notions": [
+   "consignas"
+  ],
+  "level": 2,
+  "prompt": "Écris « Je ne comprends pas. » en espagnol.",
+  "explanation": "No entiendo = je ne comprends pas.",
+  "source": "eval",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "No entiendo",
+  "accept": [
+   "No entiendo."
+  ],
+  "distractors": [
+   "¿Puedes repetir?",
+   "Entiendo",
+   "No sé"
+  ]
+ },
+ {
+  "id": "pre-cons-aso",
+  "theme": "vocabulario",
+  "notions": [
+   "consignas"
+  ],
+  "level": 1,
+  "prompt": "Relie chaque consigne à son image.",
+  "explanation": "📖 abrid los libros · 🪑 sentaos · 🔁 ¿puedes repetir? · 🤷 no entiendo",
+  "source": "eval",
+  "translation": "",
+  "label": "Associe chaque mot à son image",
+  "promptLang": "fr",
+  "type": "association",
+  "pairs": [
+   [
+    "¡Abrid los libros!",
+    "📖"
+   ],
+   [
+    "¡Sentaos!",
+    "🪑"
+   ],
+   [
+    "¿Puedes repetir?",
+    "🔁"
+   ],
+   [
+    "No entiendo.",
+    "🤷"
+   ]
+  ]
+ },
+ {
+  "id": "pre-cons-vf-cerrad",
+  "theme": "vocabulario",
+  "notions": [
+   "consignas"
+  ],
+  "level": 1,
+  "prompt": "« ¡Cerrad los cuadernos! » = Ouvrez les cahiers !",
+  "explanation": "Falso : cerrad = fermez. « Ouvrez » se dit abrid.",
+  "source": "eval",
+  "translation": "",
+  "label": "¿Verdadero o falso?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "falso"
+ },
+ {
+  "id": "pre-cons-eco-repetir",
+  "theme": "vocabulario",
+  "notions": [
+   "consignas"
+  ],
+  "level": 2,
+  "prompt": "Écoute et choisis ce que tu entends.",
+  "explanation": "Tu as entendu « ¿Puedes repetir? » : peux-tu répéter ?",
+  "source": "eval",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "¿Puedes repetir?",
+  "accept": [],
+  "distractors": [
+   "No entiendo.",
+   "¡Sentaos!",
+   "¡Abrid los libros!"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-cons-ord-abrid",
+  "theme": "vocabulario",
+  "notions": [
+   "consignas"
+  ],
+  "level": 2,
+  "prompt": "Ouvrez les livres !",
+  "explanation": "¡Abrid los libros! (los libros = les livres, los cuadernos = les cahiers).",
+  "source": "eval",
+  "translation": "",
+  "label": "Remets la phrase dans l’ordre",
+  "promptLang": "fr",
+  "type": "ordre",
+  "answer": "¡Abrid los libros!",
+  "accept": [],
+  "tokens": [
+   "¡Abrid",
+   "los",
+   "libros!"
+  ],
+  "extra": [
+   "cuadernos"
+  ]
+ },
+ {
+  "id": "pre-letra-h",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 1,
+  "prompt": "¿Cómo se llama la letra « H » en español?",
+  "explanation": "La letra H se llama « hache ».",
+  "source": "abecedario",
+  "translation": "Comment s’appelle la lettre H en espagnol ?",
+  "type": "qcm",
+  "answer": "hache",
+  "accept": [],
+  "distractors": [
+   "jota",
+   "eñe",
+   "uve"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-letra-j",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 1,
+  "prompt": "¿Cómo se llama la letra « J » en español?",
+  "explanation": "La letra J se llama « jota ».",
+  "source": "abecedario",
+  "translation": "Comment s’appelle la lettre J en espagnol ?",
+  "type": "qcm",
+  "answer": "jota",
+  "accept": [],
+  "distractors": [
+   "eñe",
+   "uve",
+   "zeta"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-letra-n",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 1,
+  "prompt": "¿Cómo se llama la letra « Ñ » en español?",
+  "explanation": "La letra Ñ se llama « eñe ».",
+  "source": "abecedario",
+  "translation": "Comment s’appelle la lettre Ñ en espagnol ?",
+  "type": "qcm",
+  "answer": "eñe",
+  "accept": [],
+  "distractors": [
+   "uve",
+   "zeta",
+   "ge"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-letra-v",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 2,
+  "prompt": "¿Cómo se llama la letra « V » en español?",
+  "explanation": "La letra V se llama « uve ».",
+  "source": "abecedario",
+  "translation": "Comment s’appelle la lettre V en espagnol ?",
+  "type": "qcm",
+  "answer": "uve",
+  "accept": [],
+  "distractors": [
+   "zeta",
+   "ge",
+   "erre"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-letra-z",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 2,
+  "prompt": "¿Cómo se llama la letra « Z » en español?",
+  "explanation": "La letra Z se llama « zeta ».",
+  "source": "abecedario",
+  "translation": "Comment s’appelle la lettre Z en espagnol ?",
+  "type": "qcm",
+  "answer": "zeta",
+  "accept": [],
+  "distractors": [
+   "ge",
+   "erre",
+   "ye"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-letra-g",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 2,
+  "prompt": "¿Cómo se llama la letra « G » en español?",
+  "explanation": "La letra G se llama « ge ».",
+  "source": "abecedario",
+  "translation": "Comment s’appelle la lettre G en espagnol ?",
+  "type": "qcm",
+  "answer": "ge",
+  "accept": [],
+  "distractors": [
+   "erre",
+   "ye",
+   "uve doble"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-deletrear-0",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 2,
+  "prompt": "Écoute le mot épelé et choisis-le.",
+  "explanation": "jardín : jota – a – erre – de – i – ene.",
+  "source": "abecedario",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "jardín",
+  "accept": [],
+  "distractors": [
+   "helado",
+   "zorro",
+   "uva"
+  ],
+  "writable": false,
+  "say": "jota, a, erre, de, i, ene"
+ },
+ {
+  "id": "pre-deletrear-1",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 2,
+  "prompt": "Écoute le mot épelé et choisis-le.",
+  "explanation": "helado : hache – e – ele – a – de – o.",
+  "source": "abecedario",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "helado",
+  "accept": [],
+  "distractors": [
+   "jardín",
+   "zorro",
+   "uva"
+  ],
+  "writable": false,
+  "say": "hache, e, ele, a, de, o"
+ },
+ {
+  "id": "pre-deletrear-2",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 2,
+  "prompt": "Écoute le mot épelé et choisis-le.",
+  "explanation": "zorro : zeta – o – erre – erre – o.",
+  "source": "abecedario",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "zorro",
+  "accept": [],
+  "distractors": [
+   "jardín",
+   "helado",
+   "uva"
+  ],
+  "writable": false,
+  "say": "zeta, o, erre, erre, o"
+ },
+ {
+  "id": "pre-deletrear-3",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 2,
+  "prompt": "Écoute le mot épelé et choisis-le.",
+  "explanation": "uva : u – uve – a.",
+  "source": "abecedario",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "uva",
+  "accept": [],
+  "distractors": [
+   "jardín",
+   "helado",
+   "zorro"
+  ],
+  "writable": false,
+  "say": "u, uve, a"
+ },
+ {
+  "id": "pre-deletrear-4",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 2,
+  "prompt": "Écoute le mot épelé et choisis-le.",
+  "explanation": "España : e – ese – pe – a – eñe – a.",
+  "source": "abecedario",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "España",
+  "accept": [],
+  "distractors": [
+   "jardín",
+   "helado",
+   "zorro"
+  ],
+  "writable": false,
+  "say": "e, ese, pe, a, eñe, a"
+ },
+ {
+  "id": "pre-deletrear-5",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 2,
+  "prompt": "Écoute le mot épelé et choisis-le.",
+  "explanation": "guitarra : ge – u – i – te – a – erre – erre – a.",
+  "source": "abecedario",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "guitarra",
+  "accept": [],
+  "distractors": [
+   "jardín",
+   "helado",
+   "zorro"
+  ],
+  "writable": false,
+  "say": "ge, u, i, te, a, erre, erre, a"
+ },
+ {
+  "id": "pre-vf-ene",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 1,
+  "prompt": "La letra « Ñ » (eñe) existe en español: España, mañana…",
+  "explanation": "Verdadero : la ñ est une lettre de l’alphabet espagnol (España).",
+  "source": "abecedario",
+  "translation": "La lettre Ñ existe en espagnol.",
+  "label": "¿Verdadero o falso?",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "pre-vf-v",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 2,
+  "prompt": "En español, la letra « V » se llama « ve ».",
+  "explanation": "Falso : la letra V se llama « uve » (y la W « uve doble »).",
+  "source": "abecedario",
+  "translation": "En espagnol, la lettre V s’appelle « ve ».",
+  "label": "¿Verdadero o falso?",
+  "type": "vrai-faux",
+  "answer": "falso"
+ },
+ {
+  "id": "pre-aso-abc",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 1,
+  "prompt": "Relie chaque mot de l’abecedario à son image.",
+  "explanation": "H helado · N naranja · G guitarra · X taxi · U uva",
+  "source": "abecedario",
+  "translation": "",
+  "label": "Associe chaque mot à son image",
+  "promptLang": "fr",
+  "type": "association",
+  "pairs": [
+   [
+    "el helado",
+    "🍦"
+   ],
+   [
+    "la naranja",
+    "🍊"
+   ],
+   [
+    "la guitarra",
+    "🎸"
+   ],
+   [
+    "el taxi",
+    "🚕"
+   ],
+   [
+    "la uva",
+    "🍇"
+   ]
+  ]
+ },
+ {
+  "id": "pre-kahlo",
+  "theme": "vocabulario",
+  "notions": [
+   "abecedario"
+  ],
+  "level": 2,
+  "prompt": "En el abecedario, la « K » es la letra de…",
+  "explanation": "K de Kahlo : Frida Kahlo, peintre mexicaine.",
+  "source": "abecedario",
+  "translation": "Dans l’abecedario, le K est la lettre de…",
+  "type": "qcm",
+  "answer": "Kahlo",
+  "accept": [],
+  "distractors": [
+   "Velázquez",
+   "Penélope",
+   "Zorro"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-num-12",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 1,
+  "prompt": "doce",
+  "explanation": "doce = 12.",
+  "source": "fechas",
+  "translation": "",
+  "label": "Écris le nombre en chiffres",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "12",
+  "accept": [],
+  "distractors": [
+   "2",
+   "20",
+   "13"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-num-22",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 1,
+  "prompt": "veintidós",
+  "explanation": "veintidós = 22.",
+  "source": "fechas",
+  "translation": "",
+  "label": "Écris le nombre en chiffres",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "22",
+  "accept": [],
+  "distractors": [
+   "12",
+   "20",
+   "2"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-num-15",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 1,
+  "prompt": "quince",
+  "explanation": "quince = 15.",
+  "source": "fechas",
+  "translation": "",
+  "label": "Écris le nombre en chiffres",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "15",
+  "accept": [],
+  "distractors": [
+   "5",
+   "50",
+   "14"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-num-7",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 1,
+  "prompt": "siete",
+  "explanation": "siete = 7.",
+  "source": "fechas",
+  "translation": "",
+  "label": "Écris le nombre en chiffres",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "7",
+  "accept": [],
+  "distractors": [
+   "17",
+   "70",
+   "6"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-num-16",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 1,
+  "prompt": "dieciséis",
+  "explanation": "dieciséis = 16.",
+  "source": "fechas",
+  "translation": "",
+  "label": "Écris le nombre en chiffres",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "16",
+  "accept": [],
+  "distractors": [
+   "6",
+   "60",
+   "26"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-num-28",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 1,
+  "prompt": "veintiocho",
+  "explanation": "veintiocho = 28.",
+  "source": "fechas",
+  "translation": "",
+  "label": "Écris le nombre en chiffres",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "28",
+  "accept": [],
+  "distractors": [
+   "18",
+   "8",
+   "25"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-ecr-31",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 2,
+  "prompt": "Écris le nombre 31 en espagnol.",
+  "explanation": "31 = treinta y uno.",
+  "source": "eval",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "treinta y uno",
+  "accept": [],
+  "distractors": [
+   "trece y uno",
+   "treinta uno",
+   "tres y uno"
+  ]
+ },
+ {
+  "id": "pre-ecr-15",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 2,
+  "prompt": "Écris le nombre 15 en espagnol.",
+  "explanation": "15 = quince.",
+  "source": "eval",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "quince",
+  "accept": [],
+  "distractors": [
+   "cinco",
+   "cincuenta",
+   "catorce"
+  ]
+ },
+ {
+  "id": "pre-eco-14",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 2,
+  "prompt": "Écoute et choisis le nombre que tu entends.",
+  "explanation": "Tu as entendu « catorce » = 14.",
+  "source": "fechas",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "catorce",
+  "accept": [],
+  "distractors": [
+   "cuatro",
+   "cuarenta",
+   "trece"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-vf-veinte",
+  "theme": "vocabulario",
+  "notions": [
+   "numeros"
+  ],
+  "level": 1,
+  "prompt": "« Veinte » = 20.",
+  "explanation": "Verdadero : veinte = 20.",
+  "source": "fechas",
+  "translation": "",
+  "label": "¿Verdadero o falso?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "pre-dia-miercoles",
+  "theme": "vocabulario",
+  "notions": [
+   "fecha"
+  ],
+  "level": 1,
+  "prompt": "lunes – martes – ___ – jueves",
+  "explanation": "lunes, martes, miércoles, jueves… (lundi, mardi, mercredi, jeudi).",
+  "source": "eval",
+  "translation": "",
+  "type": "qcm",
+  "answer": "miércoles",
+  "accept": [],
+  "distractors": [
+   "viernes",
+   "domingo",
+   "sábado"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-dia-viernes",
+  "theme": "vocabulario",
+  "notions": [
+   "fecha"
+  ],
+  "level": 1,
+  "prompt": "jueves – ___ – sábado – domingo",
+  "explanation": "jueves, viernes, sábado, domingo (jeudi, vendredi, samedi, dimanche).",
+  "source": "eval",
+  "translation": "",
+  "type": "qcm",
+  "answer": "viernes",
+  "accept": [],
+  "distractors": [
+   "miércoles",
+   "lunes",
+   "martes"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-mes-marzo",
+  "theme": "vocabulario",
+  "notions": [
+   "fecha"
+  ],
+  "level": 1,
+  "prompt": "enero – febrero – ___ – abril",
+  "explanation": "enero, febrero, marzo, abril (janvier, février, mars, avril).",
+  "source": "eval",
+  "translation": "",
+  "type": "qcm",
+  "answer": "marzo",
+  "accept": [],
+  "distractors": [
+   "mayo",
+   "junio",
+   "agosto"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-mes-julio",
+  "theme": "vocabulario",
+  "notions": [
+   "fecha"
+  ],
+  "level": 1,
+  "prompt": "mayo – junio – ___ – agosto",
+  "explanation": "mayo, junio, julio, agosto (mai, juin, juillet, août). Attention : junio = juin, julio = juillet.",
+  "source": "eval",
+  "translation": "",
+  "type": "qcm",
+  "answer": "julio",
+  "accept": [],
+  "distractors": [
+   "junio",
+   "abril",
+   "octubre"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-mes-octubre",
+  "theme": "vocabulario",
+  "notions": [
+   "fecha"
+  ],
+  "level": 2,
+  "prompt": "septiembre – ___ – noviembre (écris le mois)",
+  "explanation": "septiembre, octubre, noviembre.",
+  "source": "eval",
+  "translation": "",
+  "label": "À l’écrit",
+  "type": "ecrit",
+  "answer": "octubre",
+  "accept": [],
+  "distractors": [
+   "diciembre",
+   "agosto",
+   "enero"
+  ]
+ },
+ {
+  "id": "pre-domingo",
+  "theme": "vocabulario",
+  "notions": [
+   "fecha"
+  ],
+  "level": 1,
+  "prompt": "domingo",
+  "explanation": "domingo = dimanche.",
+  "source": "fechas",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "dimanche",
+  "accept": [],
+  "distractors": [
+   "lundi",
+   "samedi",
+   "mardi"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-aso-estaciones",
+  "theme": "vocabulario",
+  "notions": [
+   "fecha"
+  ],
+  "level": 1,
+  "prompt": "Relie chaque saison à son image.",
+  "explanation": "primavera = printemps · verano = été · otoño = automne · invierno = hiver",
+  "source": "fechas",
+  "translation": "",
+  "label": "Associe chaque mot à son image",
+  "promptLang": "fr",
+  "type": "association",
+  "pairs": [
+   [
+    "la primavera",
+    "🌸"
+   ],
+   [
+    "el verano",
+    "☀️"
+   ],
+   [
+    "el otoño",
+    "🍂"
+   ],
+   [
+    "el invierno",
+    "❄️"
+   ]
+  ]
+ },
+ {
+  "id": "pre-otono",
+  "theme": "vocabulario",
+  "notions": [
+   "fecha"
+  ],
+  "level": 1,
+  "prompt": "el otoño",
+  "explanation": "el otoño = l’automne.",
+  "source": "fechas",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "l’automne",
+  "accept": [],
+  "distractors": [
+   "l’été",
+   "l’hiver",
+   "le printemps"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-verano",
+  "theme": "vocabulario",
+  "notions": [
+   "fecha"
+  ],
+  "level": 2,
+  "prompt": "Juillet et août, c’est l’été : en español, el ___.",
+  "explanation": "el verano = l’été.",
+  "source": "fechas",
+  "translation": "",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "verano",
+  "accept": [],
+  "distractors": [
+   "invierno",
+   "otoño",
+   "primavera"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-ord-hoy-es",
+  "theme": "vocabulario",
+  "notions": [
+   "fecha"
+  ],
+  "level": 2,
+  "prompt": "Aujourd’hui, nous sommes jeudi 15 octobre.",
+  "explanation": "Hoy es jueves quince de octubre. On met « de » entre le jour et le mois.",
+  "source": "eval",
+  "translation": "",
+  "label": "Remets la phrase dans l’ordre",
+  "promptLang": "fr",
+  "type": "ordre",
+  "answer": "Hoy es jueves quince de octubre",
+  "accept": [],
+  "tokens": [
+   "Hoy",
+   "es",
+   "jueves",
+   "quince",
+   "de",
+   "octubre"
+  ],
+  "extra": [
+   "martes"
+  ]
+ },
+ {
+  "id": "pre-cumple",
+  "theme": "vocabulario",
+  "notions": [
+   "fecha"
+  ],
+  "level": 2,
+  "prompt": "Mi cumpleaños es el veintidós de marzo.",
+  "explanation": "veintidós = 22, marzo = mars.",
+  "source": "fechas",
+  "translation": "Mon anniversaire est le 22 mars.",
+  "label": "Quelle date ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "22 mars",
+  "accept": [],
+  "distractors": [
+   "12 mars",
+   "22 mai",
+   "2 mars"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-vf-lunes",
+  "theme": "vocabulario",
+  "notions": [
+   "fecha"
+  ],
+  "level": 1,
+  "prompt": "« Lunes » = lundi.",
+  "explanation": "Verdadero : lunes = lundi (le jour de la lune, luna).",
+  "source": "fechas",
+  "translation": "",
+  "label": "¿Verdadero o falso?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "pre-tiempo-0",
+  "theme": "vocabulario",
+  "notions": [
+   "tiempo"
+  ],
+  "level": 1,
+  "prompt": "☀️ ¿Qué tiempo hace?",
+  "explanation": "☀️ = Hace sol.",
+  "source": "eval",
+  "translation": "",
+  "type": "qcm",
+  "answer": "Hace sol",
+  "accept": [],
+  "distractors": [
+   "Hace calor",
+   "Hace frío",
+   "Llueve"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-tiempo-1",
+  "theme": "vocabulario",
+  "notions": [
+   "tiempo"
+  ],
+  "level": 1,
+  "prompt": "🥵 ¿Qué tiempo hace?",
+  "explanation": "🥵 = Hace calor.",
+  "source": "fechas",
+  "translation": "",
+  "type": "qcm",
+  "answer": "Hace calor",
+  "accept": [],
+  "distractors": [
+   "Hace frío",
+   "Llueve",
+   "Hay una tormenta"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-tiempo-2",
+  "theme": "vocabulario",
+  "notions": [
+   "tiempo"
+  ],
+  "level": 1,
+  "prompt": "🥶 ¿Qué tiempo hace?",
+  "explanation": "🥶 = Hace frío.",
+  "source": "fechas",
+  "translation": "",
+  "type": "qcm",
+  "answer": "Hace frío",
+  "accept": [],
+  "distractors": [
+   "Llueve",
+   "Hay una tormenta",
+   "Está nublado"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-tiempo-3",
+  "theme": "vocabulario",
+  "notions": [
+   "tiempo"
+  ],
+  "level": 1,
+  "prompt": "🌧️ ¿Qué tiempo hace?",
+  "explanation": "🌧️ = Llueve.",
+  "source": "eval",
+  "translation": "",
+  "type": "qcm",
+  "answer": "Llueve",
+  "accept": [],
+  "distractors": [
+   "Hay una tormenta",
+   "Está nublado",
+   "Hay viento"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-tiempo-4",
+  "theme": "vocabulario",
+  "notions": [
+   "tiempo"
+  ],
+  "level": 1,
+  "prompt": "⛈️ ¿Qué tiempo hace?",
+  "explanation": "⛈️ = Hay una tormenta.",
+  "source": "eval",
+  "translation": "",
+  "type": "qcm",
+  "answer": "Hay una tormenta",
+  "accept": [],
+  "distractors": [
+   "Hace sol",
+   "Hace calor",
+   "Hace frío"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-tiempo-5",
+  "theme": "vocabulario",
+  "notions": [
+   "tiempo"
+  ],
+  "level": 1,
+  "prompt": "☁️ ¿Qué tiempo hace?",
+  "explanation": "☁️ = Está nublado.",
+  "source": "fechas",
+  "translation": "",
+  "type": "qcm",
+  "answer": "Está nublado",
+  "accept": [],
+  "distractors": [
+   "Hace calor",
+   "Hace frío",
+   "Llueve"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-tiempo-6",
+  "theme": "vocabulario",
+  "notions": [
+   "tiempo"
+  ],
+  "level": 1,
+  "prompt": "💨 ¿Qué tiempo hace?",
+  "explanation": "💨 = Hay viento.",
+  "source": "fechas",
+  "translation": "",
+  "type": "qcm",
+  "answer": "Hay viento",
+  "accept": [],
+  "distractors": [
+   "Hace frío",
+   "Llueve",
+   "Hay una tormenta"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-ecr-llueve",
+  "theme": "vocabulario",
+  "notions": [
+   "tiempo"
+  ],
+  "level": 2,
+  "prompt": "Écris « il pleut » en espagnol.",
+  "explanation": "llueve = il pleut.",
+  "source": "eval",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "llueve",
+  "accept": [],
+  "distractors": [
+   "nieva",
+   "hace sol",
+   "graniza"
+  ]
+ },
+ {
+  "id": "pre-graniza",
+  "theme": "vocabulario",
+  "notions": [
+   "tiempo"
+  ],
+  "level": 2,
+  "prompt": "Graniza.",
+  "explanation": "Graniza = il grêle.",
+  "source": "fechas",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "Il grêle.",
+  "accept": [],
+  "distractors": [
+   "Il neige.",
+   "Il pleut.",
+   "Il y a du vent."
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-eco-viento",
+  "theme": "vocabulario",
+  "notions": [
+   "tiempo"
+  ],
+  "level": 2,
+  "prompt": "Écoute et choisis ce que tu entends.",
+  "explanation": "Tu as entendu « Hay viento » : il y a du vent.",
+  "source": "fechas",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "Hay viento",
+  "accept": [],
+  "distractors": [
+   "Hace frío",
+   "Hace sol",
+   "Llueve"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-vf-frio",
+  "theme": "vocabulario",
+  "notions": [
+   "tiempo"
+  ],
+  "level": 1,
+  "prompt": "« Hace frío » = il fait chaud.",
+  "explanation": "Falso : hace frío = il fait froid ; il fait chaud = hace calor.",
+  "source": "fechas",
+  "translation": "",
+  "label": "¿Verdadero o falso?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "falso"
+ },
+ {
+  "id": "pre-col-azul",
+  "theme": "vocabulario",
+  "notions": [
+   "colores"
+  ],
+  "level": 1,
+  "prompt": "Traduis la couleur : bleu",
+  "explanation": "bleu = azul.",
+  "source": "eval",
+  "translation": "",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "azul",
+  "accept": [],
+  "distractors": [
+   "rojo",
+   "amarillo",
+   "rosa"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-col-rojo",
+  "theme": "vocabulario",
+  "notions": [
+   "colores"
+  ],
+  "level": 1,
+  "prompt": "Traduis la couleur : rouge",
+  "explanation": "rouge = rojo.",
+  "source": "eval",
+  "translation": "",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "rojo",
+  "accept": [],
+  "distractors": [
+   "amarillo",
+   "rosa",
+   "verde"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-col-amarillo",
+  "theme": "vocabulario",
+  "notions": [
+   "colores"
+  ],
+  "level": 1,
+  "prompt": "Traduis la couleur : jaune",
+  "explanation": "jaune = amarillo.",
+  "source": "eval",
+  "translation": "",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "amarillo",
+  "accept": [],
+  "distractors": [
+   "rosa",
+   "verde",
+   "negro"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-col-rosa",
+  "theme": "vocabulario",
+  "notions": [
+   "colores"
+  ],
+  "level": 1,
+  "prompt": "Traduis la couleur : rose",
+  "explanation": "rose = rosa.",
+  "source": "eval",
+  "translation": "",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "rosa",
+  "accept": [],
+  "distractors": [
+   "verde",
+   "negro",
+   "blanco"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-col-verde",
+  "theme": "vocabulario",
+  "notions": [
+   "colores"
+  ],
+  "level": 1,
+  "prompt": "Traduis la couleur : vert",
+  "explanation": "vert = verde.",
+  "source": "nina",
+  "translation": "",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "verde",
+  "accept": [],
+  "distractors": [
+   "negro",
+   "blanco",
+   "marrón"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-col-negro",
+  "theme": "vocabulario",
+  "notions": [
+   "colores"
+  ],
+  "level": 1,
+  "prompt": "Traduis la couleur : noir",
+  "explanation": "noir = negro.",
+  "source": "nina",
+  "translation": "",
+  "promptLang": "fr",
+  "type": "qcm",
+  "answer": "negro",
+  "accept": [],
+  "distractors": [
+   "blanco",
+   "marrón",
+   "gris"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-aso-colores",
+  "theme": "vocabulario",
+  "notions": [
+   "colores"
+  ],
+  "level": 1,
+  "prompt": "Relie chaque couleur à son image.",
+  "explanation": "verde = vert · amarillo = jaune · rojo = rouge · azul = bleu · naranja = orange",
+  "source": "nina",
+  "translation": "",
+  "label": "Associe chaque mot à son image",
+  "promptLang": "fr",
+  "type": "association",
+  "pairs": [
+   [
+    "verde",
+    "🟩"
+   ],
+   [
+    "amarillo",
+    "🟨"
+   ],
+   [
+    "rojo",
+    "🟥"
+   ],
+   [
+    "azul",
+    "🟦"
+   ],
+   [
+    "naranja",
+    "🟧"
+   ]
+  ]
+ },
+ {
+  "id": "pre-marron",
+  "theme": "vocabulario",
+  "notions": [
+   "colores"
+  ],
+  "level": 1,
+  "prompt": "marrón",
+  "explanation": "marrón = marron.",
+  "source": "nina",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "marron",
+  "accept": [],
+  "distractors": [
+   "rouge",
+   "gris",
+   "orange"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-eco-violeta",
+  "theme": "vocabulario",
+  "notions": [
+   "colores"
+  ],
+  "level": 2,
+  "prompt": "Écoute et choisis la couleur que tu entends.",
+  "explanation": "Tu as entendu « violeta » = violet.",
+  "source": "nina",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "violeta",
+  "accept": [],
+  "distractors": [
+   "verde",
+   "negro",
+   "blanco"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-vf-negro",
+  "theme": "vocabulario",
+  "notions": [
+   "colores"
+  ],
+  "level": 1,
+  "prompt": "« Negro » = noir.",
+  "explanation": "Verdadero : negro = noir.",
+  "source": "nina",
+  "translation": "",
+  "label": "¿Verdadero o falso?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "pre-nina-lunes",
+  "theme": "comprension",
+  "notions": [
+   "nina",
+   "colores"
+  ],
+  "level": 2,
+  "prompt": "Para Nina, el lunes es ___.",
+  "explanation": "Dans « La semana según Nina », le lunes est negro.",
+  "source": "nina",
+  "translation": "Pour Nina, le lundi est…",
+  "type": "qcm",
+  "answer": "negro",
+  "accept": [],
+  "distractors": [
+   "azul",
+   "verde",
+   "rosa"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-nina-martes",
+  "theme": "comprension",
+  "notions": [
+   "nina",
+   "colores"
+  ],
+  "level": 2,
+  "prompt": "Para Nina, el martes es ___.",
+  "explanation": "Dans « La semana según Nina », le martes est azul.",
+  "source": "nina",
+  "translation": "Pour Nina, le mardi est…",
+  "type": "qcm",
+  "answer": "azul",
+  "accept": [],
+  "distractors": [
+   "negro",
+   "verde",
+   "rosa"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-nina-miercoles",
+  "theme": "comprension",
+  "notions": [
+   "nina",
+   "colores"
+  ],
+  "level": 2,
+  "prompt": "Para Nina, el miércoles es ___.",
+  "explanation": "Dans « La semana según Nina », le miércoles est verde.",
+  "source": "nina",
+  "translation": "Pour Nina, le mercredi est…",
+  "type": "qcm",
+  "answer": "verde",
+  "accept": [],
+  "distractors": [
+   "negro",
+   "azul",
+   "rosa"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-nina-jueves",
+  "theme": "comprension",
+  "notions": [
+   "nina",
+   "colores"
+  ],
+  "level": 2,
+  "prompt": "Para Nina, el jueves es ___.",
+  "explanation": "Dans « La semana según Nina », le jueves est rosa.",
+  "source": "nina",
+  "translation": "Pour Nina, le jeudi est…",
+  "type": "qcm",
+  "answer": "rosa",
+  "accept": [],
+  "distractors": [
+   "negro",
+   "azul",
+   "verde"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-nina-viernes",
+  "theme": "comprension",
+  "notions": [
+   "nina",
+   "colores"
+  ],
+  "level": 2,
+  "prompt": "Para Nina, el viernes es ___.",
+  "explanation": "Dans « La semana según Nina », le viernes est amarillo.",
+  "source": "nina",
+  "translation": "Pour Nina, le vendredi est…",
+  "type": "qcm",
+  "answer": "amarillo",
+  "accept": [],
+  "distractors": [
+   "negro",
+   "azul",
+   "verde"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-nina-domingo",
+  "theme": "comprension",
+  "notions": [
+   "nina",
+   "colores"
+  ],
+  "level": 2,
+  "prompt": "Para Nina, el domingo es ___.",
+  "explanation": "Dans « La semana según Nina », le domingo est marrón.",
+  "source": "nina",
+  "translation": "Pour Nina, le dimanche est…",
+  "type": "qcm",
+  "answer": "marrón",
+  "accept": [],
+  "distractors": [
+   "negro",
+   "azul",
+   "verde"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-nina-sabado",
+  "theme": "comprension",
+  "notions": [
+   "nina"
+  ],
+  "level": 1,
+  "prompt": "Para Nina, el sábado tiene todos los colores.",
+  "explanation": "Verdadero : le samedi, la bulle de Nina a toutes les couleurs.",
+  "source": "nina",
+  "translation": "Pour Nina, le samedi a toutes les couleurs.",
+  "label": "¿Verdadero o falso?",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "pre-emo-contento",
+  "theme": "vocabulario",
+  "notions": [
+   "emociones"
+  ],
+  "level": 1,
+  "prompt": "😊 Estoy…",
+  "explanation": "😊 = contento (content).",
+  "source": "eval",
+  "translation": "Je suis content.",
+  "type": "qcm",
+  "answer": "contento",
+  "accept": [
+   "feliz"
+  ],
+  "distractors": [
+   "triste",
+   "enfadado",
+   "asustado"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-emo-triste",
+  "theme": "vocabulario",
+  "notions": [
+   "emociones"
+  ],
+  "level": 1,
+  "prompt": "😢 Estoy…",
+  "explanation": "😢 = triste (triste).",
+  "source": "eval",
+  "translation": "Je suis triste.",
+  "type": "qcm",
+  "answer": "triste",
+  "accept": [],
+  "distractors": [
+   "enfadado",
+   "asustado",
+   "cansado"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-emo-enfadado",
+  "theme": "vocabulario",
+  "notions": [
+   "emociones"
+  ],
+  "level": 1,
+  "prompt": "😠 Estoy…",
+  "explanation": "😠 = enfadado (en colère).",
+  "source": "eval",
+  "translation": "Je suis en colère.",
+  "type": "qcm",
+  "answer": "enfadado",
+  "accept": [],
+  "distractors": [
+   "asustado",
+   "cansado",
+   "enamorado"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-emo-asustado",
+  "theme": "vocabulario",
+  "notions": [
+   "emociones"
+  ],
+  "level": 1,
+  "prompt": "😱 Estoy…",
+  "explanation": "😱 = asustado (effrayé).",
+  "source": "eval",
+  "translation": "Je suis effrayé.",
+  "type": "qcm",
+  "answer": "asustado",
+  "accept": [],
+  "distractors": [
+   "contento",
+   "triste",
+   "enfadado"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-emo-cansado",
+  "theme": "vocabulario",
+  "notions": [
+   "emociones"
+  ],
+  "level": 1,
+  "prompt": "😴 Estoy…",
+  "explanation": "😴 = cansado (fatigué).",
+  "source": "eval",
+  "translation": "Je suis fatigué.",
+  "type": "qcm",
+  "answer": "cansado",
+  "accept": [],
+  "distractors": [
+   "triste",
+   "enfadado",
+   "asustado"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-emo-enamorado",
+  "theme": "vocabulario",
+  "notions": [
+   "emociones"
+  ],
+  "level": 1,
+  "prompt": "😍 Estoy…",
+  "explanation": "😍 = enamorado (amoureux).",
+  "source": "eval",
+  "translation": "Je suis amoureux.",
+  "type": "qcm",
+  "answer": "enamorado",
+  "accept": [],
+  "distractors": [
+   "enfadado",
+   "asustado",
+   "cansado"
+  ],
+  "writable": true
+ },
+ {
+  "id": "pre-emo-enfadada",
+  "theme": "gramatica",
+  "notions": [
+   "emociones"
+  ],
+  "level": 2,
+  "prompt": "Nina ___ enfadada.",
+  "explanation": "Pour une émotion (un état du moment), on utilise estar : está enfadada.",
+  "source": "progresion",
+  "translation": "Nina est en colère.",
+  "type": "qcm",
+  "answer": "está",
+  "accept": [],
+  "distractors": [
+   "es",
+   "tiene",
+   "se llama"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-emo-fem",
+  "theme": "gramatica",
+  "notions": [
+   "emociones"
+  ],
+  "level": 2,
+  "prompt": "Sara está ___. 😊",
+  "explanation": "Sara est une fille : contenta (au féminin, -o devient -a).",
+  "source": "progresion",
+  "translation": "Sara est contente.",
+  "type": "qcm",
+  "answer": "contenta",
+  "accept": [],
+  "distractors": [
+   "contento",
+   "contentos",
+   "contentas"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-emo-vf-triste",
+  "theme": "vocabulario",
+  "notions": [
+   "emociones"
+  ],
+  "level": 1,
+  "prompt": "« Estoy triste » = je suis triste.",
+  "explanation": "Verdadero : estoy triste = je suis triste.",
+  "source": "eval",
+  "translation": "",
+  "label": "¿Verdadero o falso?",
+  "promptLang": "fr",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "pre-emo-eco",
+  "theme": "vocabulario",
+  "notions": [
+   "emociones"
+  ],
+  "level": 2,
+  "prompt": "Écoute et choisis ce que tu entends.",
+  "explanation": "Tu as entendu « Estoy cansado » : je suis fatigué.",
+  "source": "eval",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "Estoy cansado",
+  "accept": [],
+  "distractors": [
+   "Estoy contento",
+   "Estoy enfadado",
+   "Estoy asustado"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-por-0",
+  "theme": "vocabulario",
+  "notions": [
+   "portada"
+  ],
+  "level": 1,
+  "prompt": "una estrella ⭐",
+  "explanation": "una estrella = une étoile.",
+  "source": "portada",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "une étoile",
+  "accept": [],
+  "distractors": [
+   "la lune",
+   "un arc-en-ciel",
+   "un champignon"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-por-2",
+  "theme": "vocabulario",
+  "notions": [
+   "portada"
+  ],
+  "level": 1,
+  "prompt": "un arcoíris 🌈",
+  "explanation": "un arcoíris = un arc-en-ciel.",
+  "source": "portada",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "un arc-en-ciel",
+  "accept": [
+   "un arc en ciel"
+  ],
+  "distractors": [
+   "la lune",
+   "un champignon",
+   "le cœur"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-por-4",
+  "theme": "vocabulario",
+  "notions": [
+   "portada"
+  ],
+  "level": 1,
+  "prompt": "el corazón ❤️",
+  "explanation": "el corazón = le cœur.",
+  "source": "portada",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "le cœur",
+  "accept": [],
+  "distractors": [
+   "un arc-en-ciel",
+   "un champignon",
+   "une abeille"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-por-6",
+  "theme": "vocabulario",
+  "notions": [
+   "portada"
+  ],
+  "level": 1,
+  "prompt": "un gato 🐱",
+  "explanation": "un gato = un chat.",
+  "source": "portada",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "un chat",
+  "accept": [],
+  "distractors": [
+   "un champignon",
+   "le cœur",
+   "une abeille"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-por-8",
+  "theme": "vocabulario",
+  "notions": [
+   "portada"
+  ],
+  "level": 1,
+  "prompt": "un tigre 🐯",
+  "explanation": "un tigre = un tigre.",
+  "source": "portada",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "un tigre",
+  "accept": [],
+  "distractors": [
+   "le cœur",
+   "une abeille",
+   "un chat"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-por-10",
+  "theme": "vocabulario",
+  "notions": [
+   "portada"
+  ],
+  "level": 1,
+  "prompt": "un perro 🐶",
+  "explanation": "un perro = un chien.",
+  "source": "portada",
+  "translation": "",
+  "label": "Que veut dire… ?",
+  "answerLang": "fr",
+  "type": "qcm",
+  "answer": "un chien",
+  "accept": [],
+  "distractors": [
+   "une abeille",
+   "un chat",
+   "un escargot"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-por-aso",
+  "theme": "vocabulario",
+  "notions": [
+   "portada"
+  ],
+  "level": 1,
+  "prompt": "Relie chaque mot de la pochette à son image.",
+  "explanation": "gato = chat · caracol = escargot · cerdo = cochon · abeja = abeille · luna = lune",
+  "source": "portada",
+  "translation": "",
+  "label": "Associe chaque mot à son image",
+  "promptLang": "fr",
+  "type": "association",
+  "pairs": [
+   [
+    "un gato",
+    "🐱"
+   ],
+   [
+    "un caracol",
+    "🐌"
+   ],
+   [
+    "un cerdo",
+    "🐷"
+   ],
+   [
+    "una abeja",
+    "🐝"
+   ],
+   [
+    "la luna",
+    "🌙"
+   ]
+  ]
+ },
+ {
+  "id": "pre-por-perro",
+  "theme": "vocabulario",
+  "notions": [
+   "portada"
+  ],
+  "level": 1,
+  "prompt": "🐶 Es ___.",
+  "explanation": "🐶 = un perro (un chien). Totopo es un perro.",
+  "source": "portada",
+  "translation": "",
+  "type": "qcm",
+  "answer": "un perro",
+  "accept": [],
+  "distractors": [
+   "un gato",
+   "un cerdo",
+   "un tigre"
+  ],
+  "writable": false
+ },
+ {
+  "id": "pre-por-ecr-gato",
+  "theme": "vocabulario",
+  "notions": [
+   "portada"
+  ],
+  "level": 2,
+  "prompt": "Écris « un chat » en espagnol.",
+  "explanation": "un gato = un chat.",
+  "source": "portada",
+  "translation": "",
+  "label": "À l’écrit",
+  "promptLang": "fr",
+  "type": "ecrit",
+  "answer": "un gato",
+  "accept": [
+   "gato"
+  ],
+  "distractors": [
+   "un perro",
+   "un tigre",
+   "un cerdo"
+  ]
+ },
+ {
+  "id": "pre-por-karol",
+  "theme": "comprension",
+  "notions": [
+   "portada"
+  ],
+  "level": 2,
+  "prompt": "Karol G es una cantante colombiana.",
+  "explanation": "Verdadero : Karol G est une chanteuse colombienne ; sur la pochette de « Mañana será bonito », il y a un cœur aux couleurs du drapeau colombien.",
+  "source": "portada",
+  "translation": "Karol G est une chanteuse colombienne.",
+  "label": "¿Verdadero o falso?",
+  "type": "vrai-faux",
+  "answer": "verdadero"
+ },
+ {
+  "id": "pre-por-eco",
+  "theme": "vocabulario",
+  "notions": [
+   "portada"
+  ],
+  "level": 2,
+  "prompt": "Écoute et choisis ce que tu entends.",
+  "explanation": "Tu as entendu « un caracol » : un escargot.",
+  "source": "portada",
+  "translation": "",
+  "label": "Compréhension orale",
+  "promptLang": "fr",
+  "type": "ecoute",
+  "answer": "un caracol",
+  "accept": [],
+  "distractors": [
+   "un corazón",
+   "un cerdo",
+   "una abeja"
+  ],
+  "writable": false
+ }
+]

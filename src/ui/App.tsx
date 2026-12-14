@@ -28,7 +28,8 @@ function cargar() {
     const maps = Object.fromEntries(Object.entries(mapFiles).filter(([m]) => m.startsWith(`${dir}mapas/`)).map(([m, raw]) => [m.split('/').pop()!.slice(0, -4), JSON.parse(raw)]));
     return { dir, ...parseQuartier({ quartier: quartiers[f], questions: preguntas[`${dir}questions.json`], maps }) };
   });
-  return out.sort((a, b) => NIVELES.indexOf(a.data?.quartier.nivel ?? '') - NIVELES.indexOf(b.data?.quartier.nivel ?? ''));
+  const rango = (x: (typeof out)[number]) => NIVELES.indexOf(x.data?.quartier.nivel ?? '') * 100 + (x.data?.quartier.orden ?? 99);
+  return out.sort((a, b) => rango(a) - rango(b));
 }
 const NO_SCENES = { decors: [], objects: [] };
 const VOICES = ['es-ES', 'es-MX', 'es'];

@@ -26,6 +26,18 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 - ☐ **Images des associations** (🏊 🥖 📚 🌳 🏦 🛒 🍽️ 💇 🏫) : emoji choisis par moi.
 - ☐ **Nouveaux habitants** inventés : Hans le touriste, Carmen la taquillera, Rafaela la voisine (Córdoba), Lucas le jardinier (Granada), le Silencio.
 
+## 5e · Presentarse (El colegio)
+
+- ☐ **Le collège du jeu est inventé** : la cour, le jardin du concierge, la salle de musique, le portail. Aucun lieu réel.
+- ☐ **Les personnages sont inventés** : Sara (à l'entrée), la señora Ruiz (professeure d'espagnol), Hugo, Nina, Diego (les trois absents de l'appel), le señor Gómez (concierge), la señora Vega (professeure de musique), et les autres élèves Luis, Pablo, Inés, Nuria. Leurs âges, anniversaires et couleurs préférées sont de moi.
+- ☐ **Nina** est une élève du jeu qui reprend « La semana según Nina » (les couleurs des jours). Elle n'est pas dessinée comme la Nina du document.
+- ☐ **Les émotions** : ton évaluation ne donne que *enamorado*. J'ai mis *contento* (😊, j'accepte aussi *feliz*), *triste* (😢), *enfadado* (😠), *asustado* (😱), *cansado* (😴). Dis-moi les mots que tu as vus en classe. Le 6e visage de l'évaluation n'est pas dans le jeu.
+- ☐ **Karol G** : « una cantante colombiana » et la pochette « Mañana será bonito » (le cœur aux couleurs de la Colombie). J'écris *arcoíris* avec accent (orthographe de la RAE) ; la fiche écrit *arcoiris*, les deux sont acceptés à l'écrit.
+- ☐ **L'alphabet** : je suis la fiche « El abecedario » (27 lettres, Q = cu, W = uve doble). La fiche « Spanish » ajoute CH, LL et RR, qui ne sont plus des lettres depuis 2010 : je ne les mets pas dans les questions.
+- ☐ **Phrases de présentation** (« Me llamo… », « Tengo doce años », « Soy española », « ¿Qué tal? », « Mi color preferido es… », se llama / tiene) : tirées de ta progression, pas d'un document. Vérifie que *¿Qué tal?* a bien été vu.
+- ☐ **Nombre 31** (« treinta y uno ») : seulement dans l'évaluation, pas sur la fiche (qui s'arrête à 30).
+- ☐ **Pas encore dans le jeu** : le matériel scolaire et « comida hispana, ciudades, famosos » (dans la progression, absents des documents reçus) ; *hay* et *estar* hors émotions.
+
 ## 5e · La familia (El barrio de Lucía)
 
 - ☐ **Le quartier du jeu est celui de Lucía, à Valencia** (comme dans le texte), mais les lieux sont inventés : sa maison, celle des grands-parents, le collège, le restaurant, le parc, la plaza. Rien n'évoque un lieu réel de Valencia.

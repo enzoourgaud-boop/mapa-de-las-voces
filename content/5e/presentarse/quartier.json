@@ -1,0 +1,494 @@
+{
+  "id": "presentarse",
+  "nivel": "5e",
+  "orden": 1,
+  "nombre": "El colegio",
+  "secuencia": "Presentarse",
+  "intro": "Ouaf ! C'est le premier jour de classe au collège… mais le Silencio est passé avant toi et il a pris les voix des élèves et des professeurs ! Sans voix, personne ne peut se présenter. Va d'abord parler à Sara, près du portail. Si tu es bloqué, je t'aide contre un os 🦴.",
+  "themes": [
+    {
+      "id": "vocabulario",
+      "label": "Vocabulario",
+      "color": "#22d1c6",
+      "check": {
+        "ignoreArticles": true
+      }
+    },
+    {
+      "id": "gramatica",
+      "label": "Gramática",
+      "color": "#9b6cff"
+    },
+    {
+      "id": "comprension",
+      "label": "Comprensión",
+      "color": "#ff3d8b"
+    }
+  ],
+  "notions": [
+    {
+      "id": "presentarse",
+      "label": "Se présenter (me llamo, tengo… años, soy)"
+    },
+    {
+      "id": "consignas",
+      "label": "Les consignes de la classe (abrid, sentaos, no entiendo…)"
+    },
+    {
+      "id": "abecedario",
+      "label": "L’alphabet, épeler"
+    },
+    {
+      "id": "numeros",
+      "label": "Les nombres de 0 à 31"
+    },
+    {
+      "id": "fecha",
+      "label": "La date : jours, mois, saisons"
+    },
+    {
+      "id": "tiempo",
+      "label": "Le temps qu’il fait"
+    },
+    {
+      "id": "colores",
+      "label": "Les couleurs"
+    },
+    {
+      "id": "nina",
+      "label": "La semana según Nina (compréhension)"
+    },
+    {
+      "id": "emociones",
+      "label": "Les émotions (estoy contento, triste…)"
+    },
+    {
+      "id": "portada",
+      "label": "La pochette de Karol G (animaux, objets)"
+    }
+  ],
+  "sources": [
+    {
+      "id": "abecedario",
+      "title": "El abecedario (fiches)",
+      "file": "abecedario.pdf, abecedario2.pdf"
+    },
+    {
+      "id": "fechas",
+      "title": "Jours, mois, saisons, nombres et météo",
+      "file": "clima_días_fechas.pdf"
+    },
+    {
+      "id": "nina",
+      "title": "La semana según Nina et Los colores",
+      "file": "clima_días_fechas.pdf (page 2)"
+    },
+    {
+      "id": "portada",
+      "title": "La pochette de Karol G, « Mañana será bonito »",
+      "file": "cover_karol_g-1.pdf"
+    },
+    {
+      "id": "eval",
+      "title": "Évaluation de connaissances 5e",
+      "file": "eval_connaissances.pdf"
+    },
+    {
+      "id": "progresion",
+      "title": "Progression 2026-27, 5e séquences 0 et 1",
+      "file": "Progression_2026-27.docx"
+    }
+  ],
+  "mapas": [
+    {
+      "id": "colegio",
+      "nombre": "El colegio"
+    }
+  ],
+  "npcs": {
+    "sara": {
+      "nombre": "Sara",
+      "sprite": "sara",
+      "dialogo": [
+        {
+          "es": "¡Hola! ¿Qué tal? Me llamo Sara. Tengo doce años y soy española.",
+          "fr": "Salut ! Ça va ? Je m’appelle Sara. J’ai douze ans et je suis espagnole."
+        },
+        {
+          "es": "Pero… el Silencio me quita la voz. ¡Ayúdame!",
+          "fr": "Mais… le Silencio me prend ma voix. Aide-moi !"
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "presentarse"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! Hoy es el primer día de clase. La profesora de español está delante del colegio.",
+        "fr": "Merci ! Aujourd’hui, c’est le premier jour de classe. La professeure d’espagnol est devant le collège."
+      }
+    },
+    "profesora": {
+      "nombre": "La señora Ruiz, la profesora",
+      "sprite": "marta",
+      "dialogo": [
+        {
+          "es": "¡Buenos días! Soy la señora Ruiz, la profesora de español.",
+          "fr": "Bonjour ! Je suis Mme Ruiz, la professeure d’espagnol."
+        },
+        {
+          "es": "Mmm… ¿Qué dicen los alumnos? No entiendo nada: ¡el Silencio tiene mi voz!",
+          "fr": "Mmm… Que disent les élèves ? Je ne comprends rien : le Silencio a ma voix !"
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "consignas"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! Ahora paso lista… Hugo, Nina, Diego… ¡Faltan tres alumnos! El Silencio les ha quitado la voz y no dicen «¡presente!».",
+        "fr": "Merci ! Maintenant, je fais l’appel… Hugo, Nina, Diego… Il manque trois élèves ! Le Silencio leur a pris la voix et ils ne disent pas « présent ! »."
+      }
+    },
+    "hugo": {
+      "nombre": "Hugo",
+      "desconocido": "Un alumno",
+      "sprite": "hugo",
+      "dialogo": [
+        {
+          "es": "Me llamo Hugo: hache – u – ge – o. Tengo trece años y mi cumpleaños es el doce de marzo.",
+          "fr": "Je m’appelle Hugo : H – U – G – O. J’ai treize ans et mon anniversaire est le 12 mars."
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "abecedario"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! ¡Presente! Ahora sé deletrear mi nombre.",
+        "fr": "Merci ! Présent ! Maintenant, je sais épeler mon prénom."
+      }
+    },
+    "nina": {
+      "nombre": "Nina",
+      "desconocido": "Una alumna",
+      "sprite": "lucia",
+      "dialogo": [
+        {
+          "es": "Mi semana tiene colores: el lunes es negro, el martes es azul, el miércoles es verde, el jueves es rosa y el viernes es amarillo.",
+          "fr": "Ma semaine a des couleurs : le lundi est noir, le mardi est bleu, le mercredi est vert, le jeudi est rose et le vendredi est jaune."
+        },
+        {
+          "es": "¡Y el sábado tiene todos los colores!",
+          "fr": "Et le samedi a toutes les couleurs !"
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "colores",
+          "emociones"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! ¡Presente! Ahora estoy contenta.",
+        "fr": "Merci ! Présente ! Maintenant, je suis contente."
+      }
+    },
+    "diego": {
+      "nombre": "Diego",
+      "desconocido": "Un alumno",
+      "sprite": "diego",
+      "dialogo": [
+        {
+          "es": "Me llamo Diego. Tengo doce años y mi cumpleaños es el veintidós de marzo, ¡en primavera!",
+          "fr": "Je m’appelle Diego. J’ai douze ans et mon anniversaire est le 22 mars, au printemps !"
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "numeros",
+          "fecha"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! ¡Presente! El conserje te busca: está en el jardín.",
+        "fr": "Merci ! Présent ! Le concierge te cherche : il est dans le jardin."
+      }
+    },
+    "conserje": {
+      "nombre": "El señor Gómez, el conserje",
+      "sprite": "antonio",
+      "dialogo": [
+        {
+          "es": "Buenos días. Soy el conserje del colegio. Miro el cielo todos los días.",
+          "fr": "Bonjour. Je suis le concierge du collège. Je regarde le ciel tous les jours."
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "tiempo"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! Hoy es otoño y llueve un poco. La profesora necesita la fecha para la pizarra.",
+        "fr": "Merci ! Aujourd’hui, c’est l’automne et il pleut un peu. La professeure a besoin de la date pour le tableau."
+      }
+    },
+    "musica": {
+      "nombre": "La señora Vega, la profesora de música",
+      "sprite": "elena",
+      "dialogo": [
+        {
+          "es": "¡Hola! Soy la profesora de música. Me encanta Karol G, una cantante colombiana.",
+          "fr": "Salut ! Je suis la professeure de musique. J’adore Karol G, une chanteuse colombienne."
+        },
+        {
+          "es": "En la portada de su disco «Mañana será bonito» hay una luna, estrellas, un arcoíris, un gato, un tigre…",
+          "fr": "Sur la pochette de son album « Mañana será bonito », il y a une lune, des étoiles, un arc-en-ciel, un chat, un tigre…"
+        }
+      ],
+      "pregunta": {
+        "notions": [
+          "portada"
+        ]
+      },
+      "gracias": {
+        "es": "¡Gracias! Pero cuidado: el Silencio está en el patio. ¡Ve a verlo!",
+        "fr": "Merci ! Mais attention : le Silencio est dans la cour. Va le voir !"
+      }
+    },
+    "silencio-patio": {
+      "nombre": "El Silencio",
+      "sprite": "silencio",
+      "dialogo": [
+        {
+          "es": "Shhh… En clase no se habla.",
+          "fr": "Chut… En classe, on ne parle pas."
+        }
+      ]
+    },
+    "luis": {
+      "nombre": "Luis",
+      "sprite": "luis",
+      "dialogo": [
+        {
+          "es": "Hola, me llamo Luis: ele – u – i – ese. Tengo trece años y mi cumpleaños es el dos de marzo.",
+          "fr": "Salut, je m’appelle Luis : L – U – I – S. J’ai treize ans et mon anniversaire est le 2 mars."
+        }
+      ]
+    },
+    "pablo": {
+      "nombre": "Pablo",
+      "sprite": "pablo",
+      "dialogo": [
+        {
+          "es": "¡Hola! Me llamo Pablo: pe – a – be – ele – o. Tengo doce años y mi cumpleaños es el veintidós de mayo.",
+          "fr": "Salut ! Je m’appelle Pablo : P – A – B – L – O. J’ai douze ans et mon anniversaire est le 22 mai."
+        }
+      ]
+    },
+    "ines": {
+      "nombre": "Inés",
+      "sprite": "ines",
+      "dialogo": [
+        {
+          "es": "Hola, me llamo Inés. Hoy estoy triste, pero mi color preferido es el verde.",
+          "fr": "Salut, je m’appelle Inés. Aujourd’hui je suis triste, mais ma couleur préférée est le vert."
+        }
+      ]
+    },
+    "nuria": {
+      "nombre": "Nuria",
+      "sprite": "nuria",
+      "dialogo": [
+        {
+          "es": "¡Hola! Me llamo Nuria. Mi color preferido es el azul y hoy estoy muy contenta.",
+          "fr": "Salut ! Je m’appelle Nuria. Ma couleur préférée est le bleu et aujourd’hui je suis très contente."
+        }
+      ]
+    }
+  },
+  "misiones": [
+    {
+      "id": "llegada",
+      "titulo": "El primer día de clase",
+      "pasos": [
+        {
+          "tipo": "hablar",
+          "npc": "sara"
+        },
+        {
+          "tipo": "hablar",
+          "npc": "profesora"
+        }
+      ],
+      "premio": {
+        "huesos": 1
+      }
+    },
+    {
+      "id": "hugo",
+      "titulo": "Pasar lista: el primer alumno",
+      "tras": "llegada",
+      "pasos": [
+        {
+          "tipo": "encontrar",
+          "npc": "hugo",
+          "pista": {
+            "es": "Busca al primer alumno que falta. Su nombre se escribe: hache – u – ge – o. Está en el patio.",
+            "fr": "Cherche le premier élève qui manque. Son prénom s’écrit : H – U – G – O. Il est dans la cour."
+          },
+          "hallado": {
+            "es": "Mmm… ¡Sí, soy yo! Me llamo Hugo.",
+            "fr": "Mmm… Oui, c’est moi ! Je m’appelle Hugo."
+          }
+        },
+        {
+          "tipo": "hablar",
+          "npc": "hugo"
+        }
+      ],
+      "premio": {
+        "huesos": 1
+      }
+    },
+    {
+      "id": "nina",
+      "titulo": "Pasar lista: la alumna triste",
+      "tras": "hugo",
+      "pasos": [
+        {
+          "tipo": "encontrar",
+          "npc": "nina",
+          "pista": {
+            "es": "Ahora busca a la alumna que falta: hoy está triste y su color preferido es el azul. Está en el jardín.",
+            "fr": "Maintenant, cherche l’élève qui manque : aujourd’hui elle est triste et sa couleur préférée est le bleu. Elle est dans le jardin."
+          },
+          "hallado": {
+            "es": "Mmm… ¡Sí, soy yo! Me llamo Nina. Hoy es martes y, para mí, el martes es azul.",
+            "fr": "Mmm… Oui, c’est moi ! Je m’appelle Nina. Aujourd’hui c’est mardi et, pour moi, le mardi est bleu."
+          }
+        },
+        {
+          "tipo": "hablar",
+          "npc": "nina"
+        }
+      ],
+      "premio": {
+        "huesos": 1
+      }
+    },
+    {
+      "id": "diego",
+      "titulo": "Pasar lista: el cumpleaños",
+      "tras": "nina",
+      "pasos": [
+        {
+          "tipo": "encontrar",
+          "npc": "diego",
+          "pista": {
+            "es": "Ahora busca al último alumno que falta: tiene doce años y su cumpleaños es el veintidós de marzo.",
+            "fr": "Maintenant, cherche le dernier élève qui manque : il a douze ans et son anniversaire est le 22 mars."
+          },
+          "hallado": {
+            "es": "Mmm… ¡Sí, soy yo! Me llamo Diego.",
+            "fr": "Mmm… Oui, c’est moi ! Je m’appelle Diego."
+          }
+        },
+        {
+          "tipo": "hablar",
+          "npc": "diego"
+        }
+      ],
+      "premio": {
+        "huesos": 1
+      }
+    },
+    {
+      "id": "fecha",
+      "titulo": "La fecha en la pizarra",
+      "tras": "diego",
+      "pasos": [
+        {
+          "tipo": "hablar",
+          "npc": "conserje"
+        },
+        {
+          "tipo": "responder",
+          "npc": "profesora",
+          "texto": {
+            "es": "¡Ya están todos! Ahora escribo la fecha en la pizarra. Hoy es jueves, quince de octubre… ¿Me ayudas a escribirlo?",
+            "fr": "Tout le monde est là ! Maintenant, j’écris la date au tableau. Aujourd’hui, c’est jeudi 15 octobre… Tu m’aides à l’écrire ?"
+          },
+          "pregunta": "pre-ord-hoy-es",
+          "gracias": {
+            "es": "¡Muy bien! La profesora de música te busca: está delante de su clase.",
+            "fr": "Très bien ! La professeure de musique te cherche : elle est devant sa salle."
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 1
+      }
+    },
+    {
+      "id": "musica",
+      "titulo": "La clase de música",
+      "tras": "fecha",
+      "pasos": [
+        {
+          "tipo": "hablar",
+          "npc": "musica"
+        }
+      ],
+      "premio": {
+        "huesos": 1
+      }
+    },
+    {
+      "id": "patio",
+      "titulo": "El Silencio en el patio",
+      "tras": "musica",
+      "pasos": [
+        {
+          "tipo": "prueba",
+          "npc": "silencio-patio",
+          "texto": {
+            "es": "Shhh… ¿Nombres? ¿Colores? ¿Fechas? ¡En clase no se habla! El Silencio está en el patio.",
+            "fr": "Chut… Des prénoms ? Des couleurs ? Des dates ? En classe, on ne parle pas ! Le Silencio est dans la cour."
+          },
+          "notions": [
+            "presentarse",
+            "consignas",
+            "abecedario",
+            "numeros",
+            "fecha",
+            "tiempo",
+            "colores",
+            "emociones"
+          ],
+          "preguntas": 6,
+          "aciertos": 4,
+          "victoria": {
+            "es": "¡El Silencio se va! El colegio tiene voz otra vez.",
+            "fr": "Le Silencio s’en va ! Le collège a retrouvé sa voix."
+          }
+        },
+        {
+          "tipo": "volver",
+          "npc": "profesora",
+          "texto": {
+            "es": "¡Gracias! Ahora te toca a ti: preséntate a la clase. Di tu nombre, deletréalo, di tu edad y tu color preferido.",
+            "fr": "Merci ! Maintenant, à toi : présente-toi à la classe. Dis ton prénom, épelle-le, dis ton âge et ta couleur préférée."
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 3
+      }
+    }
+  ]
+}

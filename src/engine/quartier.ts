@@ -50,6 +50,8 @@ export const QuartierSchema = z
   .object({
     id,
     nivel: z.enum(['5e', '4e', '3e', '2de', '1re', 'Tle']),
+    /** Rang de la séquence dans l'année (ordre d'affichage dans le niveau). */
+    orden: z.number().int().min(1).optional(),
     nombre: z.string().min(1),
     secuencia: z.string().min(1),
     /** Message de Totopo à l'arrivée (en français : c'est l'interface). */

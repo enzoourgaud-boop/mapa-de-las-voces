@@ -4,6 +4,35 @@ Transcription des documents de cours. Les PDF eux-mêmes ne sont jamais publiés
 
 ---
 
+# 5e · Séquences 0 et 1 : En clase, Presentarse
+
+Notions de la progression 2026-27 (séquence 0, fusionnée avec la 1) : el humor, informaciones básicas, los colores, los números, el alfabeto, material escolar, pasar lista, la fecha (días, meses) ; 1re et 3e personne du singulier, ser / estar, llamarse, es, hay, tengo, soy ; culturel : comida hispana, ciudades y países, unos famosos. Tâche finale : présentation très rapide (nombre, apellido, contar las letras, 5 palabras que empiezan por mi inicial, mi color preferido, deletrear). Séquence 1 : présentation plus détaillée (edad, lugar, fechas, gustos, nacionalidad, el humor).
+
+## abecedario.pdf (« El abecedario », épeler et prononcer des mots espagnols)
+
+A (a) Alebrije · B (be) Bongó · C (ce) Carnaval · D (de) Dalia · E (e) Empanadas · F (efe) Flamenco · G (ge) Guitarra · H (hache) Helado · I (i) Iguana · J (jota) Jardín · K (ka) Kahlo · L (ele) Luchador · M (eme) Merengue · N (ene) Naranja · Ñ (eñe) España · O (o) Olivo · P (pe) Penélope · Q (cu) Quechua · R (erre) Río · S (ese) Sevilla · T (te) Tortilla · U (u) Uva · V (uve) Velázquez · W (uve doble) Web · X (equis) Taxi · Y (ye) Yogur · Z (zeta) Zorro.
+Escucha y escribe : 1. Escucha el abecedario y repítelo. 2. Elige una palabra del abecedario y escríbela como en el modelo : uva → u – uve – a. 3. Elige una palabra del español que ya conoces y escríbela deletreándola.
+
+## abecedario2.pdf (« Spanish »)
+
+Aa Bb Cc CHch Dd Ee Ff Gg Hh Ii Jj Kk Ll LLll Mm Nn Ññ Oo Pp Qq Rr RRrr Ss Tt Uu Vv Ww Xx Yy Zz.
+
+## clima_días_fechas.pdf
+
+Page 1 : lunes, martes, miércoles, jueves, viernes, sábado, domingo · enero … diciembre · primavera, verano, otoño, invierno · los números de 0 (cero) à 30 (treinta) · tableau « HOY ES / DÍA / MES / ESTACIÓN / TIEMPO ».
+Page 2 : « La semana según Nina » (dessins : la bulle de Nina pour chaque jour — domingo marron, lunes noire, martes bleue, miércoles verte, jueves rose, viernes jaune, sábado toutes les couleurs) et « Los colores » : blanco, amarillo, naranja, rosa, rojo, violeta, azul, verde, marrón, gris, negro.
+Page 3 (étiquettes météo à placer) : Está nublado · Hay viento · Hace sol · Hace calor · Graniza · Hay una tormenta · Está un poco nublado · Hace frío · Llueve.
+
+## cover_karol_g-1.pdf (pochette « Mañana será bonito »)
+
+Mots à placer : una estrella, la luna, un arcoiris, un hongo, el corazón, pirámides, una abeja, un gato, un caracol, un tigre, un cerdo, un perro.
+
+## eval_connaissances.pdf (« Evaluación de español », 5e)
+
+Jours et mois à compléter ; nombres (doce, veintidós → chiffres ; 31, 15 → lettres) ; « Aujourd’hui, nous sommes jeudi 15 octobre. C’est l’automne. Il pleut. » → HOY ES / DÍA / MES / ESTACIÓN / TIEMPO ; météo (Ex. 🥵 Hace calor ; ☀️ ☁️ 🌧️ ⛈️) ; couleurs (bleu, rouge, jaune, rose) ; émotions (Ex. 😍 enamorado ; 😊 😢 😠 😱 😴 et un 6e visage) ; consignes : ¡Cerrad los cuadernos! (E, exemple), ¡Abrid los libros!, ¡Sentaos!, ¿Puedes repetir?, No entiendo. — A. Je ne comprends pas. B. Asseyez-vous ! C. Ouvrez les livres ! D. Peux-tu répéter ? E. Fermez les cahiers !
+
+---
+
 # 5e · Séquence 2 : La familia
 
 Notions de la progression 2026-27 : caractère, physique, famille, nombres de 31 à 100, 3e personne du pluriel, ser / estar, comparaison. Tâche finale : arbre généalogique d'un personnage de la famille Madrigal, le présenter et le décrire, se comparer à un membre de la famille. Bilan : « séquence qui fonctionne bien ; l'hétérogénéité s'installe ».

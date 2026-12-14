@@ -13,3 +13,10 @@ export function familia() {
   if (!r.data) throw new Error(r.errors.join('\n'));
   return r.data;
 }
+
+/** 5e Presentarse, lu sur le disque. */
+export function presentarse() {
+  const r = readQuartier('5e', 'presentarse');
+  if (!r.data) throw new Error(r.errors.join('\n'));
+  return r.data;
+}

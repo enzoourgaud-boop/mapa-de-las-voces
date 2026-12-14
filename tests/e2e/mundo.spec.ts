@@ -239,3 +239,37 @@ test('animations réduites (réglage fréquent sur PC) : l’élève saute de ca
   expect((await position(page)).x).toBeGreaterThan(9);
   await expect(page.locator('.lienzo')).toHaveAttribute('data-pos', /^9,12,/);
 });
+
+test('5e Presentarse : le jour de la rentrée, faire l’appel en reconnaissant les absents', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.fill('#pseudo', 'Pre');
+  await page.getByRole('button', { name: 'Créer et jouer' }).click();
+  // les séquences de 5e dans l'ordre de l'année
+  await expect(page.locator('.btn.secuencia').first()).toContainText('Presentarse');
+  await page.getByRole('button', { name: /Presentarse/ }).click();
+  await page.getByRole('button', { name: '¡Vamos!' }).click();
+  await expect(page.locator('.lugar')).toContainText('El colegio');
+  await walkTo(page, 'sara');
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialogo-mundo .replica')).toContainText('Me llamo Sara');
+  await talkThrough(page);
+  await walkTo(page, 'profesora');
+  await page.keyboard.press('Space');
+  const said = await talkThrough(page);
+  expect(said.join(' ')).toContain('hache – u – ge – o');
+  await expect(page.locator('.voces')).toContainText('2/7');
+  // Luis épelle son prénom : ce n'est pas lui
+  await walkTo(page, 'luis');
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialogo-mundo .replica')).toContainText('ele – u – i – ese');
+  await page.locator('.dialogo-mundo .fila .btn:not(.sec)').click();
+  await expect(page.locator('.dialogo-mundo .totopo')).toContainText('pas la personne décrite');
+  await advance(page);
+  await walkTo(page, 'hugo');
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('dialog', { name: /Hugo/ }).locator('.replica')).toContainText('¡Sí, soy yo!');
+  await talkThrough(page);
+  await expect(page.locator('.voces')).toContainText('3/7');
+  expect(errors).toEqual([]);
+});

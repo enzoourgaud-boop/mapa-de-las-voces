@@ -330,8 +330,69 @@ def pueblo():
     return m
 
 
+def colegio():
+    """5e Presentarse : le collège le jour de la rentrée. Le bâtiment et sa porte, la cour (patio),
+    le jardin du concierge, la salle de musique, et le portail par lequel on arrive."""
+    m = Mapa(30, 22)
+    # en haut : le bâtiment principal (porte au milieu) et son panneau
+    m.casas(0, 6, 'WVWVWVWPWVWVWVWVW')
+    m.alto[3][13] = 'i'
+    for x in (1, 4, 25, 28):
+        m.alto[2][x] = 'n'
+    # la cour : grandes dalles, bancs, arbres aux coins, réverbères
+    m.rect('suelo', 6, 5, 18, 9, 'B')
+    for x, y in [(6, 5), (23, 5), (6, 13), (23, 13)]:
+        m.alto[y][x] = 'a'
+    m.row(9, 9, 'b.......b')
+    for x, y in [(10, 6), (20, 12)]:
+        m.farola(x, y)
+    m.alto[12][8] = 'q'
+    # à gauche : le jardin du concierge (herbe, fleurs, arbustes)
+    m.rect('suelo', 0, 12, 6, 7, 'g')
+    for x, y in [(0, 12), (2, 13), (4, 15), (1, 17), (5, 18)]:
+        m.suelo[y][x] = 'f'
+    m.alto[11][0] = m.alto[11][5] = 'u'
+    m.alto[14][0] = 'a'
+    m.alto[18][3] = 'b'
+    # à droite : la salle de musique
+    m.casas(7, 25, 'WVPVW')
+    m.alto[11][24] = 'i'
+    m.rect('suelo', 24, 15, 6, 4, 'g')
+    m.alto[17][28] = 'a'
+    m.alto[16][25] = 'b'
+    # en bas : la grille et le portail, la rue
+    m.row(19, 0, 'vvvvvvvvvvvvv....vvvvvvvvvvvvv')
+    m.rect('suelo', 0, 20, 30, 2, 'c')
+    for x in range(1, 30, 4):
+        m.suelo[21][x] = '-'
+    m.alto[20][11] = 'e'
+
+    m.obj('inicio', 'inicio', 14, 17)
+    m.obj('sara', 'npc', 17, 16)
+    m.obj('profesora', 'npc', 14, 4)
+    m.obj('silencio-patio', 'npc', 15, 9)
+    # dans la cour : le premier absent et ceux qu'on prend pour lui
+    m.obj('hugo', 'npc', 21, 7)
+    m.obj('luis', 'npc', 8, 7)
+    m.obj('pablo', 'npc', 18, 11)
+    # dans le jardin : l'élève triste et ses camarades
+    m.obj('nina', 'npc', 1, 15)
+    m.obj('ines', 'npc', 3, 12)
+    m.obj('nuria', 'npc', 4, 17)
+    m.obj('conserje', 'npc', 2, 18)
+    # devant la salle de musique
+    m.obj('musica', 'npc', 27, 11)
+    m.obj('diego', 'npc', 26, 17)
+    m.obj('El colegio', 'zona', 0, 3, 30, 2)
+    m.obj('El patio', 'zona', 6, 5, 18, 9)
+    m.obj('El jardín', 'zona', 0, 11, 6, 8)
+    m.obj('La clase de música', 'zona', 24, 10, 6, 9)
+    m.obj('La entrada', 'zona', 6, 14, 18, 6)
+    return m
+
+
 def main():
-    for nivel, sec, name, make in [('4e', 'sevilla', 'sevilla', sevilla), ('4e', 'sevilla', 'cordoba', cordoba), ('4e', 'sevilla', 'granada', granada), ('5e', 'familia', 'pueblo', pueblo)]:
+    for nivel, sec, name, make in [('4e', 'sevilla', 'sevilla', sevilla), ('4e', 'sevilla', 'cordoba', cordoba), ('4e', 'sevilla', 'granada', granada), ('5e', 'familia', 'pueblo', pueblo), ('5e', 'presentarse', 'colegio', colegio)]:
         OUT = CONTENT / nivel / sec / 'mapas'
         OUT.mkdir(parents=True, exist_ok=True)
         m = make()

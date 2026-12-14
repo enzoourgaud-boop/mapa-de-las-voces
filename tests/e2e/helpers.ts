@@ -1,14 +1,14 @@
 /** Outils des tests navigateur : marcher jusqu'à un habitant, répondre juste à la question affichée. */
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { Grid, type Dir, STEP } from '../../src/world/grid';
 
-const DIR = join(import.meta.dirname, '..', '..', 'content', '4e', 'sevilla');
-const FAM = join(import.meta.dirname, '..', '..', 'content', '5e', 'familia');
-const mapOf = (id: string) => JSON.parse(readFileSync(join(id === 'pueblo' ? FAM : DIR, 'mapas', `${id}.tmj`), 'utf8'));
+// tous les quartiers : content/<niveau>/<séquence>/
+const DIRS = globSync(join(import.meta.dirname, '..', '..', 'content', '*', '*', 'quartier.json')).map(f => join(f, '..'));
+const mapOf = (id: string) => JSON.parse(readFileSync(globSync(join(import.meta.dirname, '..', '..', 'content', '*', '*', 'mapas', `${id}.tmj`))[0], 'utf8'));
 export const bank: Record<string, { answer?: string; tokens?: string[]; type: string }> = Object.fromEntries(
-  [DIR, FAM].flatMap(d => JSON.parse(readFileSync(join(d, 'questions.json'), 'utf8')) as { id: string; answer?: string; type: string }[]).map(q => [q.id, q]),
+  DIRS.flatMap(d => JSON.parse(readFileSync(join(d, 'questions.json'), 'utf8')) as { id: string; answer?: string; type: string }[]).map(q => [q.id, q]),
 );
 const KEY: Record<Dir, string> = { abajo: 'ArrowDown', arriba: 'ArrowUp', izquierda: 'ArrowLeft', derecha: 'ArrowRight' };
 
