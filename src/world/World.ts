@@ -107,6 +107,18 @@ class Plaza extends Phaser.Scene {
     const map = this.add.tilemap('mapa');
     const tiles = map.addTilesetImage('teselas', 'teselas')!;
     map.createLayer('suelo', tiles);
+    // ombres portées : la silhouette de tout ce qui se dresse (arbres, maisons, réverbères), décalée et couleur nuit
+    const alto = map.getLayer('alto');
+    if (alto) {
+      const sombra = map.createBlankLayer('sombra', tiles, 3, 3);
+      // l'eau et le pont sont à plat : pas d'ombre
+      const plano = new Set(TESELAS.flatMap((n, i) => (n.startsWith('agua') || n === 'puente' ? [tiles.firstgid + i] : [])));
+      sombra?.putTilesAt(alto.data.map(r => r.map(t => (plano.has(t.index) ? -1 : t.index))), 0, 0).setAlpha(0.3);
+      sombra?.forEachTile(t => {
+        t.tint = 0x1a0f2b;
+        t.tintMode = Phaser.TintModes.FILL;
+      });
+    }
     map.createLayer('alto', tiles);
     this.grid = new Grid(this.opts.map);
     for (const id of this.opts.gone ?? []) this.grid.gone.add(id);
@@ -158,6 +170,18 @@ class Plaza extends Phaser.Scene {
     cam.centerOn(this.player.x, this.player.y); // déjà sur l'élève : pas de glissement depuis le coin de la carte
     cam.startFollow(this.player, true, 0.2, 0.2);
     if (!this.reduced()) cam.fadeIn(500, 26, 15, 43);
+    // poussière de lumière qui flotte dans l'air (rien avec les animations réduites)
+    if (!this.reduced()) {
+      const m = this.add.graphics();
+      m.fillStyle(0xfff1dc).fillRect(0, 0, 1, 1);
+      m.generateTexture('mota', 1, 1);
+      m.destroy();
+      this.add.particles(0, 0, 'mota', {
+        x: { min: 0, max: this.grid.w * T }, y: { min: 0, max: this.grid.h * T },
+        lifespan: 6000, frequency: 140, speedX: { min: -3, max: 3 }, speedY: { min: -5, max: -1 },
+        alpha: { values: [0, 0.7, 0], interpolation: 'catmull' }, blendMode: 'ADD',
+      }).setDepth(8);
+    }
     // le Silencio a volé les couleurs : elles reviennent avec les voix (filtre WebGL ; sans WebGL, le monde reste en couleurs)
     try {
       this.tint = (cam as unknown as { filters?: { internal: { addColorMatrix(): Tint } } }).filters?.internal.addColorMatrix();

@@ -11,6 +11,9 @@
 /* la carte à sa juste proportion (15 × 10 cases) : pas de bandes noires, pas de gros cadre, une ombre douce la détache */
 .lienzo { --hmax: calc(100vh - 200px); width: min(100%, var(--hmax) * 1.5); aspect-ratio: 3 / 2; margin: 0 auto; border-radius: 12px; overflow: hidden; background: var(--noche); box-shadow: 0 0 0 2px var(--noche-3), 0 12px 32px rgba(0, 0, 0, .45); }
 .lienzo canvas { image-rendering: pixelated; display: block; }
+/* bords de la vue à peine assombris : le regard reste au centre */
+.lienzo { position: relative; }
+.lienzo::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 36px rgba(26, 15, 43, .4); }
 
 /* croix tactile */
 .mando { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
