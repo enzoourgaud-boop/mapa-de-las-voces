@@ -6,6 +6,10 @@
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
+/** Bus de la musique (entre la musique et master) : on le baisse quand une voix lit l'espagnol, sans toucher au réglage. */
+let musBus: GainNode | null = null;
+/** Où jouent les notes en cours : le bus musique pendant un morceau, sinon master (bruitages). */
+let out: AudioNode | null = null;
 const state = { musica: true, efectos: true };
 let loop: ReturnType<typeof setInterval> | null = null;
 let playing: string | null = null;
@@ -17,6 +21,8 @@ function ac(): AudioContext | null {
     master = ctx.createGain();
     master.gain.value = 0.18;
     master.connect(ctx.destination);
+    musBus = ctx.createGain();
+    musBus.connect(master);
   }
   if (ctx.state === 'suspended') void ctx.resume();
   return ctx;
@@ -31,19 +37,21 @@ function note(freq: number, at: number, dur: number, type: OscillatorType = 'tri
   g.gain.setValueAtTime(0, at);
   g.gain.linearRampToValueAtTime(vol, at + 0.01);
   g.gain.exponentialRampToValueAtTime(0.001, at + dur);
-  o.connect(g).connect(master);
+  o.connect(g).connect(out ?? master);
   o.start(at);
   o.stop(at + dur + 0.02);
 }
 
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
 
-export type Efecto = 'hablar' | 'bien' | 'mal' | 'voz' | 'hallazgo' | 'viaje' | 'victoria';
+export type Efecto = 'hablar' | 'bien' | 'mal' | 'voz' | 'hallazgo' | 'viaje' | 'victoria' | 'choque';
 
 export function efecto(e: Efecto) {
   const c = ac();
   if (!c || !state.efectos) return;
   const t = c.currentTime;
+  // contre un mur : un « toc » sourd et bref, pas une note
+  if (e === 'choque') return note(hz(42 + Math.random() * 2), t, 0.07, 'triangle', 0.35); // un peu différent à chaque fois
   const seq: Record<Efecto, [number, number, number][]> = {
     hablar: [[76, 0, 0.06]],
     bien: [[72, 0, 0.1], [76, 0.08, 0.1], [79, 0.16, 0.2]],
@@ -51,6 +59,7 @@ export function efecto(e: Efecto) {
     voz: [[72, 0, 0.12], [76, 0.1, 0.12], [79, 0.2, 0.12], [84, 0.3, 0.4]],
     hallazgo: [[79, 0, 0.08], [84, 0.08, 0.25]],
     viaje: [[67, 0, 0.15], [71, 0.15, 0.15], [74, 0.3, 0.15], [79, 0.45, 0.4]],
+    choque: [],
     victoria: [[60, 0, 0.15], [64, 0.12, 0.15], [67, 0.24, 0.15], [72, 0.36, 0.5], [76, 0.36, 0.5]],
   };
   for (const [m, d, l] of seq[e]) note(hz(m), t + d, l, 'square', 0.25);
@@ -78,7 +87,7 @@ function guitarra(freq: number, at: number, vol = 0.3, dur = 0.9) {
   f.frequency.exponentialRampToValueAtTime(Math.max(200, freq * 1.5), at + 0.25);
   g.gain.setValueAtTime(vol, at);
   g.gain.exponentialRampToValueAtTime(0.001, at + dur);
-  o.connect(f).connect(g).connect(master);
+  o.connect(f).connect(g).connect(out ?? master);
   o.start(at);
   o.stop(at + dur + 0.02);
 }
@@ -92,7 +101,7 @@ function golpe(at: number, tipo: BiquadFilterType, freq: number, dur: number, vo
   f.frequency.value = freq;
   g.gain.setValueAtTime(vol, at);
   g.gain.exponentialRampToValueAtTime(0.001, at + dur);
-  s.connect(f).connect(g).connect(master);
+  s.connect(f).connect(g).connect(out ?? master);
   s.start(at, Math.random() * 0.5);
   s.stop(at + dur + 0.02);
 }
@@ -105,7 +114,7 @@ function bombo(at: number, vol = 0.7) {
   o.frequency.exponentialRampToValueAtTime(40, at + 0.12);
   g.gain.setValueAtTime(vol, at);
   g.gain.exponentialRampToValueAtTime(0.001, at + 0.18);
-  o.connect(g).connect(master);
+  o.connect(g).connect(out ?? master);
   o.start(at);
   o.stop(at + 0.2);
 }
@@ -119,7 +128,7 @@ function tenue(freq: number, at: number, dur: number, type: OscillatorType, vol:
   g.gain.setValueAtTime(vol, at);
   g.gain.setValueAtTime(vol, at + dur * 0.85);
   g.gain.linearRampToValueAtTime(0, at + dur);
-  o.connect(g).connect(master);
+  o.connect(g).connect(out ?? master);
   o.start(at);
   o.stop(at + dur + 0.02);
 }
@@ -228,7 +237,9 @@ export function musica(id: string | null) {
     if (c.state !== 'running') return;
     if (t < c.currentTime) t = c.currentTime + 0.05;
     while (t < c.currentTime + 0.3) {
+      out = musBus;
       song.toca(i % song.largo, t);
+      out = null;
       i++;
       t += song.paso;
     }
@@ -242,4 +253,13 @@ export function setSonido(s: { musica: boolean; efectos: boolean }) {
   state.musica = s.musica;
   state.efectos = s.efectos;
   if (before !== s.musica) musica(playing);
+}
+
+/** Une voix lit une phrase espagnole : la musique descend (vite), puis remonte (doucement) pour bien entendre. */
+export function bajarMusica(on: boolean) {
+  if (!ctx || !musBus) return;
+  const g = musBus.gain, t = ctx.currentTime;
+  g.cancelScheduledValues(t);
+  g.setValueAtTime(g.value, t);
+  g.linearRampToValueAtTime(on ? 0.25 : 1, t + (on ? 0.15 : 0.5));
 }

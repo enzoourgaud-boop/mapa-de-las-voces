@@ -62,6 +62,8 @@ export interface WorldOptions {
   /** Position de l'élève, à chaque pas (sert aussi aux tests). */
 
   onMove?(x: number, y: number, dir: Dir): void;
+  /** L'élève bute contre un mur ou un habitant (petit bruit). */
+  onBump?(): void;
 }
 
 class Plaza extends Phaser.Scene {
@@ -83,6 +85,8 @@ class Plaza extends Phaser.Scene {
   private tint?: Tint;
   /** Demandes reçues avant que la scène soit prête (l'interface peut parler au monde avant son premier affichage). */
   private early: { marks?: string[]; color?: number } = {};
+  /** Dernier « toc » contre un mur : un seul par appui, même si la touche reste tenue. */
+  private bumpAt = -1e9;
 
   constructor(private opts: WorldOptions, readonly controls: Controls) {
     super('plaza');
@@ -172,7 +176,8 @@ class Plaza extends Phaser.Scene {
     });
 
     // clavier : on écoute la page nous-mêmes, pour ne jamais gêner la saisie dans les champs de réponse
-    const typing = (e: KeyboardEvent) => e.target instanceof HTMLElement && !!e.target.closest('input, textarea, select, button, [contenteditable]');
+    // les flèches marchent même si un bouton a le focus (après un clic sur « Parler ») ; Espace et Entrée restent au bouton
+    const typing = (e: KeyboardEvent) => e.target instanceof HTMLElement && !!e.target.closest(e.code in KEYS ? 'input, textarea, select, [contenteditable]' : 'input, textarea, select, button, [contenteditable]');
     const down = (e: KeyboardEvent) => {
       if (this.opts.paused() || typing(e) || e.repeat && !(e.code in KEYS)) return;
       if (e.code in KEYS) {
@@ -227,6 +232,9 @@ class Plaza extends Phaser.Scene {
   celebrate(id: string) {
     const c = this.grid?.npcs.get(id);
     if (!c || this.reduced()) return;
+    // l'habitant saute de joie
+    const npc = this.items.get(id);
+    if (npc) this.tweens.add({ targets: npc, y: c.y * T + T / 2 - 4, duration: 140, ease: 'Quad.easeOut', yoyo: true, repeat: 2, onComplete: () => npc.setY(c.y * T + T / 2) });
     for (let k = 0; k < 6; k++) {
       const n = this.add.text(c.x * T + T / 2, c.y * T, '♪', { fontFamily: 'sans-serif', fontSize: '10px', color: ['#ffd23f', '#ff3d8b', '#22d1c6'][k % 3] }).setOrigin(0.5).setDepth(7);
       this.tweens.add({ targets: n, x: n.x + (k - 2.5) * 6, y: n.y - 18 - (k % 2) * 6, alpha: 0, duration: 1100, delay: k * 90, onComplete: () => n.destroy() });
@@ -254,8 +262,13 @@ class Plaza extends Phaser.Scene {
     this.bangs.get(id)?.destroy();
     this.bangs.delete(id);
     this.grid.gone.add(id);
-    this.items.get(id)?.destroy();
+    const it = this.items.get(id);
     this.items.delete(id);
+    if (!it) return;
+    if (this.reduced()) return void it.destroy();
+    // ramassé ou parti : il monte un peu et s'efface au lieu de disparaître d'un coup
+    this.tweens.killTweensOf(it);
+    this.tweens.add({ targets: it, y: it.y - 6, scale: 1.3, alpha: 0, duration: 280, ease: 'Back.easeIn', onComplete: () => it.destroy() });
   }
 
   update() {
@@ -285,9 +298,17 @@ class Plaza extends Phaser.Scene {
     const nx = this.pos.x + dx, ny = this.pos.y + dy;
     if (!this.grid.free(nx, ny)) {
       this.route = [];
-      // mur ou habitant : on se tourne seulement
+      // mur ou habitant : on se tourne, et un petit « toc » dit qu'on ne passe pas
       this.player.setFrame(SHEET_ROW.jugador * 8 + DIRS.indexOf(d) * 2);
       this.opts.onMove?.(this.pos.x, this.pos.y, d);
+      if (this.time.now - this.bumpAt > 350) {
+        this.bumpAt = this.time.now;
+        this.opts.onBump?.();
+        if (!this.reduced()) {
+          const bx = this.pos.x * T + T / 2, by = this.pos.y * T + T / 2;
+          this.tweens.add({ targets: this.player, x: bx + dx * 2, y: by + dy * 2, duration: 60, yoyo: true, onComplete: () => this.player.setPosition(bx, by) });
+        }
+      }
       return;
     }
     // Totopo prend la place que l'élève quitte
@@ -295,6 +316,7 @@ class Plaza extends Phaser.Scene {
     this.dogPos = { ...this.pos };
     this.pos = { x: nx, y: ny };
     this.moving = true;
+    this.tweens.killTweensOf(this.player); // un « toc » encore en cours ne doit pas ramener l'élève en arrière
     this.player.play(`jugador-${d}`, true);
     this.dog.play(`totopo-${dogDir}`, true);
     const dur = PASO;

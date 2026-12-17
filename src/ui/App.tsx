@@ -11,7 +11,7 @@ import { isChoice } from '../engine/questions';
 import { type Linea, type Loaded, objetoIds, parseQuartier } from '../engine/quartier';
 import { Rng } from '../engine/rng';
 import { Grid, type Dir } from '../world/grid';
-import { type Controls, startWorld, type WorldApi } from '../world/World';
+import type { Controls, WorldApi } from '../world/World';
 import { QuizView } from './Answer';
 import { Escena, type Lucha } from './Combate';
 import { Profesor } from './Profesor';
@@ -257,24 +257,35 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
 
   // une carte = un monde Phaser ; changer de ville relance le monde sur la nouvelle carte
   useEffect(() => {
-    const w = startWorld({
-      parent: worldRef.current!,
-      quartier,
-      map: data.maps[mapa],
-      start: prog.s.pos,
-      gone: prog.s.cogidos,
-      paused: () => busy.current,
-      onTalk: what => onTalk.current(what),
-      onMove: (x, y, d) => {
-        setPos(`${x},${y},${d}`);
-        prog.s.pos = { x, y };
-        store.set(key, prog.s);
-        onStep.current(x, y);
-      },
+    // Phaser (le gros du jeu) n'arrive qu'ici : l'accueil et le choix du profil s'affichent sans l'attendre
+    let w: WorldApi | null = null, fini = false;
+    setPos(''); // la position de l'ancienne carte ne vaut plus rien tant que le nouveau monde n'est pas prêt
+    void import('../world/World').then(({ startWorld }) => {
+      if (fini) return;
+      w = startWorld({
+        parent: worldRef.current!,
+        quartier,
+        map: data.maps[mapa],
+        start: prog.s.pos,
+        gone: prog.s.cogidos,
+        paused: () => busy.current,
+        onTalk: what => onTalk.current(what),
+        onBump: () => efecto('choque'),
+        onMove: (x, y, d) => {
+          setPos(`${x},${y},${d}`);
+          prog.s.pos = { x, y };
+          store.set(key, prog.s);
+          onStep.current(x, y);
+        },
+      });
+      world.current = w;
     });
-    world.current = w;
     musica(mapa);
-    return () => w.destroy();
+    return () => {
+      fini = true;
+      w?.destroy();
+      world.current = null;
+    };
   }, [mapa]);
   useEffect(() => {
     document.documentElement.classList.toggle('dys', opts.dys);

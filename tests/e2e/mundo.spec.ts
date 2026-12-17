@@ -287,6 +287,9 @@ test('un monde continu : le chemin du quartier suivant s’ouvre quand tout est 
   await expect(page.locator('.lugar')).toContainText('El colegio');
   await expect(page.locator('.lienzo')).toHaveAttribute('data-pos', /^28,20,/);
   // et l'on revient dans le quartier de Lucía, à l'entrée du chemin du collège
+  // (première vraie visite du collège : Totopo le présente d'abord)
+  const vamos = page.getByRole('button', { name: '¡Vamos!' });
+  if (await vamos.isVisible()) await vamos.click();
   await walkTo(page, 'familia');
   await expect(page.locator('.lugar')).toContainText('Valencia');
   await expect(page.locator('.lienzo')).toHaveAttribute('data-pos', /^1,10,/);
@@ -311,4 +314,18 @@ test('le collège terminé, le chemin mène au quartier de Lucía, où Totopo ac
   await expect(page.getByRole('dialog', { name: 'Totopo' })).toContainText('quartier de Lucía');
   await page.getByRole('button', { name: '¡Vamos!' }).click();
   await expect(page.locator('.lienzo')).toHaveAttribute('data-pos', /^1,10,/);
+});
+
+test('au PC, après un clic sur « Parler » ou « Misiones », les flèches font toujours marcher', async ({ page }) => {
+  await start(page, 'Clic', 'presentarse');
+  const a = await position(page);
+  await page.getByRole('button', { name: /Parler/ }).click();
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(async () => (await position(page)).x).toBe(a.x - 1);
+  await page.getByRole('button', { name: /Misiones/ }).click();
+  await page.getByRole('button', { name: 'Fermer' }).click();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(async () => (await position(page)).x).toBe(a.x);
 });

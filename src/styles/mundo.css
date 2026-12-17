@@ -146,3 +146,26 @@ html.reduit .cb-bandas { display: none; }
 .btn.secuencia { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; text-align: left; padding: 12px 18px; }
 .btn.secuencia small { grid-row: span 2; align-self: center; background: var(--noche); color: var(--cempa); border-radius: 8px; padding: 4px 8px; font-size: .95rem; }
 .btn.secuencia span { font-weight: 400; font-size: .95rem; }
+
+/* téléphone en paysage : la hauteur manque ; la croix et « Parler » vont sur les bandes sombres à côté de la carte */
+@media (orientation: landscape) and (max-height: 540px) and (pointer: coarse) {
+  .mundo { padding-top: 4px; gap: 4px; }
+  .barra { min-height: 0; }
+  .lienzo { max-height: calc(100dvh - 96px); }
+  .mando { position: fixed; z-index: 30; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+  .mando > * { pointer-events: auto; }
+  .zona { text-align: center; margin: 0; }
+}
+/* écran bas (téléphone en paysage) : la scène du duel rétrécit pour que les réponses restent visibles */
+@media (orientation: landscape) and (max-height: 540px) {
+  .cb-escena { --s: 3; height: 26vh; }
+  /* chaque fiche à côté de son personnage, sur la même ligne */
+  .cb-ficha-pv { min-width: 0; padding: 2px 8px; font-size: .78rem; }
+  .cb-ficha-pv.cb-ene { left: auto; right: calc(6% + 48px * var(--s) + 8px); top: 8%; }
+  .cb-ficha-pv.cb-yo { right: auto; left: calc(4% + 48px * var(--s) + 8px); bottom: 8%; }
+  .cb-tubo { width: 60px; }
+  .panel.combate { gap: 6px; padding: 10px 14px; }
+  .panel .ops { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .panel .op { padding: 10px; }
+  .panel .enun { font-size: 1.3rem; }
+}

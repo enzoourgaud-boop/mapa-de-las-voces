@@ -6,6 +6,8 @@
  * Si aucune voix espagnole n'existe, l'interface passe en « lecture flash ».
  */
 
+import { bajarMusica } from './sonido';
+
 let cachedVoices: SpeechSynthesisVoice[] = [];
 let loaded = false;
 const waiters: (() => void)[] = [];
@@ -69,7 +71,10 @@ export function speak(text: string, prefs: string[], rate = 0.9, onFail?: () => 
     u.voice = v;
     u.lang = v.lang;
     u.rate = rate;
+    u.onstart = () => bajarMusica(true);
+    u.onend = () => bajarMusica(false);
     u.onerror = e => {
+      bajarMusica(false);
       if (e.error !== 'canceled' && e.error !== 'interrupted') onFail?.();
     };
     // Chrome perd parfois une phrase lancée juste après cancel()
@@ -83,6 +88,7 @@ export function speak(text: string, prefs: string[], rate = 0.9, onFail?: () => 
 export function stopSpeaking() {
   try {
     synth()?.cancel();
+    bajarMusica(false);
   } catch {
     /* rien */
   }
