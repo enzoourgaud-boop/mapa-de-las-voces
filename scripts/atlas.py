@@ -78,6 +78,24 @@ def reloj(pared, dibujo):
     return out
 
 
+def calmar(tiles, base, familia, k=0.55, umbral=70):
+    """Sols plus calmes (DA épurée) : la texture de chaque sol se rapproche de la couleur moyenne de sa famille,
+    pour que personnages et objets ressortent. Les pixels très différents (marquages, fleurs) restent nets ;
+    toute la famille vise la même couleur, donc pas de raccord visible entre ses tuiles."""
+    b = tiles[base]
+    px = [p for p in (b.getpixel((x, y)) for y in range(b.height) for x in range(b.width)) if p[3]]
+    ref = tuple(sum(p[i] for p in px) / len(px) for i in range(3))
+    for n in familia:
+        im = tiles[n].copy()
+        d = im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                r, g, b, a = d[x, y]
+                if a and abs(r - ref[0]) + abs(g - ref[1]) + abs(b - ref[2]) < umbral:
+                    d[x, y] = tuple(round(c + (m - c) * k) for c, m in zip((r, g, b), ref)) + (a,)
+        tiles[n] = im
+
+
 def main(town_dir, urban_dir):
     town, urban = load(town_dir), load(urban_dir)
     tt = lambda c, r, fn=None: recolor(cell(town, c, r), fn) if fn else cell(town, c, r)
@@ -110,6 +128,10 @@ def main(town_dir, urban_dir):
         'puente': mine('puente'), 'reloj': reloj(tt(5, 6, blanqueo), mine('reloj')), 'arco': mine('arco'), 'cesta': mine('cesta'), 'plano': mine('plano'),
     }
     OUT.mkdir(parents=True, exist_ok=True)
+    # sols calmes, par familles qui se touchent sur les cartes
+    for base, fam in [('cesped', ['cesped', 'cesped2', 'flores']), ('calle', ['calle', 'raya-h', 'raya-v', 'cebra']),
+                      ('baldosa', ['baldosa']), ('adoquin', ['adoquin']), ('camino', ['camino'])]:
+        calmar(tiles, base, fam)
     sheet = Image.new('RGBA', (T * len(tiles), T), (0, 0, 0, 0))
     for i, im in enumerate(tiles.values()):
         sheet.paste(im, (i * T, 0))

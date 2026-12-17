@@ -82,6 +82,10 @@ class Plaza extends Phaser.Scene {
   private routeTalk = false;
   private target?: Phaser.GameObjects.Rectangle;
   private bangs = new Map<string, Phaser.GameObjects.Image>();
+  /** Au bord de l'écran : « ! » et flèche vers un habitant qui attend hors de la vue. */
+  /** Ombre douce sous chaque personnage : il pose sur le sol (DA épurée). */
+  private sombras = new Map<Phaser.GameObjects.GameObject, Phaser.GameObjects.Image>();
+  private pistas = new Map<string, [Phaser.GameObjects.Image, Phaser.GameObjects.Image]>();
   private tint?: Tint;
   /** Demandes reçues avant que la scène soit prête (l'interface peut parler au monde avant son premier affichage). */
   private early: { marks?: string[]; color?: number } = {};
@@ -117,16 +121,24 @@ class Plaza extends Phaser.Scene {
         this.anims.create({ key: `${who}-${d}`, frames: this.anims.generateFrameNumbers('personajes', { frames: [f, f + 1] }), frameRate: 6, repeat: -1 });
       });
     }
+    const sh = this.add.graphics();
+    sh.fillStyle(0x1a0f2b, 0.28).fillEllipse(6, 2.5, 12, 5);
+    sh.generateTexture('sombra', 12, 5);
+    sh.destroy();
+    const sombra = (o: Phaser.GameObjects.Sprite) => {
+      this.sombras.set(o, this.add.image(o.x, o.y + 7, 'sombra').setDepth(0.5));
+      return o.setDepth(1);
+    };
     const at = (x: number, y: number) => [x * T + T / 2, y * T + T / 2] as const;
     for (const [id, c] of this.grid.npcs) {
       if (this.grid.gone.has(id)) continue;
       const sprite = this.opts.quartier.npcs[id]?.sprite ?? 'florista';
-      this.items.set(id, this.add.sprite(...at(c.x, c.y), 'personajes', SHEET_ROW[sprite] * 8).play(`${sprite}-abajo`));
+      this.items.set(id, sombra(this.add.sprite(...at(c.x, c.y), 'personajes', SHEET_ROW[sprite] * 8).play(`${sprite}-abajo`)));
     }
     this.pos = this.opts.start && this.grid.free(this.opts.start.x, this.opts.start.y) ? { ...this.opts.start } : { ...this.grid.start };
     this.dogPos = { x: this.pos.x, y: Math.min(this.grid.h - 1, this.pos.y + 1) };
-    this.dog = this.add.sprite(...at(this.dogPos.x, this.dogPos.y), 'personajes', SHEET_ROW.totopo * 8 + 6);
-    this.player = this.add.sprite(...at(this.pos.x, this.pos.y), 'personajes', SHEET_ROW.jugador * 8 + 6);
+    this.dog = sombra(this.add.sprite(...at(this.dogPos.x, this.dogPos.y), 'personajes', SHEET_ROW.totopo * 8 + 6));
+    this.player = sombra(this.add.sprite(...at(this.pos.x, this.pos.y), 'personajes', SHEET_ROW.jugador * 8 + 6));
     // le haut des réverbères passe au-dessus des personnages
     map.createLayer('techo', tiles)?.setDepth(10);
     // au bout de chaque chemin vers un autre quartier : une flèche qui bouge vers le bord (le nom du lieu s'affiche sous la carte)
@@ -143,6 +155,7 @@ class Plaza extends Phaser.Scene {
 
     const cam = this.cameras.main;
     cam.setBounds(0, 0, this.grid.w * T, this.grid.h * T);
+    cam.centerOn(this.player.x, this.player.y); // déjà sur l'élève : pas de glissement depuis le coin de la carte
     cam.startFollow(this.player, true, 0.2, 0.2);
     if (!this.reduced()) cam.fadeIn(500, 26, 15, 43);
     // le Silencio a volé les couleurs : elles reviennent avec les voix (filtre WebGL ; sans WebGL, le monde reste en couleurs)
@@ -219,7 +232,7 @@ class Plaza extends Phaser.Scene {
 
   marks(ids: string[]) {
     if (!this.grid) return void (this.early.marks = ids);
-    for (const [id, b] of this.bangs) if (!ids.includes(id)) (b.destroy(), this.bangs.delete(id));
+    for (const [id, b] of this.bangs) if (!ids.includes(id)) (b.destroy(), this.bangs.delete(id), this.quitaPista(id));
     for (const id of ids) {
       const c = this.grid.npcs.get(id);
       if (!c || this.bangs.has(id) || this.grid.gone.has(id)) continue;
@@ -261,17 +274,48 @@ class Plaza extends Phaser.Scene {
     if (!this.grid) return;
     this.bangs.get(id)?.destroy();
     this.bangs.delete(id);
+    this.quitaPista(id);
     this.grid.gone.add(id);
     const it = this.items.get(id);
     this.items.delete(id);
     if (!it) return;
+    const so = this.sombras.get(it);
+    this.sombras.delete(it);
+    so?.destroy();
     if (this.reduced()) return void it.destroy();
     // ramassé ou parti : il monte un peu et s'efface au lieu de disparaître d'un coup
     this.tweens.killTweensOf(it);
     this.tweens.add({ targets: it, y: it.y - 6, scale: 1.3, alpha: 0, duration: 280, ease: 'Back.easeIn', onComplete: () => it.destroy() });
   }
 
+  private quitaPista(id: string) {
+    this.pistas.get(id)?.forEach(i => i.destroy());
+    this.pistas.delete(id);
+  }
+
+  /** Les habitants qui attendent hors de l'écran : un repère au bord, du côté où ils sont. */
+  private bordes() {
+    const v = this.cameras.main.worldView, m = 7;
+    for (const id of this.bangs.keys()) {
+      const c = this.grid.npcs.get(id)!, tx = c.x * T + T / 2, ty = c.y * T + T / 2;
+      const fuera = !v.contains(tx, ty);
+      let p = this.pistas.get(id);
+      if (!fuera) {
+        p?.forEach(i => i.setVisible(false));
+        continue;
+      }
+      p ??= [this.add.image(0, 0, 'bang').setDepth(20), this.add.image(0, 0, 'flecha').setDepth(20)];
+      this.pistas.set(id, p);
+      const x = Phaser.Math.Clamp(tx, v.x + m, v.right - m), y = Phaser.Math.Clamp(ty, v.y + m, v.bottom - m);
+      const ang = Math.atan2(ty - y, tx - x);
+      p[1].setPosition(x, y).setRotation(ang).setVisible(true);
+      p[0].setPosition(x - Math.cos(ang) * 9, y - Math.sin(ang) * 9).setVisible(true);
+    }
+  }
+
   update() {
+    if (this.grid) this.bordes();
+    for (const o of [this.player, this.dog]) this.sombras.get(o)?.setPosition(o.x, o.y + 7);
     if (this.opts.paused()) this.route = [];
     const auto = this.route[0];
     const d = auto ?? (this.time.now < this.turnUntil ? null : this.controls.held ?? this.controls.tap);
