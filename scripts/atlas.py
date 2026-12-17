@@ -78,6 +78,87 @@ def reloj(pared, dibujo):
     return out
 
 
+# Palette unique du jeu (DA unifiée) : les couleurs de l'interface (nuit violette, cempasúchil, turquoise, rose, jaune)
+# et des rampes dont les ombres tirent vers le violet de la nuit et les lumières vers le papier chaud.
+PALETA = [
+    # nuit (contours, ombres profondes) et papier
+    '1a0f2b', '28173f', '3d2560', '553782', 'fff1dc',
+    # neutres chauds (chaux, dallage, pierre claire) → violets gris
+    'f3e6d3', 'e3d3bd', 'cbbba6', 'ab9d92', '8a7d80', '6a5878', '4a3d5c',
+    # gris froids (rue, pierre, métal)
+    'd2d0dc', 'b3b0c4', '918ca8', '6f6a88', '524d6b',
+    # verts (herbe, arbres)
+    'c8e07a', '9ccc5e', '6fae4f', '4a8a45', '2f6642', '1f4638',
+    # bois et terres
+    'f0c08a', 'dc9a62', 'b8734a', '8a5038', '5e3530',
+    # rouges (tuiles des toits, vêtements)
+    'ff8a70', 'f0564f', 'c43d4a', '8c2a42', '5c1f3a',
+    # cempasúchil, jaunes
+    'fff08a', 'ffd23f', 'ff9f1c', 'd97a12', '9c520c',
+    # roses
+    'ffb3cf', 'ff6fa6', 'ff3d8b', 'b8286a',
+    # eau et bleus
+    'bfeeff', '8fd6f0', '5aaee0', '3d80c4', '2d5a9a', '233a6b',
+    # turquoise
+    '7ee8df', '22d1c6', '15948c', '0e5e5e',
+    # violets
+    'd8c4ff', 'b394ff', '9b6cff', '7048c0',
+    # peaux
+    'ffe0c4', 'f5c39c', 'dca27a', 'b87a58', '8a553c', '5e3a2c',
+    # cheveux blonds
+    'f7dc8c', 'e0b85a',
+    # gardées telles quelles : elles portent une information (indices des personnages, eau, herbe)
+    'f4f4fa', 'd4d4dc', '96969f', '5e5e68',   # cheveux blancs et gris (Rosa ≠ Mercedes)
+    '3e6ed2',                                 # la casquette bleue de Pablo
+    '5fb8dc', 'a09cca', '7a77a4',             # eau, brume du Silencio
+    '42a379', '84c669', 'd6d4aa',             # verts des vêtements et de l'herbe
+    'dc8652', 'e2703c', 'c34b35',             # peaux foncées, roux
+]
+
+
+def _lab(c):
+    """sRGB → CIELAB : la couleur la plus proche « à l'œil », pas en chiffres bruts."""
+    def lin(u):
+        u /= 255
+        return u / 12.92 if u <= 0.04045 else ((u + 0.055) / 1.055) ** 2.4
+    r, g, b = map(lin, c)
+    x, y, z = (r * .4124 + g * .3576 + b * .1805) / .95047, r * .2126 + g * .7152 + b * .0722, (r * .0193 + g * .1192 + b * .9505) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116
+    return 116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))
+
+
+_PAL = [(tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))) for h in PALETA]
+_PAL_LAB = [_lab(c) for c in _PAL]
+_cache = {}
+
+
+def paletizar(im):
+    """Chaque pixel prend la couleur de la palette la plus proche ; la transparence ne change pas."""
+    im = im.copy()
+    d = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = d[x, y]
+            if not a:
+                continue
+            if (r, g, b) not in _cache:
+                L = _lab((r, g, b))
+                _cache[r, g, b] = _PAL[min(range(len(_PAL)), key=lambda i: sum((p - q) ** 2 for p, q in zip(L, _PAL_LAB[i])))]
+            d[x, y] = _cache[r, g, b] + (a,)
+    return im
+
+
+def tonos(tiles, nombres, n=4):
+    """Ajoute à la palette les n couleurs les plus présentes de ces sols."""
+    from collections import Counter
+    c = Counter(im.getpixel((x, y))[:3] for k in nombres for im in [tiles[k]] for y in range(T) for x in range(T) if im.getpixel((x, y))[3])
+    for col, _ in c.most_common(n):
+        if col not in _PAL:
+            _PAL.append(col)
+            _PAL_LAB.append(_lab(col))
+    _cache.clear()
+
+
 def calmar(tiles, base, familia, k=0.55, umbral=70):
     """Sols plus calmes (DA épurée) : la texture de chaque sol se rapproche de la couleur moyenne de sa famille,
     pour que personnages et objets ressortent. Les pixels très différents (marquages, fleurs) restent nets ;
@@ -132,9 +213,12 @@ def main(town_dir, urban_dir):
     for base, fam in [('cesped', ['cesped', 'cesped2', 'flores']), ('calle', ['calle', 'raya-h', 'raya-v', 'cebra']),
                       ('baldosa', ['baldosa']), ('adoquin', ['adoquin']), ('camino', ['camino'])]:
         calmar(tiles, base, fam)
+    # chaque sol garde ses propres tons (sinon deux tons voisins tombent sur deux couleurs de la palette : mouchetures)
+    for fam in [['cesped', 'cesped2'], ['calle', 'raya-h', 'raya-v'], ['baldosa'], ['adoquin'], ['camino'], ['agua']]:
+        tonos(tiles, fam)
     sheet = Image.new('RGBA', (T * len(tiles), T), (0, 0, 0, 0))
     for i, im in enumerate(tiles.values()):
-        sheet.paste(im, (i * T, 0))
+        sheet.paste(paletizar(im), (i * T, 0))
     sheet.save(OUT / 'teselas.png')
 
     # personnages : 4 directions × 2 images (immobile, pas), comme avant
@@ -187,6 +271,15 @@ def main(town_dir, urban_dir):
         'pilar': fam(5, pelo='blanco'),
         'mercedes': fam(5, pelo='gris', gafas=True),
     })
+    # palette unique ; deux personnages différents (les leurres de « La familia ») doivent le rester
+    def ecarts(x, y):
+        """Nombre de pixels qui distinguent deux personnages (toutes leurs images)."""
+        return sum(p != q for fx, fy in zip(x, y) for p, q in zip(fx.tobytes()[::1], fy.tobytes()[::1]))
+    noms = list(cast)
+    avant = {(a, b): ecarts(cast[a], cast[b]) for i, a in enumerate(noms) for b in noms[i + 1:]}
+    cast = {n: [paletizar(f) for f in fr] for n, fr in cast.items()}
+    for (a, b), e in avant.items():
+        assert ecarts(cast[a], cast[b]) >= e * 0.5, f'palette : {a} et {b} se ressemblent trop ({e} → {ecarts(cast[a], cast[b])})'
     chars = Image.new('RGBA', (T * 8, T * len(cast)), (0, 0, 0, 0))
     for r, frames in enumerate(cast.values()):
         for c, im in enumerate(frames):
