@@ -458,7 +458,7 @@
     35,
     0,
     0,
-    0,
+    63,
     35,
     0,
     0,
@@ -483,7 +483,7 @@
     0,
     0,
     0,
-    0,
+    63,
     0,
     0,
     0,
@@ -508,7 +508,7 @@
     0,
     0,
     0,
-    0,
+    61,
     0,
     0,
     14,
@@ -547,7 +547,7 @@
     0,
     0,
     0,
-    0,
+    60,
     0,
     0,
     32,
@@ -605,11 +605,11 @@
     0,
     0,
     35,
+    60,
     0,
     0,
     0,
-    0,
-    0,
+    60,
     0,
     32,
     0,
@@ -619,7 +619,7 @@
     0,
     0,
     0,
-    0,
+    62,
     0,
     0,
     32,
@@ -665,7 +665,7 @@
     0,
     0,
     0,
-    0,
+    63,
     33,
     0,
     0,
@@ -1342,12 +1342,12 @@
    "firstgid": 1,
    "name": "teselas",
    "image": "../../../../public/graficos/teselas.png",
-   "imagewidth": 912,
+   "imagewidth": 1216,
    "imageheight": 16,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 57,
-   "columns": 57,
+   "tilecount": 76,
+   "columns": 76,
    "margin": 0,
    "spacing": 0,
    "tiles": [
@@ -1794,6 +1794,149 @@
     {
      "id": 56,
      "type": "pared-d",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 57,
+     "type": "valla-i",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 58,
+     "type": "valla-d",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 63,
+     "type": "girasol",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 64,
+     "type": "flor-roja",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 65,
+     "type": "margarita",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 66,
+     "type": "mata",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 67,
+     "type": "helecho",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 68,
+     "type": "tocon",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 69,
+     "type": "roca",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 70,
+     "type": "roca-gris",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 71,
+     "type": "maceta",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 74,
+     "type": "grande-so",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 75,
+     "type": "grande-se",
      "properties": [
       {
        "name": "bloquea",

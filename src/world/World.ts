@@ -112,7 +112,7 @@ class Plaza extends Phaser.Scene {
     if (alto) {
       const sombra = map.createBlankLayer('sombra', tiles, 3, 3);
       // l'eau et le pont sont à plat : pas d'ombre
-      const plano = new Set(TESELAS.flatMap((n, i) => (n.startsWith('agua') || n === 'puente' ? [tiles.firstgid + i] : [])));
+      const plano = new Set(TESELAS.flatMap((n, i) => (n.startsWith('agua') || ['puente', 'hierba', 'hierba2', 'florecillas', 'guijarros'].includes(n) ? [tiles.firstgid + i] : [])));
       sombra?.putTilesAt(alto.data.map(r => r.map(t => (plano.has(t.index) ? -1 : t.index))), 0, 0).setAlpha(0.3);
       sombra?.forEachTile(t => {
         t.tint = 0x1a0f2b;

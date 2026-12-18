@@ -179,10 +179,14 @@ def calmar(tiles, base, familia, k=0.55, umbral=70):
         tiles[n] = im
 
 
+DECOR = ['hierba', 'hierba2', 'florecillas', 'guijarros', 'girasol', 'flor-roja', 'margarita', 'mata', 'helecho', 'tocon', 'roca', 'roca-gris',
+         'maceta', 'grande-no', 'grande-ne', 'grande-so', 'grande-se']
+
+
 def ninja(d):
     """Essai : sols, maisons, arbres et eau du pack Ninja Adventure (CC0, pixel-boy). Le mobilier urbain reste Kenney."""
     sheet = lambda f: Image.open(d / f'Tileset{f}.png').convert('RGBA')
-    house, field, floor, nat, water, det = (sheet(f) for f in ('House', 'Field', 'Floor', 'Nature', 'Water', 'FloorDetail'))
+    house, field, floor, nat, water, det, el = (sheet(f) for f in ('House', 'Field', 'Floor', 'Nature', 'Water', 'FloorDetail', 'Element'))
     over = lambda a, b: Image.alpha_composite(a.copy(), b)
     # sol uni de la couleur dominante : sur de grandes surfaces, les petits motifs répétés font une grille
     liso = lambda im: Image.new('RGBA', im.size, max(im.getcolors(256))[1])
@@ -214,7 +218,13 @@ def ninja(d):
         'pared': h(2, 2), 'ventana': h(2, 2), 'puerta': h(1, 2), 'pared-i': h(0, 2), 'pared-d': h(3, 2),
         'pared-madera': h(6, 2), 'puerta-madera': h(5, 2),
         'naranjo': n_bas, 'naranjo-alto': n_haut, 'arbol': a_bas, 'arbol-alto': a_haut, 'arbusto': cell(nat, 0, 10),
-        'valla': h(10, 4),
+        'valla': h(10, 4), 'valla-i': h(8, 4), 'valla-d': h(8, 4).transpose(Image.FLIP_LEFT_RIGHT),
+        # se traversent (herbes, cailloux) ; le reste bloque
+        'hierba': cell(det, 3, 2), 'hierba2': cell(det, 0, 2), 'florecillas': cell(det, 5, 2), 'guijarros': cell(det, 3, 0),
+        'girasol': cell(nat, 0, 11), 'flor-roja': cell(nat, 3, 11), 'margarita': cell(nat, 6, 11), 'mata': cell(nat, 3, 10), 'helecho': cell(nat, 4, 11),
+        'tocon': cell(nat, 4, 8), 'roca': cell(nat, 5, 13), 'roca-gris': cell(nat, 18, 17), 'maceta': cell(el, 8, 1),
+        # un grand arbre de 2 × 2 cases : le haut passe au-dessus des personnages
+        'grande-no': cell(nat, 16, 0), 'grande-ne': cell(nat, 17, 0), 'grande-so': cell(nat, 16, 1), 'grande-se': cell(nat, 17, 1),
     }
 
 
@@ -250,8 +260,11 @@ def main(town_dir, urban_dir, ninja_dir=None):
         'puente': mine('puente'), 'reloj': reloj(tt(5, 6, blanqueo), mine('reloj')), 'arco': mine('arco'), 'cesta': mine('cesta'), 'plano': mine('plano'),
     }
     # bouts des rangées de maisons : ici les pièces du milieu (le pack Ninja a de vrais bouts)
-    for n in ('tejado', 'tejado-bajo', 'pared'):
+    for n in ('tejado', 'tejado-bajo', 'pared', 'valla'):
         tiles[n + '-i'] = tiles[n + '-d'] = tiles[n]
+    # décor du pack Ninja (herbes, fleurs, rochers, grands arbres) : vide sans lui
+    for n in DECOR:
+        tiles[n] = Image.new('RGBA', (T, T))
     if ninja_dir:
         tiles.update(ninja(Path(ninja_dir)))
     OUT.mkdir(parents=True, exist_ok=True)

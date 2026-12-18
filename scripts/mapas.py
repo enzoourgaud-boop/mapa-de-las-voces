@@ -7,6 +7,7 @@ Attention : relancer ce script écrase les modifications faites dans Tiled.
 Relancer :  python3 scripts/mapas.py
 """
 import json
+import random
 import re
 from pathlib import Path
 
@@ -16,7 +17,7 @@ TILE_ORDER = eval(re.search(r'TESELAS = (\[.*?\]);', (ROOT / 'src' / 'world' / '
 GID = {n: i + 1 for i, n in enumerate(TILE_ORDER)}
 # ce qui bloque le passage (le reste se traverse)
 LIBRE = {'cesped', 'cesped2', 'flores', 'camino', 'adoquin', 'baldosa', 'calle', 'raya-h', 'raya-v', 'cebra', 'puente', 'farola-alta',
-         'naranjo-alto', 'arbol-alto', 'cesta', 'plano'}
+         'naranjo-alto', 'arbol-alto', 'cesta', 'plano', 'hierba', 'hierba2', 'florecillas', 'guijarros', 'grande-no', 'grande-ne'}
 BLOQUEA = set(TILE_ORDER) - LIBRE
 CODE = {
     's': 'adoquin', 'B': 'baldosa', 'g': 'cesped', 'G': 'cesped2', 'f': 'flores', 'p': 'camino', 'c': 'calle', '-': 'raya-h', '|': 'raya-v',
@@ -25,6 +26,11 @@ CODE = {
     'R': 'reloj', 'A': 'arco', 'n': 'naranjo', 'N': 'naranjo-alto', 'a': 'arbol', 'á': 'arbol-alto', 'u': 'arbusto', 'L': 'farola', 'l': 'farola-alta', 'b': 'banco',
     'k': 'puesto', 'K': 'puesto2', 'e': 'buzon', 'q': 'papelera', 'v': 'valla', 'i': 'cartel',
     # bouts gauche et droit des rangées de maisons (posés par casas)
+    '<': 'valla-i', '>': 'valla-d',
+    # décor : herbes et cailloux (se traversent), plantes, souche, rochers, pot de fleurs
+    ',': 'hierba', ';': 'hierba2', '*': 'florecillas', ':': 'guijarros', '1': 'girasol', '2': 'flor-roja', '3': 'margarita', '4': 'mata',
+    '5': 'helecho', '6': 'tocon', '7': 'roca', '8': 'roca-gris', '9': 'maceta',
+    '@no': 'grande-no', '@ne': 'grande-ne', '@so': 'grande-so', '@se': 'grande-se',
     '(': 'tejado-i', ')': 'tejado-d', '[': 'tejado-bajo-i', ']': 'tejado-bajo-d', '{': 'pared-i', '}': 'pared-d',
 }
 
@@ -61,6 +67,24 @@ class Mapa:
             self.alto[y][x + i] = 'T()'[bout]
             self.alto[y + 1][x + i] = 't[]'[bout]
             self.alto[y + 2][x + i] = '{}'[bout - 1] if bout and ch in 'WV' else ch
+
+    def valla(self, y, x, n):
+        """Une barrière de n cases, avec ses poteaux aux deux bouts."""
+        self.row(y, x, '<' + 'v' * (n - 2) + '>' if n > 1 else 'v')
+
+    def grande(self, x, y):
+        """Un grand arbre : (x, y) est la case en haut à gauche ; le bas bloque, le haut passe au-dessus."""
+        self.techo[y][x], self.techo[y][x + 1] = '@no', '@ne'
+        self.alto[y + 1][x], self.alto[y + 1][x + 1] = '@so', '@se'
+
+    def semis(self, seed, sols, dens=0.07):
+        """Herbes et cailloux semés au hasard (toujours le même hasard) sur les sols donnés, hors objets et chemins."""
+        rng = random.Random(seed)
+        pris = {(o['x'] // 16, o['y'] // 16) for o in self.objs if o['type'] != 'zona'}
+        for y in range(self.h):
+            for x in range(self.w):
+                if self.suelo[y][x] in sols and self.alto[y][x] == '.' and self.techo[y][x] == '.' and (x, y) not in pris and rng.random() < dens:
+                    self.alto[y][x] = rng.choice(',;,*:' if self.suelo[y][x] in 'gG' else ',;::')
 
     def farola(self, x, y):
         self.alto[y][x] = 'L'
@@ -296,7 +320,8 @@ def pueblo():
     m.rect('suelo', 18, 16, 14, 8, 'g')
     for x in range(18, 32):
         m.suelo[16][x] = 'f' if x % 4 == 0 else 'g'
-    m.row(16, 18, 'vvvvv....vvvvv')
+    m.valla(16, 18, 5)
+    m.valla(16, 27, 5)
     for x, y in [(19, 18), (30, 18), (24, 22), (19, 23), (30, 23)]:
         m.alto[y][x] = 'a'
     m.alto[21][27] = 'u'
@@ -304,6 +329,22 @@ def pueblo():
     for x, y in [(3, 9), (28, 9), (8, 22)]:
         m.farola(x, y)
     m.alto[6][1] = 'e'
+    # chemins de terre : des portes à la plaza, et l'allée du parc
+    m.rect('suelo', 4, 3, 1, 7, 'p')
+    m.rect('suelo', 11, 3, 1, 5, 'p')
+    m.rect('suelo', 23, 3, 1, 8, 'p')
+    m.rect('suelo', 3, 18, 6, 1, 'p')
+    m.rect('suelo', 8, 12, 1, 6, 'p')
+    m.rect('suelo', 23, 16, 2, 3, 'p')
+    m.rect('suelo', 23, 19, 7, 1, 'p')
+    # fleurs et pots le long des maisons, grands arbres dans les coins vides
+    for x, y, c in [(2, 3, '1'), (6, 3, '2'), (9, 3, '9'), (13, 3, '1'), (20, 3, '9'), (26, 3, '3'), (29, 3, '2'),
+                    (0, 18, '9'), (7, 16, '4'), (31, 14, '7'), (31, 7, '4')]:
+        m.alto[y][x] = c
+    for x, y in [(11, 17), (14, 20), (10, 21), (28, 14), (25, 7)]:
+        m.grande(x, y)
+    for x, y, c in [(16, 18, '6'), (13, 22, '7'), (17, 23, '8'), (12, 16, '4'), (16, 15, '5'), (18, 21, '4'), (31, 20, '5'), (26, 22, '3'), (20, 17, '2')]:
+        m.alto[y][x] = c
 
     m.obj('inicio', 'inicio', 5, 5)
     m.obj('lucia', 'npc', 4, 4)
@@ -380,7 +421,15 @@ def colegio():
     m.alto[17][28] = 'a'
     m.alto[16][25] = 'b'
     # en bas : la grille et le portail, la rue
-    m.row(19, 0, 'vvvvvvvvvvvvv....vvvvvvvvvvvvv')
+    m.valla(19, 0, 13)
+    m.valla(19, 17, 13)
+    # chemin du portail à la cour, plantes et grands arbres
+    m.rect('suelo', 14, 14, 2, 5, 'p')
+    for x, y, c in [(2, 3, '9'), (11, 3, '1'), (16, 3, '1'), (23, 3, '9'), (3, 16, '3'), (5, 13, '2'), (0, 16, '4'), (29, 15, '5'),
+                    (7, 15, '4'), (22, 17, '7'), (10, 17, '6'), (29, 10, '9')]:
+        m.alto[y][x] = c
+    for x, y in [(1, 6), (26, 4), (19, 15)]:
+        m.grande(x, y)
     m.rect('suelo', 0, 20, 30, 2, 'c')
     for x in range(1, 30, 4):
         m.suelo[21][x] = '-'
@@ -419,6 +468,11 @@ def main():
         OUT = CONTENT / nivel / sec / 'mapas'
         OUT.mkdir(parents=True, exist_ok=True)
         m = make()
+        m.semis(len(name), 'sgG')
+        for o in m.objs:
+            if o['type'] == 'npc':
+                ch = m.alto[o['y'] // 16][o['x'] // 16]
+                assert ch == '.' or CODE.get(ch) in LIBRE, f"{name} : « {o['name']} » est posé sur un décor qui bloque ({ch})"
         (OUT / f'{name}.tmj').write_text(json.dumps(m.tmj(), ensure_ascii=False, indent=1) + '\n')
         print(f'mapas/{name}.tmj', f'{m.w} × {m.h}', f'{len(m.objs)} objets')
 
