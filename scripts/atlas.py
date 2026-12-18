@@ -4,7 +4,9 @@ Planches de graphismes du jeu, assemblées à partir de deux packs libres de dro
 Totopo, le Silencio, le panier, le plan, le pont, la gare, les arcs.
 
 Les packs ne sont pas dans le dépôt : télécharge-les (gratuits) et décompresse-les, puis lance
-    python3 scripts/atlas.py <dossier tiny-town> <dossier rpg-urban-pack>
+    python3 scripts/atlas.py <dossier tiny-town> <dossier rpg-urban-pack> [<dossier Ninja Adventure/Backgrounds/Tilesets>]
+Avec le 3e dossier (pack « Ninja Adventure », CC0, pixel-boy.itch.io), sols, maisons, arbres et eau en viennent.
+Attention : la palette des personnages bouge un peu avec ce 3e dossier ; garder public/graficos/personajes.png de git.
 Produit public/graficos/teselas.png, public/graficos/personajes.png et src/world/graficos.ts.
 """
 import colorsys
@@ -177,7 +179,46 @@ def calmar(tiles, base, familia, k=0.55, umbral=70):
         tiles[n] = im
 
 
-def main(town_dir, urban_dir):
+def ninja(d):
+    """Essai : sols, maisons, arbres et eau du pack Ninja Adventure (CC0, pixel-boy). Le mobilier urbain reste Kenney."""
+    sheet = lambda f: Image.open(d / f'Tileset{f}.png').convert('RGBA')
+    house, field, floor, nat, water, det = (sheet(f) for f in ('House', 'Field', 'Floor', 'Nature', 'Water', 'FloorDetail'))
+    over = lambda a, b: Image.alpha_composite(a.copy(), b)
+    # sol uni de la couleur dominante : sur de grandes surfaces, les petits motifs répétés font une grille
+    liso = lambda im: Image.new('RGBA', im.size, max(im.getcolors(256))[1])
+
+    def arbre(couronne, fruits=False):
+        """Un arbre d'une case de large sur deux de haut : la couronne ronde par-dessus le tronc."""
+        im = Image.new('RGBA', (T, 2 * T))
+        tronc = cell(nat, 13, 17).crop((5, 0, 11, 12))
+        im.alpha_composite(tronc, (5, T))
+        c = cell(nat, *couronne)
+        if fruits:
+            c = c.copy()
+            for x, y in [(4, 5), (10, 4), (7, 9), (11, 10), (3, 11)]:
+                c.putpixel((x, y), (232, 112, 60, 255))
+        im.alpha_composite(c, (0, 6))
+        return im.crop((0, T, T, 2 * T)), im.crop((0, 0, T, T))
+
+    cesped = cell(field, 1, 4)
+    n_bas, n_haut = arbre((10, 9), fruits=True)
+    a_bas, a_haut = arbre((1, 10))
+    h = lambda c, r: cell(house, c, r)
+    return {
+        'cesped': cesped, 'cesped2': cell(field, 3, 4), 'flores': over(cesped, cell(det, 5, 2)),
+        'adoquin': liso(cell(field, 3, 9)), 'baldosa': liso(cell(field, 3, 0)), 'camino': cell(floor, 6, 8),
+        'agua': cell(water, 1, 1), 'agua-n': cell(water, 1, 0), 'agua-s': cell(water, 1, 2), 'agua-o': cell(water, 0, 1), 'agua-e': cell(water, 2, 1),
+        'agua-no': cell(water, 0, 0), 'agua-ne': cell(water, 2, 0), 'agua-so': cell(water, 0, 2), 'agua-se': cell(water, 2, 2),
+        'tejado': h(1, 0), 'tejado-i': h(0, 0), 'tejado-d': h(3, 0),
+        'tejado-bajo': h(1, 1), 'tejado-bajo-i': h(0, 1), 'tejado-bajo-d': h(3, 1),
+        'pared': h(2, 2), 'ventana': h(2, 2), 'puerta': h(1, 2), 'pared-i': h(0, 2), 'pared-d': h(3, 2),
+        'pared-madera': h(6, 2), 'puerta-madera': h(5, 2),
+        'naranjo': n_bas, 'naranjo-alto': n_haut, 'arbol': a_bas, 'arbol-alto': a_haut, 'arbusto': cell(nat, 0, 10),
+        'valla': h(10, 4),
+    }
+
+
+def main(town_dir, urban_dir, ninja_dir=None):
     town, urban = load(town_dir), load(urban_dir)
     tt = lambda c, r, fn=None: recolor(cell(town, c, r), fn) if fn else cell(town, c, r)
     uu = lambda c, r, fn=None: recolor(cell(urban, c, r), fn) if fn else cell(urban, c, r)
@@ -208,6 +249,11 @@ def main(town_dir, urban_dir):
         # dessinés pour le jeu
         'puente': mine('puente'), 'reloj': reloj(tt(5, 6, blanqueo), mine('reloj')), 'arco': mine('arco'), 'cesta': mine('cesta'), 'plano': mine('plano'),
     }
+    # bouts des rangées de maisons : ici les pièces du milieu (le pack Ninja a de vrais bouts)
+    for n in ('tejado', 'tejado-bajo', 'pared'):
+        tiles[n + '-i'] = tiles[n + '-d'] = tiles[n]
+    if ninja_dir:
+        tiles.update(ninja(Path(ninja_dir)))
     OUT.mkdir(parents=True, exist_ok=True)
     # sols calmes, par familles qui se touchent sur les cartes
     for base, fam in [('cesped', ['cesped', 'cesped2', 'flores']), ('calle', ['calle', 'raya-h', 'raya-v', 'cebra']),
@@ -294,4 +340,4 @@ def main(town_dir, urban_dir):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

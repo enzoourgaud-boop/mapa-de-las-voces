@@ -804,6 +804,7 @@
    "opacity": 1,
    "visible": true,
    "data": [
+    52,
     20,
     20,
     20,
@@ -826,16 +827,16 @@
     20,
     20,
     20,
-    20,
-    20,
+    53,
     0,
     0,
+    52,
     20,
     20,
     20,
     20,
-    20,
-    20,
+    53,
+    54,
     21,
     21,
     21,
@@ -858,17 +859,16 @@
     21,
     21,
     21,
-    21,
-    21,
+    55,
     0,
     0,
+    54,
     21,
     21,
     21,
     21,
-    21,
-    21,
-    23,
+    55,
+    56,
     24,
     23,
     25,
@@ -891,15 +891,15 @@
     23,
     24,
     23,
-    24,
+    57,
     0,
     0,
-    23,
+    56,
     24,
     23,
     25,
     23,
-    24,
+    57,
     0,
     0,
     0,
@@ -1311,11 +1311,11 @@
     0,
     0,
     0,
+    52,
     20,
     20,
     20,
-    20,
-    20,
+    53,
     0,
     0,
     0,
@@ -1343,11 +1343,11 @@
     0,
     0,
     0,
+    54,
     21,
     21,
     21,
-    21,
-    21,
+    55,
     0,
     38,
     0,
@@ -1375,11 +1375,11 @@
     0,
     0,
     0,
-    23,
+    56,
     48,
     25,
     48,
-    23,
+    57,
     0,
     0,
     0,
@@ -2701,12 +2701,12 @@
    "firstgid": 1,
    "name": "teselas",
    "image": "../../../../public/graficos/teselas.png",
-   "imagewidth": 816,
+   "imagewidth": 912,
    "imageheight": 16,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 51,
-   "columns": 51,
+   "tilecount": 57,
+   "columns": 57,
    "margin": 0,
    "spacing": 0,
    "tiles": [
@@ -3087,6 +3087,72 @@
     {
      "id": 48,
      "type": "arco",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 51,
+     "type": "tejado-i",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 52,
+     "type": "tejado-d",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 53,
+     "type": "tejado-bajo-i",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 54,
+     "type": "tejado-bajo-d",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 55,
+     "type": "pared-i",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 56,
+     "type": "pared-d",
      "properties": [
       {
        "name": "bloquea",

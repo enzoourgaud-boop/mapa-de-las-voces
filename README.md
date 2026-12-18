@@ -55,6 +55,7 @@ Les documents de cours ne sont jamais publiés : leur texte est transcrit dans [
 ## Graphismes, musique
 
 - **Décors et habitants** : packs **« Tiny Town »** et **« RPG Urban Pack »** de Kenney (www.kenney.nl), sous licence **CC0** (domaine public : usage libre, même commercial, sans obligation de citer ; on le cite quand même). Les murs sont éclaircis à la chaux, la muraille de Granada rougie, des habitants recolorés ; pour la 5e, cheveux, lunettes, barbes, moustaches, casquettes et tresses sont ajoutés pixel par pixel (`scripts/rasgos.py`).
+- **Sols, maisons, arbres et eau (essai)** : pack **« Ninja Adventure »** de Pixel-boy et AAA (pixel-boy.itch.io), sous licence **CC0**. Le mobilier urbain et les habitants restent ceux de Kenney.
 - **Dessinés pour le jeu** : Totopo et le Silencio dans le style Kenney (`scripts/criaturas.py`) ; le panier, le plan, le pont, les arcs de Córdoba (`scripts/dibujar.py`).
 - **Musique et bruitages** : fabriqués par le navigateur (Web Audio), mélodies originales sur la cadence andalouse ; aucun fichier audio.
 - Pour refaire les planches après une modification : télécharger les deux packs (gratuits), les décompresser, puis `python3 scripts/atlas.py <dossier tiny-town> <dossier rpg-urban-pack>` et `python3 scripts/mapas.py`.

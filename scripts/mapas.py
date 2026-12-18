@@ -24,6 +24,8 @@ CODE = {
     'w': 'pared-madera', 'D': 'puerta-madera', 'Y': 'almena', 'X': 'piedra', 'o': 'arco-piedra', 'm': 'almena-roja', 'M': 'muralla',
     'R': 'reloj', 'A': 'arco', 'n': 'naranjo', 'N': 'naranjo-alto', 'a': 'arbol', 'á': 'arbol-alto', 'u': 'arbusto', 'L': 'farola', 'l': 'farola-alta', 'b': 'banco',
     'k': 'puesto', 'K': 'puesto2', 'e': 'buzon', 'q': 'papelera', 'v': 'valla', 'i': 'cartel',
+    # bouts gauche et droit des rangées de maisons (posés par casas)
+    '(': 'tejado-i', ')': 'tejado-d', '[': 'tejado-bajo-i', ']': 'tejado-bajo-d', '{': 'pared-i', '}': 'pared-d',
 }
 
 
@@ -53,9 +55,12 @@ class Mapa:
         for i, ch in enumerate(facade):
             if ch == '.':
                 continue
-            self.alto[y][x + i] = 'T'
-            self.alto[y + 1][x + i] = 't'
-            self.alto[y + 2][x + i] = ch
+            debut = i == 0 or facade[i - 1] == '.'
+            fin = i == len(facade) - 1 or facade[i + 1] == '.'
+            bout = 0 if debut == fin else 1 if debut else 2  # une maison d'une case n'a pas de bout
+            self.alto[y][x + i] = 'T()'[bout]
+            self.alto[y + 1][x + i] = 't[]'[bout]
+            self.alto[y + 2][x + i] = '{}'[bout - 1] if bout and ch in 'WV' else ch
 
     def farola(self, x, y):
         self.alto[y][x] = 'L'
