@@ -175,6 +175,15 @@ def sevilla():
     for x in (3, 13, 17, 25):
         m.alto[22][x] = 'n'
     m.alto[21][20] = m.alto[23][29] = 'u'
+    # chemins de terre (portes → plaza, rive → pont), plantes, pots de fleurs, rochers, grands arbres
+    # pas de bancs ni de réverbères en plus : les indices des missions s'en servent
+    for x in (3, 10, 17, 29):
+        m.rect('suelo', x, 3, 1, 2, 'p')
+    m.rect('suelo', 8, 15, 1, 4, 'p')
+    for x, y, c in [(8, 3, '9'), (13, 3, '1'), (15, 3, '2'), (20, 3, '9'), (6, 3, '1'), (22, 3, '3'), (8, 5, '9'), (15, 5, '9'), (8, 10, '9'), (15, 10, '9'), (31, 11, '4'), (26, 12, '5'), (0, 18, '2'), (6, 18, '3'), (10, 18, '1'), (14, 18, '2'), (19, 18, '3'), (22, 18, '9'), (1, 21, '5'), (11, 21, '1'), (28, 21, '7'), (23, 23, '8'), (5, 23, '6')]:
+        m.alto[y][x] = c
+    for x, y in [(30, 3), (19, 22)]:
+        m.grande(x, y)
 
     m.obj('inicio', 'inicio', 12, 12)
     m.obj('florista', 'npc', 5, 7)
@@ -234,6 +243,10 @@ def cordoba():
     m.alto[13][11] = m.alto[14][11] = '.'
     m.suelo[13][11] = m.suelo[14][11] = '='
     m.rect('suelo', 0, 15, 24, 1, 'g')
+    # pots et fleurs du patio, plantes au bord du fleuve, un grand arbre devant les arcs
+    for x, y, c in [(3, 6, '9'), (6, 6, '1'), (4, 11, '2'), (5, 11, '3'), (0, 8, '5'), (14, 8, '9'), (22, 8, '9'), (14, 12, '7'), (23, 12, '4'), (1, 12, '1'), (5, 12, '2'), (8, 12, '3'), (3, 15, '2'), (16, 15, '3'), (20, 15, '7')]:
+        m.alto[y][x] = c
+    m.grande(17, 10)
 
     m.obj('inicio', 'inicio', 2, 3)
     m.obj('estacion-cordoba', 'estacion', 2, 2)
@@ -273,6 +286,11 @@ def granada():
     for x in (6, 14, 19):
         m.alto[10][x] = 'n'
     m.casas(13, 0, 'WVWPWVWVWVWPWVWVWVWPWVWV')
+    # la colline : grands arbres, rochers, fleurs ; dans les jardins du palais, tournesols et marguerites
+    for x, y in [(5, 5), (0, 8)]:
+        m.grande(x, y)
+    for x, y, c in [(7, 8, '1'), (8, 6, '2'), (5, 9, '3'), (8, 10, '4'), (9, 1, '5'), (8, 2, '9'), (4, 7, '7'), (13, 1, '1'), (14, 5, '3'), (16, 5, '2'), (12, 8, '4'), (11, 10, '4'), (21, 10, '1'), (22, 10, '2'), (0, 5, '8')]:
+        m.alto[y][x] = c
 
     m.obj('inicio', 'inicio', 2, 3)
     m.obj('estacion-granada', 'estacion', 2, 2)
