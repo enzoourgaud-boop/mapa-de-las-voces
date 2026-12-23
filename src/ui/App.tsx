@@ -369,7 +369,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
     }
     if (what.kind === 'objeto') {
       const thing = grid.objetos.get(what.id)!;
-      const name = thing.tesela === 'cesta' ? 'un panier de fleurs' : thing.tesela === 'plano' ? 'un plan de la ville' : 'un objet';
+      const name = thing.tesela === 'cesta' ? 'un panier de fleurs' : thing.tesela === 'plano' ? 'un plan de la ville' : thing.tesela.startsWith('retrato') ? 'un portrait de famille' : 'un objet';
       const r = prog.objeto(what.id);
       if (r.ok) {
         world.current?.remove(what.id);

@@ -232,6 +232,7 @@ test('5e La familia : reconnaître la mère de Lucía d’après sa description,
 test('animations réduites (réglage fréquent sur PC) : l’élève saute de case, mais toujours au rythme de la marche', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await start(page);
+  await position(page); // le monde est prêt : le clic ne se perd pas
   const box = (await page.locator('.lienzo canvas').boundingBox())!;
   const scale = box.width / 240;
   await page.mouse.click(box.x + box.width / 2 - 3 * 16 * scale, box.y + box.height / 2);
@@ -328,4 +329,28 @@ test('au PC, après un clic sur « Parler » ou « Misiones », les flèches fon
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
   await expect.poll(async () => (await position(page)).x).toBe(a.x);
+});
+
+test('5e La familia : l’ofrenda, retrouver la photo décrite et la rapporter à Rosa', async ({ page }) => {
+  await start(page, 'Ofrenda', 'familia');
+  await page.evaluate(() => {
+    const k = `mapa:save:${JSON.parse(localStorage.getItem('mapa:perfil')!)}:familia`;
+    const s = JSON.parse(localStorage.getItem(k)!);
+    s.misiones = { madre: 3, padre: 2, hermanos: 4, abuelos: 4 };
+    s.voces = ['lucia', 'carmen', 'javier', 'pablo', 'sara', 'antonio', 'rosa'];
+    localStorage.setItem(k, JSON.stringify(s));
+  });
+  await page.reload();
+  // le leurre : cheveux blancs, mais des lunettes et pas de tresses
+  await walkTo(page, 'retrato-gafas');
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialogo-mundo .totopo')).toContainText('mais pas celui qu');
+  await advance(page);
+  await walkTo(page, 'retrato-trenzas');
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialogo-mundo .totopo')).toContainText('un portrait de famille');
+  await advance(page);
+  await walkTo(page, 'rosa', ['retrato-trenzas']);
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialogo-mundo .replica')).toContainText('es mi madre');
 });

@@ -4,7 +4,7 @@
   "orden": 2,
   "nombre": "El barrio de Lucía",
   "secuencia": "La familia",
-  "intro": "Ouaf ! Le Silencio est passé dans le quartier de Lucía, à Valence. C'est dimanche, le jour où toute la famille mange ensemble… mais il a pris leurs voix ! Sans voix, on ne sait plus qui est qui : il faudra reconnaître chaque membre de la famille d'après sa description. Va d'abord parler à Lucía, devant sa maison. Si tu es bloqué, je t'aide contre un os 🦴.",
+  "intro": "Ouaf ! Ce soir, le quartier de Lucía, à Valence, fête le Día de Muertos, une fête qui vient du Mexique : bougies, fleurs orange et photos de famille sur l'ofrenda. Mais le Silencio a pris les voix de toute la famille ! Sans voix, on ne sait plus qui est qui : il faudra reconnaître chacun d'après sa description. Va d'abord parler à Lucía, devant sa maison. Si tu es bloqué, je t'aide contre un os 🦴.",
   "themes": [
     {
       "id": "vocabulario",
@@ -120,8 +120,8 @@
         ]
       },
       "gracias": {
-        "es": "¡Gracias! Hoy es domingo: los domingos comemos todos juntos. Pero el Silencio ha robado las voces de mi familia y no sé dónde están.",
-        "fr": "Merci ! Aujourd’hui c’est dimanche : le dimanche, nous mangeons tous ensemble. Mais le Silencio a volé les voix de ma famille et je ne sais pas où ils sont."
+        "es": "¡Gracias! Hoy es domingo y es el Día de Muertos: comemos todos juntos. Pero el Silencio ha robado las voces de mi familia y no sé dónde están.",
+        "fr": "Merci ! Aujourd’hui c’est dimanche et c’est le Día de Muertos : nous mangeons tous ensemble. Mais le Silencio a volé les voix de ma famille et je ne sais pas où ils sont."
       }
     },
     "carmen": {
@@ -252,8 +252,8 @@
         ]
       },
       "gracias": {
-        "es": "¡Gracias! Ahora, ¡todos a la plaza!",
-        "fr": "Merci ! Maintenant, tous sur la place !"
+        "es": "¡Gracias! Hoy recordamos a toda la familia, también a mis padres.",
+        "fr": "Merci ! Aujourd’hui, nous pensons à toute la famille, à mes parents aussi."
       }
     },
     "silencio-mesa": {
@@ -520,7 +520,7 @@
     {
       "id": "comida",
       "titulo": "La comida del domingo",
-      "tras": "abuelos",
+      "tras": "ofrenda",
       "pasos": [
         {
           "tipo": "prueba",
@@ -555,6 +555,48 @@
       ],
       "premio": {
         "huesos": 3
+      }
+    },
+    {
+      "id": "ofrenda",
+      "titulo": "La ofrenda de la familia",
+      "tras": "abuelos",
+      "pasos": [
+        {
+          "tipo": "buscar",
+          "objeto": "retrato-trenzas",
+          "pista": {
+            "es": "El Silencio ha mezclado las fotos de la ofrenda, en la plaza. Busca la foto de mi madre: tiene el pelo blanco y lleva trenzas, pero no lleva gafas.",
+            "fr": "Le Silencio a mélangé les photos de l’ofrenda, sur la place. Cherche la photo de ma mère : elle a les cheveux blancs et elle porte des tresses, mais pas de lunettes."
+          }
+        },
+        {
+          "tipo": "volver",
+          "npc": "rosa",
+          "texto": {
+            "es": "¡Sí, es mi madre! Es la bisabuela de Lucía.",
+            "fr": "Oui, c’est ma mère ! C’est l’arrière-grand-mère de Lucía."
+          }
+        },
+        {
+          "tipo": "buscar",
+          "objeto": "retrato-bigote",
+          "pista": {
+            "es": "Ahora busca la foto de mi padre: tiene el pelo negro y lleva bigote, pero no lleva barba.",
+            "fr": "Maintenant, cherche la photo de mon père : il a les cheveux noirs et une moustache, mais pas de barbe."
+          }
+        },
+        {
+          "tipo": "volver",
+          "npc": "rosa",
+          "texto": {
+            "es": "¡Es mi padre! Gracias. Ahora toda la familia está con nosotros. ¡Todos a la plaza!",
+            "fr": "C’est mon père ! Merci. Maintenant, toute la famille est avec nous. Tous sur la place !"
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 2
       }
     }
   ]

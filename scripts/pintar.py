@@ -389,13 +389,13 @@ def cortar(s, rng):
     return out
 
 
-def edificio(fach, seed, tipo=None):
+def edificio(fach, seed, tipo=None, estilos=ESTILOS):
     """Une maison complète, trois cases de haut : toit, façade, et ce que l'élève y a déjà vu (portes, horloges)."""
     rng = random.Random(seed)
     W, H = len(fach) * T, 3 * T
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    e = {k: hx(v) for k, v in ESTILOS[seed % len(ESTILOS)].items()}
+    e = {k: hx(v) for k, v in estilos[seed % len(estilos)].items()}
     # deux étages (toit court) une fois sur deux, quand la maison est assez large
     alta = tipo in ('estacion', 'escuela') or tipo is None and len(fach) >= 4 and rng.random() < .5
     techo = 15 if alta else 21
@@ -571,6 +571,7 @@ class Pintor:
         self.zonas = [(o['name'], o['x'] // T, o['y'] // T, o['width'] // T, o['height'] // T) for o in self.m['layers'][3]['objects'] if o['type'] == 'zona']
         self.luces, self.fuentes, self.humos = [], [], []
         self.W, self.H = self.w * T, self.h * T
+        self.fiesta = self.id == 'pueblo'       # le quartier de la famille fête le Día de Muertos (scripts/fiesta.py)
         self.sombra = np.zeros((self.H, self.W), bool)
 
     def en(self, y, x, capa=None):
@@ -819,6 +820,7 @@ class Pintor:
 
     # ---- bâtiments et objets
     def pintar(self):
+        import fiesta
         self.obj = []                           # (y du pied, image, x, y, lignes du bas qui restent sous les personnages)
         self.pintar_suelo()
         self.pintar_agua()
@@ -842,7 +844,7 @@ class Pintor:
                             nudo += 1
                             f = s[a:a + k]
                             tipo = 'estacion' if 'reloj' in f else entero
-                            im, humo = edificio(f, self.seed % 97 + nudo, tipo)
+                            im, humo = edificio(f, self.seed % 97 + nudo, tipo, fiesta.ESTILOS if self.fiesta else ESTILOS)
                             self.obj.append((y * T + 48, im, (x + a) * T, y * T, 99))
                             if humo:
                                 self.humos.append([(x + a) * T + humo[0], y * T + humo[1]])
@@ -853,7 +855,9 @@ class Pintor:
         UNO = {'naranjo': naranjo, 'arbol': cipres, 'arbusto': lambda s: arbusto(s, ramp=OLIVO), 'mata': lambda s: arbusto(s), 'helecho': helecho, 'maceta': maceta,
                'girasol': girasol, 'flor-roja': ramo(rampa('9e2434 dd3f45 ff8a78 ffe08a')), 'margarita': ramo(rampa('a9a0c4 e8e0ea fffaf0 ffc93c')),
                'tocon': tocon, 'roca': roca(rampa('5b4250 8c6a62 b8917a dbb995 f3dcb8')), 'roca-gris': roca(PIEDRA[:5]), 'farola': farola, 'banco': banco,
-               'buzon': buzon, 'papelera': papelera, 'cartel': cartel}
+               'buzon': buzon, 'papelera': papelera, 'cartel': cartel, 'velas': fiesta.velas, 'calabaza': fiesta.calabaza}
+        if self.fiesta:
+            UNO.update({'girasol': fiesta.cempasuchil, 'flor-roja': fiesta.terciopelo, 'margarita': fiesta.cempasuchil, 'mata': fiesta.mata})
         for y in range(self.h):
             for x in range(self.w):
                 n, s = self.en(y, x), self.seed + y * 131 + x * 17
@@ -863,6 +867,9 @@ class Pintor:
                 elif n in ('puesto', 'puesto2'):
                     # dehors, devant un restaurant ou pour le repas du dimanche : des tables ; chez Lola : un étal
                     self.poner(puesto(s, True) if self.id == 'sevilla' else mesa(s), X + 8, Y + T - 1)
+                elif n == 'altar':
+                    if self.en(y, x - 1) != 'altar':     # une seule ofrenda sur toute la rangée
+                        self.bloque(X, Y, 64, T, 4); self.obj.append((Y + T, fiesta.altar(), X - 3, Y + T - 58, 99))
                 elif n in UNO:
                     hierba = self.cesped[min(self.H - 1, Y + 8), X + 8]
                     if n in ('naranjo', 'arbol') and not hierba:
@@ -879,7 +886,22 @@ class Pintor:
                     while self.en(k, x, self.suelo) == 'puente':
                         k += 1
                     self.puente(X, Y, (k - y) * T)
+        if self.fiesta or self.id == 'colegio':
+            self.engalanar()
         return self.componer()
+
+    def engalanar(self):
+        """Pétales sur les chemins, papel picado au-dessus : du portail du collège jusqu'à la fête, on suit les fleurs."""
+        import fiesta
+        self.guirnaldas = lienzo(self.W, self.H)
+        if self.id == 'colegio':
+            rastro = self.mascara(lambda y, x: y == 20 and x >= 14 or x in (14, 15) and y == 19)
+            fiesta.petalos(self.img, rastro, self.seed, .10)
+            fiesta.guirnalda(self.guirnaldas, 384, 300, 479, 296, 7)
+            return
+        fiesta.petalos(self.img, self.mascara(lambda y, x: self.suelo[y][x] == 'camino'), self.seed, .07)
+        for k, g in enumerate([(111, 26, 144, 26, 4), (223, 24, 304, 24, 9), (152, 118, 224, 113, 9), (288, 113, 360, 118, 9), (152, 196, 360, 196, 12), (365, 246, 435, 246, 7), (110, 262, 160, 280, 5)]):
+            fiesta.guirnalda(self.guirnaldas, *g, k)
 
     def poner(self, o, x, y):
         im, px, py, bajo, r = o
@@ -975,6 +997,16 @@ class Pintor:
             if bajo and bajo < im.height:
                 a = im.crop((0, 0, im.width, im.height - bajo))
                 techo.alpha_composite(a, (max(0, x), max(0, yy)), (max(0, -x), max(0, -yy)))
+        if self.fiesta:
+            import fiesta
+            velas = [[x * T + 8, y * T + 8] for y in range(self.h) for x in range(self.w) if self.en(y, x) in ('velas', 'puesto', 'puesto2')]
+            ax, ay = next((x, y) for y in range(self.h) for x in range(self.w) if self.en(y, x) == 'altar')
+            altar = [ax * T + 32, ay * T - 8]
+            suelo, techo = fiesta.anochecer(suelo, techo, [(x, y + 8, 58) for x, y in self.luces] + [(x, y, 34) for x, y in velas] + [(*altar, 92)] +
+                                             [(x * T + 8, y * T, 66) for y in range(self.h) for x in range(self.w) if self.en(y, x).startswith('puerta')])
+            self.luces += velas + [altar]
+        if self.fiesta or self.id == 'colegio':
+            techo.alpha_composite(self.guirnaldas)      # après la nuit : le papel picado garde ses couleurs vives
         return suelo.convert('RGB'), techo
 
 
@@ -991,13 +1023,13 @@ def main():
         suelo, techo = p.pintar()
         suelo.save(OUT / f'{p.id}-suelo.png', optimize=True)
         techo.save(OUT / f'{p.id}-techo.png', optimize=True)
-        datos[p.id] = {'huella': huella(p.m), 'luces': p.luces, 'fuentes': p.fuentes, 'humos': p.humos}
+        datos[p.id] = {'huella': huella(p.m), 'luces': p.luces, 'fuentes': p.fuentes, 'humos': p.humos, 'fiesta': p.fiesta}
         print(p.id, suelo.size, [f.stat().st_size // 1024 for f in (OUT / f'{p.id}-suelo.png', OUT / f'{p.id}-techo.png')], 'Ko')
     import paisajes
     paisajes.main()
     (ROOT / 'src' / 'world' / 'decorados.ts').write_text(
         '/** Fichier généré par scripts/pintar.py : ce que le jeu anime sur chaque décor peint (en pixels). Ne pas modifier à la main. */\n'
-        'export interface Decorado { huella: string; luces: number[][]; fuentes: number[][]; humos: number[][] }\n'
+        'export interface Decorado { huella: string; luces: number[][]; fuentes: number[][]; humos: number[][]; /** Soir de fête : lumières plus vives, pétales, pas de nuages. */ fiesta: boolean }\n'
         f'export const DECORADOS: Record<string, Decorado> = {json.dumps(datos)};\n')
 
 

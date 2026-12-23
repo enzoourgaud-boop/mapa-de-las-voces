@@ -7,6 +7,7 @@ import random
 import numpy as np
 from PIL import Image, ImageDraw
 
+import fiesta
 from pintar import (AGUA, CIPRES, MADERA, OLIVO, OUT, PIEDRA, ROJA, TEJA, TINTA, VERDE, arbusto, cipres, edificio, farola, follaje, grande, hx, lienzo, naranjo,
                     rampa, ruido)
 
@@ -93,6 +94,8 @@ def suelo(im, y0, tipo, seed):
 
 
 def combate(lugar):
+    if lugar == 'pueblo':
+        return combate_fiesta()
     W, H, Y = 240, 68, 34
     im = cielo(W, H, '7a5aa8 b0689f e8827f f7a869 fdcf86 ffe6ad')
     d = ImageDraw.Draw(im)
@@ -147,6 +150,38 @@ def combate(lugar):
         im.alpha_composite(arbusto(x, ramp=r.choice((VERDE, OLIVO)), w=w, h=w * 6 // 10)[0], (x, Y + 1 - w * 6 // 10))
         x += w + r.choice((-3, -2, 9, 26, 34))
     im.convert('RGB').quantize(128, dither=Image.Dither.NONE).save(OUT / f'combate-{lugar}.png', optimize=True)
+
+
+def combate_fiesta():
+    """Le quartier de la famille, un soir de Día de Muertos : maisons vives, bougies, œillets, papel picado."""
+    W, H, Y = 240, 68, 34
+    im = cielo(W, H, '2a1552 43206f 6d2f86 a8417f e0645f ffa04f')
+    d = ImageDraw.Draw(im)
+    r = random.Random(4)
+    for _ in range(26):
+        d.point((r.randrange(W), r.randrange(14)), fill=hx('ffe9c8'))
+    d.ellipse([108, 6, 124, 22], fill=hx('ffe9b8'))
+    monte(im, 34, 12, 40, hx('5a2a7a'), 3)
+    x = 0
+    while x < W:                                      # maisons de toutes les couleurs, vitres allumées
+        w, h = r.randrange(12, 21), r.randrange(10, 18)
+        e = r.choice(fiesta.ESTILOS); m = tuple(int(c * k) for c, k in zip(hx(e['muro']), (.82, .68, .9)))
+        d.rectangle([x, Y - h, x + w - 1, Y], fill=m); d.rectangle([x + w - 3, Y - h, x + w - 1, Y], fill=tuple(int(c * .75) for c in m))
+        d.rectangle([x - 1, Y - h - 2, x + w, Y - h], fill=TEJA[1]); d.line([x - 1, Y - h - 2, x + w, Y - h - 2], fill=TEJA[3])
+        for a in range(x + 2, x + w - 4, 5):
+            for b in range(Y - h + 4, Y - 4, 6):
+                d.rectangle([a, b, a + 1, b + 2], fill=hx('ffd66e'))
+        x += w
+    suelo(im, Y, 'piedra', 7)
+    a = np.array(im).astype(float); a[Y:, :, :3] = a[Y:, :, :3] * np.array([.80, .60, .82]) + np.array([14, 0, 26])
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+    fiesta.flores_arco(im, [(x + r.randrange(-1, 2), Y + r.randrange(0, 4)) for x in range(3, W, 5)], 5)
+    for x in range(10, W, 23):
+        fiesta.vela(im, x, Y + 5, 5 + x % 3)
+    for _ in range(150):                              # pétales
+        x, y = r.randrange(W - 1), r.randrange(Y + 7, H); c = r.choice(fiesta.CEMPA[1:]); d.line([x, y, x + 1, y], fill=c)
+    fiesta.guirnalda(im, 0, 3, 120, 3, 5, 0); fiesta.guirnalda(im, 120, 3, 239, 3, 5, 2)
+    im.convert('RGB').quantize(160, dither=Image.Dither.NONE).save(OUT / 'combate-pueblo.png', optimize=True)
 
 
 def noche(im):

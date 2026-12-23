@@ -15,6 +15,7 @@ from PIL import Image
 
 import criaturas
 import dibujar
+import fiesta
 from rasgos import perro, rasgos
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -279,6 +280,11 @@ def main(town_dir, urban_dir, ninja_dir=None):
     if ninja_dir:
         tiles.update(ninja(Path(ninja_dir)))
     OUT.mkdir(parents=True, exist_ok=True)
+    # la fête (5e La familia), en dernier : les numéros des autres tuiles ne bougent pas
+    recorte = lambda o: o[0].crop((o[1] - 8, o[2] - 15, o[1] + 8, o[2] + 1))
+    festivas = {'altar': fiesta.altar().resize((T, T), Image.BOX), 'velas': recorte(fiesta.velas(1)), 'calabaza': recorte(fiesta.calabaza(1)),
+                **{n: fiesta.retrato(**r) for n, r in fiesta.RETRATOS.items()}}
+    tiles.update(festivas)
     # sols calmes, par familles qui se touchent sur les cartes
     for base, fam in [('cesped', ['cesped', 'cesped2', 'flores']), ('calle', ['calle', 'raya-h', 'raya-v', 'cebra']),
                       ('baldosa', ['baldosa']), ('adoquin', ['adoquin']), ('camino', ['camino'])]:
@@ -354,7 +360,7 @@ def main(town_dir, urban_dir, ninja_dir=None):
         tonos(tiles, fam)
     sheet = Image.new('RGBA', (T * len(tiles), T), (0, 0, 0, 0))
     for i, im in enumerate(tiles.values()):
-        sheet.paste(paletizar(im), (i * T, 0))
+        sheet.paste(im if list(tiles)[i] in festivas else paletizar(im), (i * T, 0))
     sheet.save(OUT / 'teselas.png')
 
     (ROOT / 'src' / 'world' / 'graficos.ts').write_text(

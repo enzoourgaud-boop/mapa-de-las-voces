@@ -28,6 +28,21 @@ describe('5e La familia : reconnaître les membres de la famille', () => {
     expect(next[0].pista?.es).toContain('busca a Javier');
   });
 
+  it('l’ofrenda : la bonne photo d’après la description, pas son leurre', () => {
+    const p = new Progress(q, freshSave());
+    p.s.misiones = { madre: 3, padre: 2, hermanos: 4, abuelos: 3 };
+    expect(p.objeto('retrato-trenzas').ok).toBe(false); // Rosa n'a pas encore parlé
+    const av = p.voz('rosa');
+    expect(av.at(-1)?.pista?.es ?? '').toContain('Busca la foto de mi madre');
+    expect(p.objeto('retrato-gafas').ok).toBe(false);
+    expect(p.objeto('retrato-trenzas').ok).toBe(true);
+    expect(p.volver('rosa')?.avance.pista?.es).toContain('la foto de mi padre');
+    expect(p.objeto('retrato-barba').ok).toBe(false);
+    expect(p.objeto('retrato-bigote').ok).toBe(true);
+    p.volver('rosa');
+    expect(p.s.misiones.ofrenda).toBe(4);
+  });
+
   it('tient dans le code de sauvegarde', () => {
     const o = orders(q, objetoIds(data));
     expect(o.voces.length).toBeLessThanOrEqual(LIMITS.voces);

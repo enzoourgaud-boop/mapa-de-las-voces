@@ -17,7 +17,8 @@ TILE_ORDER = eval(re.search(r'TESELAS = (\[.*?\]);', (ROOT / 'src' / 'world' / '
 GID = {n: i + 1 for i, n in enumerate(TILE_ORDER)}
 # ce qui bloque le passage (le reste se traverse)
 LIBRE = {'cesped', 'cesped2', 'flores', 'camino', 'adoquin', 'baldosa', 'calle', 'raya-h', 'raya-v', 'cebra', 'puente', 'farola-alta',
-         'naranjo-alto', 'arbol-alto', 'cesta', 'plano', 'hierba', 'hierba2', 'florecillas', 'guijarros', 'grande-no', 'grande-ne'}
+         'naranjo-alto', 'arbol-alto', 'cesta', 'plano', 'hierba', 'hierba2', 'florecillas', 'guijarros', 'grande-no', 'grande-ne',
+         'retrato-trenzas', 'retrato-gafas', 'retrato-bigote', 'retrato-barba'}
 BLOQUEA = set(TILE_ORDER) - LIBRE
 CODE = {
     's': 'adoquin', 'B': 'baldosa', 'g': 'cesped', 'G': 'cesped2', 'f': 'flores', 'p': 'camino', 'c': 'calle', '-': 'raya-h', '|': 'raya-v',
@@ -31,6 +32,8 @@ CODE = {
     ',': 'hierba', ';': 'hierba2', '*': 'florecillas', ':': 'guijarros', '1': 'girasol', '2': 'flor-roja', '3': 'margarita', '4': 'mata',
     '5': 'helecho', '6': 'tocon', '7': 'roca', '8': 'roca-gris', '9': 'maceta',
     '@no': 'grande-no', '@ne': 'grande-ne', '@so': 'grande-so', '@se': 'grande-se',
+    # la fête (5e La familia) : ofrenda, bougies, courge
+    'O': 'altar', 'J': 'velas', 'Q': 'calabaza',
     '(': 'tejado-i', ')': 'tejado-d', '[': 'tejado-bajo-i', ']': 'tejado-bajo-d', '{': 'pared-i', '}': 'pared-d',
 }
 
@@ -363,6 +366,18 @@ def pueblo():
         m.grande(x, y)
     for x, y, c in [(16, 18, '6'), (13, 22, '7'), (17, 23, '8'), (12, 16, '4'), (16, 15, '5'), (18, 21, '4'), (31, 20, '5'), (26, 22, '3'), (20, 17, '2')]:
         m.alto[y][x] = c
+
+    # Día de Muertos : l'ofrenda au nord de la plaza, ses quatre photos (deux cherchées, deux leurres), bougies et courges
+    m.row(9, 14, 'OOOO')
+    for x, y in [(13, 9), (18, 9), (3, 7), (5, 8), (10, 7), (12, 7), (22, 7), (24, 8), (2, 9), (6, 9), (1, 12), (5, 12), (25, 10), (29, 10), (26, 13), (30, 13),
+                 (22, 20), (26, 21), (7, 14), (9, 17)]:
+        m.alto[y][x] = 'J'
+    for x, y in [(7, 5), (17, 4), (14, 17), (22, 16), (31, 4), (24, 14)]:
+        if m.alto[y][x] == '.':
+            m.alto[y][x] = 'Q'
+    # le premier est un leurre : dans un ancien code de sauvegarde, sa place était celle du Silencio
+    for x, n in [(15, 'gafas'), (16, 'trenzas'), (17, 'barba'), (18, 'bigote')]:
+        m.obj(f'retrato-{n}', 'objeto', x, 10, tesela=f'retrato-{n}')
 
     m.obj('inicio', 'inicio', 5, 5)
     m.obj('lucia', 'npc', 4, 4)

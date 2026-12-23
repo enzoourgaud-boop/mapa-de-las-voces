@@ -1342,12 +1342,12 @@
    "firstgid": 1,
    "name": "teselas",
    "image": "../../../../public/graficos/teselas.png",
-   "imagewidth": 1216,
+   "imagewidth": 1328,
    "imageheight": 16,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 76,
-   "columns": 76,
+   "tilecount": 83,
+   "columns": 83,
    "margin": 0,
    "spacing": 0,
    "tiles": [
@@ -1937,6 +1937,39 @@
     {
      "id": 75,
      "type": "grande-se",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 76,
+     "type": "altar",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 77,
+     "type": "velas",
+     "properties": [
+      {
+       "name": "bloquea",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 78,
+     "type": "calabaza",
      "properties": [
       {
        "name": "bloquea",

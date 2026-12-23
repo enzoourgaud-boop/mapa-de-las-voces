@@ -56,3 +56,11 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 - ☐ **L'architecture est inventée**, dans un goût espagnol et surtout andalou : murs blanchis à la chaux avec un bas de mur coloré, tuiles canal, pots de géraniums accrochés au mur, bougainvillées, frises d'azulejos, orangers dans leur carré de terre, arcs rouges et blancs à Córdoba, muraille rouge à Granada. Les mêmes maisons servent au village de Lucía (Valencia) : à toi de dire si c'est gênant.
 - ☐ **La boîte aux lettres est jaune**, comme celles de la poste espagnole.
 - ☐ **Fonds de combat** : silhouettes inventées (une tour et le fleuve à Sevilla, un pont à arches à Córdoba, un palais rouge et des montagnes enneigées à Granada).
+
+## Le Día de Muertos dans le quartier de Lucía (5e · La familia)
+
+- ☐ **Une fête mexicaine à Valencia** : le texte étudié place Lucía à Valencia, en Espagne. Je l'y ai laissée ; Totopo dit seulement que son quartier « fête le Día de Muertos, une fête qui vient du Mexique ». Le texte étudié n'en parle pas.
+- ☐ **L'ofrenda** : trois marches, arche de fleurs, bougies, papel picado, crânes en sucre, pain rond (pan de muerto) et photos ; pétales orange (cempasúchil) sur les chemins. Dessins originaux, aucun personnage ni décor de film. Les courges, les façades vives et les papillons orange sont des choix de décor.
+- ☐ **Mission « La ofrenda de la familia »** (inventée) : les parents de Rosa ne sont pas dans le texte. Indices : « tiene el pelo blanco y lleva trenzas, pero no lleva gafas » ; « tiene el pelo negro y lleva bigote, pero no lleva barba ».
+- ☐ **Mots nouveaux** : *ofrenda*, *foto*, *bisabuela*, « recordamos », « ha mezclado » (compris grâce à la traduction de Totopo).
+- ☐ **« Hoy es domingo y es el Día de Muertos »** : le 1er novembre 2026 est bien un dimanche ; à changer si tu veux que la phrase reste vraie une autre année.
