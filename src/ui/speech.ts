@@ -3,7 +3,7 @@
  * pour ne dépendre d'aucune voix installée sur l'appareil ni d'aucun service en ligne.
  */
 
-import { bajarMusica } from './sonido';
+import { bajarMusica } from './instrumentos';
 
 /** Fichier d'une phrase. Même règle que `nombre` dans scripts/voces.py. */
 export const archivo = (text: string) =>

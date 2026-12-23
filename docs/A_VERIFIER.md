@@ -68,3 +68,7 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 ## Les voix enregistrées (questions d'écoute)
 
 - ☐ **19 phrases à écouter** (`public/voces/`) : voix de synthèse d'homme, accent d'Espagne. Une reconnaissance vocale les a toutes bien réécrites, mais aucune oreille humaine ne les a validées, surtout les six mots épelés (jardín, helado, zorro, uva, España, guitarra).
+
+## Les musiques
+
+- ☐ **Six morceaux à écouter** : composés pour le jeu, vérifiés par le calcul (justesse, harmonie, volume), pas à l'oreille. Aucun air existant n'a été repris volontairement ; dis-le si l'un d'eux t'en rappelle un.
