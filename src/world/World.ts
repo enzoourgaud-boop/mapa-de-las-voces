@@ -5,10 +5,13 @@
  */
 import * as Phaser from 'phaser';
 import type { Quartier, TiledMap } from '../engine/quartier';
+import { ambiente } from './ambiente';
 import { PERSONAJES, TESELAS } from './graficos';
 import { type Dir, Grid, STEP } from './grid';
 
 const T = 16;
+/** Le monde est calculé 4 fois plus fin que ses pixels : à l'écran, ils restent tous de la même taille et le défilement est doux. */
+const Z = 4;
 const DIRS: Dir[] = ['abajo', 'izquierda', 'derecha', 'arriba'];
 /** Ligne de chaque personnage dans personajes.png. */
 const SHEET_ROW: Record<string, number> = Object.fromEntries(PERSONAJES.map((p, i) => [p, i]));
@@ -52,6 +55,8 @@ export interface WorldOptions {
   parent: HTMLElement;
   quartier: Quartier;
   map: TiledMap;
+  /** Nom de la carte (sevilla, pueblo…) : celui de ses images. */
+  id: string;
   /** Le monde attend (dialogue ou question à l'écran). */
   paused(): boolean;
   /** L'élève parle à un habitant, examine un objet, ou entre dans une gare. */
@@ -82,9 +87,9 @@ class Plaza extends Phaser.Scene {
   private routeTalk = false;
   private target?: Phaser.GameObjects.Rectangle;
   private bangs = new Map<string, Phaser.GameObjects.Image>();
-  /** Au bord de l'écran : « ! » et flèche vers un habitant qui attend hors de la vue. */
   /** Ombre douce sous chaque personnage : il pose sur le sol (DA épurée). */
   private sombras = new Map<Phaser.GameObjects.GameObject, Phaser.GameObjects.Image>();
+  /** Au bord de l'écran : « ! » et flèche vers un habitant qui attend hors de la vue. */
   private pistas = new Map<string, [Phaser.GameObjects.Image, Phaser.GameObjects.Image]>();
   private tint?: Tint;
   /** Demandes reçues avant que la scène soit prête (l'interface peut parler au monde avant son premier affichage). */
@@ -97,29 +102,14 @@ class Plaza extends Phaser.Scene {
   }
 
   preload() {
-    this.load.image('teselas', 'graficos/teselas.png');
+    // le décor est peint d'avance par scripts/pintar.py : une image sous les personnages, une au-dessus
+    for (const c of ['suelo', 'techo']) this.load.image(c, `graficos/mapas/${this.opts.id}-${c}.png`);
     this.load.spritesheet('cosas', 'graficos/teselas.png', { frameWidth: T, frameHeight: T });
     this.load.spritesheet('personajes', 'graficos/personajes.png', { frameWidth: T, frameHeight: T });
-    this.load.tilemapTiledJSON('mapa', this.opts.map);
   }
 
   create() {
-    const map = this.add.tilemap('mapa');
-    const tiles = map.addTilesetImage('teselas', 'teselas')!;
-    map.createLayer('suelo', tiles);
-    // ombres portées : la silhouette de tout ce qui se dresse (arbres, maisons, réverbères), décalée et couleur nuit
-    const alto = map.getLayer('alto');
-    if (alto) {
-      const sombra = map.createBlankLayer('sombra', tiles, 3, 3);
-      // l'eau et le pont sont à plat : pas d'ombre
-      const plano = new Set(TESELAS.flatMap((n, i) => (n.startsWith('agua') || ['puente', 'hierba', 'hierba2', 'florecillas', 'guijarros'].includes(n) ? [tiles.firstgid + i] : [])));
-      sombra?.putTilesAt(alto.data.map(r => r.map(t => (plano.has(t.index) ? -1 : t.index))), 0, 0).setAlpha(0.3);
-      sombra?.forEachTile(t => {
-        t.tint = 0x1a0f2b;
-        t.tintMode = Phaser.TintModes.FILL;
-      });
-    }
-    map.createLayer('alto', tiles);
+    this.add.image(0, 0, 'suelo').setOrigin(0);
     this.grid = new Grid(this.opts.map);
     for (const id of this.opts.gone ?? []) this.grid.gone.add(id);
     // les objets sont dessinés avec leur tuile
@@ -145,14 +135,19 @@ class Plaza extends Phaser.Scene {
     for (const [id, c] of this.grid.npcs) {
       if (this.grid.gone.has(id)) continue;
       const sprite = this.opts.quartier.npcs[id]?.sprite ?? 'florista';
-      this.items.set(id, sombra(this.add.sprite(...at(c.x, c.y), 'personajes', SHEET_ROW[sprite] * 8).play(`${sprite}-abajo`)));
+      const npc = sombra(this.add.sprite(...at(c.x, c.y), 'personajes', SHEET_ROW[sprite] * 8));
+      this.items.set(id, npc);
+      if (this.reduced()) continue;
+      // le Silencio flotte ; les habitants se tiennent tranquilles et jettent un œil autour d'eux de temps en temps
+      if (sprite === 'silencio') this.tweens.add({ targets: npc, y: npc.y - 3, duration: 900, ease: 'Sine.easeInOut', yoyo: true, repeat: -1 });
+      else this.vida(npc, sprite);
     }
     this.pos = this.opts.start && this.grid.free(this.opts.start.x, this.opts.start.y) ? { ...this.opts.start } : { ...this.grid.start };
     this.dogPos = { x: this.pos.x, y: Math.min(this.grid.h - 1, this.pos.y + 1) };
     this.dog = sombra(this.add.sprite(...at(this.dogPos.x, this.dogPos.y), 'personajes', SHEET_ROW.totopo * 8 + 6));
     this.player = sombra(this.add.sprite(...at(this.pos.x, this.pos.y), 'personajes', SHEET_ROW.jugador * 8 + 6));
-    // le haut des réverbères passe au-dessus des personnages
-    map.createLayer('techo', tiles)?.setDepth(10);
+    // feuillages et haut des réverbères : au-dessus des personnages
+    this.add.image(0, 0, 'techo').setOrigin(0).setDepth(10);
     // au bout de chaque chemin vers un autre quartier : une flèche qui bouge vers le bord (le nom du lieu s'affiche sous la carte)
     const f = this.add.graphics();
     f.fillStyle(0x1a0f2b).fillRect(0, 2, 6, 5).fillTriangle(5, 0, 11, 4.5, 5, 9);
@@ -166,22 +161,21 @@ class Plaza extends Phaser.Scene {
     }
 
     const cam = this.cameras.main;
+    cam.setZoom(Z);
     cam.setBounds(0, 0, this.grid.w * T, this.grid.h * T);
     cam.centerOn(this.player.x, this.player.y); // déjà sur l'élève : pas de glissement depuis le coin de la carte
     cam.startFollow(this.player, true, 0.2, 0.2);
     if (!this.reduced()) cam.fadeIn(500, 26, 15, 43);
-    // poussière de lumière qui flotte dans l'air (rien avec les animations réduites)
-    if (!this.reduced()) {
-      const m = this.add.graphics();
-      m.fillStyle(0xfff1dc).fillRect(0, 0, 1, 1);
-      m.generateTexture('mota', 1, 1);
-      m.destroy();
-      this.add.particles(0, 0, 'mota', {
-        x: { min: 0, max: this.grid.w * T }, y: { min: 0, max: this.grid.h * T },
-        lifespan: 6000, frequency: 140, speedX: { min: -3, max: 3 }, speedY: { min: -5, max: -1 },
-        alpha: { values: [0, 0.7, 0], interpolation: 'catmull' }, blendMode: 'ADD',
-      }).setDepth(8);
-    }
+    // l'air, l'eau, la lumière (rien avec les animations réduites)
+    if (!this.reduced()) ambiente(this, this.opts.id, this.opts.map);
+    // ordinateur sans carte graphique : on calcule moins fin (×3, puis ×2) plutôt que de laisser le jeu ramer
+    let z = Z;
+    const mide = this.time.addEvent({ delay: 1500, loop: true, callback: () => {
+      if (this.game.loop.actualFps >= 50) return;
+      this.scale.setGameSize(240 * --z, 160 * z);
+      cam.setZoom(z).centerOn(this.player.x, this.player.y);
+      if (z === 2) mide.remove();
+    } });
     // le Silencio a volé les couleurs : elles reviennent avec les voix (filtre WebGL ; sans WebGL, le monde reste en couleurs)
     try {
       this.tint = (cam as unknown as { filters?: { internal: { addColorMatrix(): Tint } } }).filters?.internal.addColorMatrix();
@@ -254,6 +248,18 @@ class Plaza extends Phaser.Scene {
     this.opts.onMove?.(this.pos.x, this.pos.y, d);
   }
 
+  /** Un habitant regarde autour de lui, puis revient vers nous. */
+  private vida(npc: Phaser.GameObjects.Sprite, sprite: string) {
+    this.time.delayedCall(Phaser.Math.Between(2500, 9000), () => {
+      if (!npc.active) return;
+      if (!this.opts.paused()) {
+        npc.setFrame(SHEET_ROW[sprite] * 8 + Phaser.Math.RND.pick([2, 4]));
+        this.time.delayedCall(Phaser.Math.Between(700, 1600), () => npc.active && !this.opts.paused() && npc.setFrame(SHEET_ROW[sprite] * 8));
+      }
+      this.vida(npc, sprite);
+    });
+  }
+
   marks(ids: string[]) {
     if (!this.grid) return void (this.early.marks = ids);
     for (const [id, b] of this.bangs) if (!ids.includes(id)) (b.destroy(), this.bangs.delete(id), this.quitaPista(id));
@@ -273,7 +279,7 @@ class Plaza extends Phaser.Scene {
     const npc = this.items.get(id);
     if (npc) this.tweens.add({ targets: npc, y: c.y * T + T / 2 - 4, duration: 140, ease: 'Quad.easeOut', yoyo: true, repeat: 2, onComplete: () => npc.setY(c.y * T + T / 2) });
     for (let k = 0; k < 6; k++) {
-      const n = this.add.text(c.x * T + T / 2, c.y * T, '♪', { fontFamily: 'sans-serif', fontSize: '10px', color: ['#ffd23f', '#ff3d8b', '#22d1c6'][k % 3] }).setOrigin(0.5).setDepth(7);
+      const n = this.add.text(c.x * T + T / 2, c.y * T, '♪', { fontFamily: 'sans-serif', fontSize: '10px', resolution: Z, color: ['#ffd23f', '#ff3d8b', '#22d1c6'][k % 3] }).setOrigin(0.5).setDepth(7);
       this.tweens.add({ targets: n, x: n.x + (k - 2.5) * 6, y: n.y - 18 - (k % 2) * 6, alpha: 0, duration: 1100, delay: k * 90, onComplete: () => n.destroy() });
     }
   }
@@ -283,7 +289,7 @@ class Plaza extends Phaser.Scene {
     if (!this.tint) return;
     this.tint.colorMatrix.reset();
     // gris au départ, mais jamais complètement : il faut lire la carte
-    this.tint.colorMatrix.saturate(-0.55 * (1 - Math.max(0, Math.min(1, ratio))));
+    this.tint.colorMatrix.saturate(-0.28 * (1 - Math.max(0, Math.min(1, ratio))));
   }
 
   /** Parle à l'habitant de la case d'en face. */
@@ -291,7 +297,12 @@ class Plaza extends Phaser.Scene {
     if (this.opts.paused() || this.moving) return;
     const [dx, dy] = STEP[this.facing];
     const what = this.grid.thingAt(this.pos.x + dx, this.pos.y + dy);
-    if (what) this.opts.onTalk(what);
+    if (!what) return;
+    // on se regarde pour se parler
+    const npc = what.kind === 'npc' ? this.items.get(what.id) : undefined;
+    const fila = SHEET_ROW[this.opts.quartier.npcs[what.id]?.sprite ?? ''];
+    if (npc && fila !== undefined) npc.setFrame(fila * 8 + [3, 2, 1, 0][DIRS.indexOf(this.facing)] * 2);
+    this.opts.onTalk(what);
   }
 
   remove(id: string) {
@@ -386,6 +397,8 @@ class Plaza extends Phaser.Scene {
     this.moving = true;
     this.tweens.killTweensOf(this.player); // un « toc » encore en cours ne doit pas ramener l'élève en arrière
     this.player.play(`jugador-${d}`, true);
+    // de face et de dos, un pas sur deux est en miroir : jambe gauche, jambe droite
+    this.player.setFlipX((d === 'arriba' || d === 'abajo') && (nx + ny) % 2 === 0);
     this.dog.play(`totopo-${dogDir}`, true);
     const dur = PASO;
     const fin = () => {
@@ -416,8 +429,8 @@ export function startWorld(opts: WorldOptions): WorldApi {
     type: Phaser.AUTO,
     parent: opts.parent,
     // vue rapprochée : 15 × 10 cases, les personnages sont plus grands
-    width: 240,
-    height: 160,
+    width: 240 * Z,
+    height: 160 * Z,
     pixelArt: true,
     backgroundColor: '#1a0f2b',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },

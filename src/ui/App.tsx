@@ -266,6 +266,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
         parent: worldRef.current!,
         quartier,
         map: data.maps[mapa],
+        id: mapa,
         start: prog.s.pos,
         gone: prog.s.cogidos,
         paused: () => busy.current,

@@ -6,7 +6,6 @@ Totopo, le Silencio, le panier, le plan, le pont, la gare, les arcs.
 Les packs ne sont pas dans le dépôt : télécharge-les (gratuits) et décompresse-les, puis lance
     python3 scripts/atlas.py <dossier tiny-town> <dossier rpg-urban-pack> [<dossier Ninja Adventure/Backgrounds/Tilesets>]
 Avec le 3e dossier (pack « Ninja Adventure », CC0, pixel-boy.itch.io), sols, maisons, arbres et eau en viennent.
-Attention : la palette des personnages bouge un peu avec ce 3e dossier ; garder public/graficos/personajes.png de git.
 Produit public/graficos/teselas.png, public/graficos/personajes.png et src/world/graficos.ts.
 """
 import colorsys
@@ -150,6 +149,18 @@ def paletizar(im):
     return im
 
 
+def perfilar(im):
+    """Contour extérieur prune sombre, le même que celui des décors peints (scripts/pintar.py) : le personnage se détache."""
+    out, d = im.copy(), im.load()
+    o = out.load()
+    vacio = lambda x, y: not (0 <= x < T and 0 <= y < T) or d[x, y][3] == 0
+    for y in range(T):
+        for x in range(T):
+            if d[x, y][3] and any(vacio(x + a, y + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                o[x, y] = (46, 27, 58, 255)
+    return out
+
+
 def tonos(tiles, nombres, n=4):
     """Ajoute à la palette les n couleurs les plus présentes de ces sols."""
     from collections import Counter
@@ -272,14 +283,6 @@ def main(town_dir, urban_dir, ninja_dir=None):
     for base, fam in [('cesped', ['cesped', 'cesped2', 'flores']), ('calle', ['calle', 'raya-h', 'raya-v', 'cebra']),
                       ('baldosa', ['baldosa']), ('adoquin', ['adoquin']), ('camino', ['camino'])]:
         calmar(tiles, base, fam)
-    # chaque sol garde ses propres tons (sinon deux tons voisins tombent sur deux couleurs de la palette : mouchetures)
-    for fam in [['cesped', 'cesped2'], ['calle', 'raya-h', 'raya-v'], ['baldosa'], ['adoquin'], ['camino'], ['agua']]:
-        tonos(tiles, fam)
-    sheet = Image.new('RGBA', (T * len(tiles), T), (0, 0, 0, 0))
-    for i, im in enumerate(tiles.values()):
-        sheet.paste(paletizar(im), (i * T, 0))
-    sheet.save(OUT / 'teselas.png')
-
     # personnages : 4 directions × 2 images (immobile, pas), comme avant
     # dans le pack urbain : 6 personnages de 3 lignes ; colonnes 23 gauche, 24 face, 25 dos, 26 droite
     cols = {'abajo': 24, 'izquierda': 23, 'derecha': 26, 'arriba': 25}
@@ -339,11 +342,20 @@ def main(town_dir, urban_dir, ninja_dir=None):
     cast = {n: [paletizar(f) for f in fr] for n, fr in cast.items()}
     for (a, b), e in avant.items():
         assert ecarts(cast[a], cast[b]) >= e * 0.5, f'palette : {a} et {b} se ressemblent trop ({e} → {ecarts(cast[a], cast[b])})'
+    cast = {n: [perfilar(f) for f in fr] for n, fr in cast.items()}
     chars = Image.new('RGBA', (T * 8, T * len(cast)), (0, 0, 0, 0))
     for r, frames in enumerate(cast.values()):
         for c, im in enumerate(frames):
             chars.paste(im, (c * T, r * T))
     chars.save(OUT / 'personajes.png')
+
+    # chaque sol garde ses propres tons (sinon deux tons voisins tombent sur deux couleurs de la palette : mouchetures)
+    for fam in [['cesped', 'cesped2'], ['calle', 'raya-h', 'raya-v'], ['baldosa'], ['adoquin'], ['camino'], ['agua']]:
+        tonos(tiles, fam)
+    sheet = Image.new('RGBA', (T * len(tiles), T), (0, 0, 0, 0))
+    for i, im in enumerate(tiles.values()):
+        sheet.paste(paletizar(im), (i * T, 0))
+    sheet.save(OUT / 'teselas.png')
 
     (ROOT / 'src' / 'world' / 'graficos.ts').write_text(
         '/** Fichier généré par scripts/atlas.py : ordre des tuiles et des personnages dans les images. Ne pas modifier à la main. */\n'

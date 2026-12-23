@@ -289,7 +289,7 @@ def granada():
     # la colline : grands arbres, rochers, fleurs ; dans les jardins du palais, tournesols et marguerites
     for x, y in [(5, 5), (0, 8)]:
         m.grande(x, y)
-    for x, y, c in [(7, 8, '1'), (8, 6, '2'), (5, 9, '3'), (8, 10, '4'), (9, 1, '5'), (8, 2, '9'), (4, 7, '7'), (13, 1, '1'), (14, 5, '3'), (16, 5, '2'), (12, 8, '4'), (11, 10, '4'), (21, 10, '1'), (22, 10, '2'), (0, 5, '8')]:
+    for x, y, c in [(7, 8, '1'), (8, 6, '2'), (5, 9, '3'), (8, 10, '4'), (9, 1, '5'), (8, 2, '9'), (4, 7, '7'), (13, 1, '1'), (14, 5, '3'), (16, 5, '2'), (11, 10, '4'), (21, 10, '1'), (22, 10, '2'), (0, 5, '8')]:
         m.alto[y][x] = c
 
     m.obj('inicio', 'inicio', 2, 3)
@@ -451,7 +451,7 @@ def colegio():
     m.rect('suelo', 0, 20, 30, 2, 'c')
     for x in range(1, 30, 4):
         m.suelo[21][x] = '-'
-    m.alto[20][11] = 'e'
+    m.alto[18][12] = 'e'
 
     m.obj('inicio', 'inicio', 14, 17)
     m.obj('sara', 'npc', 17, 16)

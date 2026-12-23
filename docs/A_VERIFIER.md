@@ -50,3 +50,9 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 - ☐ **« Querida familia »** : le texte manque, je n'ai utilisé que le vocabulaire de la fiche (hijo único, prima, tío). Envoie-le si tu veux des questions dessus.
 - ☐ **Pas encore dans le jeu** : la comparaison (*más… que*), ser / estar et le caractère, prévus par la progression mais absents des documents reçus ; la famille Madrigal de la tâche finale (personnages d'un film : je ne les mets pas dans le jeu).
 - ☐ **Images des associations** (👨 👩 👵 🐶 👓 🧢 🧔) : emoji choisis par moi.
+
+## Décors peints (toutes les cartes)
+
+- ☐ **L'architecture est inventée**, dans un goût espagnol et surtout andalou : murs blanchis à la chaux avec un bas de mur coloré, tuiles canal, pots de géraniums accrochés au mur, bougainvillées, frises d'azulejos, orangers dans leur carré de terre, arcs rouges et blancs à Córdoba, muraille rouge à Granada. Les mêmes maisons servent au village de Lucía (Valencia) : à toi de dire si c'est gênant.
+- ☐ **La boîte aux lettres est jaune**, comme celles de la poste espagnole.
+- ☐ **Fonds de combat** : silhouettes inventées (une tour et le fleuve à Sevilla, un pont à arches à Córdoba, un palais rouge et des montagnes enneigées à Granada).

@@ -10,7 +10,8 @@
 /* la carte garde ses pixels nets et tient dans l'écran */
 /* la carte à sa juste proportion (15 × 10 cases) : pas de bandes noires, pas de gros cadre, une ombre douce la détache */
 .lienzo { --hmax: calc(100vh - 200px); width: min(100%, var(--hmax) * 1.5); aspect-ratio: 3 / 2; margin: 0 auto; border-radius: 12px; overflow: hidden; background: var(--noche); box-shadow: 0 0 0 2px var(--noche-3), 0 12px 32px rgba(0, 0, 0, .45); }
-.lienzo canvas { image-rendering: pixelated; display: block; }
+/* le jeu est calculé 4 fois plus grand que ses pixels, puis réduit en douceur : tous les pixels ont la même taille à toute largeur d'écran */
+.lienzo canvas { image-rendering: auto !important; display: block; }
 /* bords de la vue à peine assombris : le regard reste au centre */
 .lienzo { position: relative; }
 .lienzo::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 36px rgba(26, 15, 43, .4); }
@@ -51,7 +52,9 @@
 }
 
 /* --- étape 1 : profils, journal, conversations à choix, Totopo --- */
-.perfiles { max-width: 640px; margin: 0 auto; padding-top: 40px; }
+.perfiles { max-width: 640px; margin: 24px auto 0; padding: 16px 20px; border-radius: var(--r); background: rgba(26, 15, 43, .88); }
+/* l'accueil : le village peint, la nuit, au bas de l'écran ; le texte reste sur le ciel sombre */
+body:has(.perfiles) { background: var(--noche) url(/graficos/mapas/portada.png) 50% 100% / cover no-repeat; image-rendering: pixelated; }
 .campo { font: 700 1.1rem var(--body); padding: 10px 12px; border-radius: 10px; border: 3px solid var(--noche-3); background: var(--papel); color: var(--tinta); min-width: 0; flex: 1 1 160px; }
 .barra { flex-wrap: wrap; padding-right: 56px; } /* place pour le bouton ⚙️ fixé en haut à droite */
 .barra .chip:first-of-type { margin-left: auto; }
@@ -88,10 +91,13 @@
 .panel.combate { max-height: calc(100vh - 20px); width: min(820px, calc(100% - 16px)); }
 .cb-escena {
   --s: 5; position: relative; flex: 0 0 auto; height: clamp(170px, 34vh, 280px); border-radius: 10px; overflow: hidden;
-  background: linear-gradient(#f6c77d, #e88f5a 55%, #8fbf6a 55%, #6fa14f);
+  /* paysage peint (scripts/paisajes.py), avec des pixels de la même taille que les personnages */
+  background: #78a94c url(/graficos/mapas/combate-pueblo.png) 50% 100% / calc(240px * var(--s)) auto repeat-x; image-rendering: pixelated;
 }
-.cb-escena.cordoba { background: linear-gradient(#f3d9a2, #d9895f 55%, #c9a46a 55%, #a7834d); }
-.cb-escena.granada { background: linear-gradient(#b9d7ef, #8bb3d9 55%, #7fb26a 55%, #5b8f4c); }
+.cb-escena.sevilla { background-image: url(/graficos/mapas/combate-sevilla.png); }
+.cb-escena.cordoba { background-image: url(/graficos/mapas/combate-cordoba.png); }
+.cb-escena.granada { background-image: url(/graficos/mapas/combate-granada.png); }
+.cb-escena.colegio { background-image: url(/graficos/mapas/combate-colegio.png); }
 @media (max-width: 640px) { .cb-escena { --s: 4; height: clamp(150px, 28vh, 220px); } }
 
 .cb-sprite {
@@ -103,7 +109,7 @@
 .cb-lado { position: absolute; width: calc(48px * var(--s)); height: calc(24px * var(--s)); }
 .cb-lado.cb-ene { right: 6%; top: 10%; }
 .cb-lado.cb-yo { left: 4%; bottom: 2%; }
-.cb-suelo { position: absolute; left: 0; right: 0; bottom: 0; height: calc(8px * var(--s)); border-radius: 50%; background: rgba(40, 60, 30, .35); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .15); }
+.cb-suelo { position: absolute; left: 0; right: 0; bottom: 0; height: calc(8px * var(--s)); border-radius: 50%; background: rgba(46, 27, 58, .38); }
 .cb-lado .cb-grande { left: calc(12px * var(--s)); bottom: calc(3px * var(--s)); animation: respira 1.6s ease-in-out infinite; }
 .cb-lado.cb-yo .cb-grande { left: calc(10px * var(--s)); }
 .cb-lado .cb-perro { left: calc(24px * var(--s)); bottom: calc(1px * var(--s)); animation: respira 1.2s ease-in-out infinite; }
