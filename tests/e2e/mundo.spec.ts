@@ -354,3 +354,37 @@ test('5e La familia : l’ofrenda, retrouver la photo décrite et la rapporter �
   await page.keyboard.press('Space');
   await expect(page.locator('.dialogo-mundo .replica')).toContainText('es mi madre');
 });
+
+test('question d’écoute : la phrase enregistrée se lit, même hors ligne, sans jamais afficher la réponse', async ({ page, context }) => {
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      (window as unknown as { voz: HTMLMediaElement }).voz = this;
+      return play.call(this);
+    };
+  });
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await start(page, 'Oreille');
+  await position(page);
+  // un habitant qui a retrouvé sa voix fait réviser la question d'écoute ratée
+  await page.evaluate(() => {
+    const k = Object.keys(localStorage).find(x => x.startsWith('mapa:save:') && x.endsWith(':sevilla'))!;
+    localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), voces: ['vecina'], missed: ['sev-eco-biblioteca'], mapa: 'cordoba', abiertos: ['sevilla', 'cordoba'], pos: null }));
+  });
+  await context.setOffline(true);
+  await page.reload();
+  const vamos = page.getByRole('button', { name: '¡Vamos!' });
+  await vamos.or(page.locator('.lienzo[data-pos]')).first().waitFor();
+  if (await vamos.isVisible()) await vamos.click();
+  await position(page);
+  await walkTo(page, 'vecina');
+  await page.keyboard.press('Space');
+  await advance(page);
+  await expect(page.locator('.qa')).toHaveAttribute('data-qid', 'sev-eco-biblioteca');
+  const oida = () => page.evaluate(() => { const v = (window as unknown as { voz?: HTMLMediaElement }).voz; return v ? [v.currentTime > 0.2, v.playbackRate] : null; });
+  await expect.poll(oida).toEqual([true, 1]);
+  await page.getByRole('button', { name: /Plus lentement/ }).click();
+  await expect.poll(oida).toEqual([true, 0.65]);
+  await expect(page.locator('.flash-texto')).toHaveCount(0);
+  await context.setOffline(false);
+});

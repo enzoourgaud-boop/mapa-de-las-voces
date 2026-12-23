@@ -31,7 +31,7 @@ export default defineConfig({
       },
       workbox: {
         // tout le jeu (Phaser compris, ≈ 1,6 Mo) est mis en cache au premier chargement : il marche ensuite sans connexion
-        globPatterns: ['**/*.{js,css,html,woff2,png,svg,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,woff2,png,svg,mp3,webmanifest}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,

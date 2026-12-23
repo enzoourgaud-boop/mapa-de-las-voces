@@ -33,7 +33,6 @@ function cargar() {
   return out.sort((a, b) => rango(a.data?.quartier) - rango(b.data?.quartier));
 }
 const NO_SCENES = { decors: [], objects: [] };
-const VOICES = ['es-ES', 'es-MX', 'es'];
 
 /** Petite mémoire locale (profils, progression, options). Peut être indisponible : le jeu marche quand même. */
 export const store = {
@@ -630,7 +629,6 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
                 fb={talk.quiz.fb}
                 onAnswer={answer}
                 scenes={NO_SCENES}
-                voices={VOICES}
                 hidden={talk.quiz.hidden}
                 help={talk.quiz.help ? <p class="pista">🐾 {talk.quiz.help}</p> : !talk.quiz.fb && (
                   <button class="btn sec ayuda" disabled={prog.s.huesos <= 0} onClick={totopoHelp}>🐾 Aide de Totopo (−1 🦴)</button>

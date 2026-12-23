@@ -3,7 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Asked } from '../engine/bank';
 import type { Question, SceneRef, Scenes } from '../engine/schema';
 import { pointerDrag } from './drag';
-import { canSpeak, speak, stopSpeaking, voicesReady } from './speech';
+import { cargar, speak, stopSpeaking } from './speech';
 
 const FR_POS: Record<string, string> = {
   arriba: 'en haut', abajo: 'en bas', fondo: 'au fond', segundo: 'au second plan', primero: 'au premier plan',
@@ -341,26 +341,27 @@ export function PlaceBoard({ q, asked, scenes, done, onSubmit }: {
 
 /* ======================= Écoute ======================= */
 
-/** Lecture à voix haute ; à défaut de voix espagnole, la phrase s'affiche quelques secondes. */
-export function ListenBar({ text, voices, auto }: { text: string; voices: string[]; auto: boolean }) {
+/** Phrase enregistrée ; si le son ne peut pas être chargé, elle s'affiche quelques secondes. */
+export function ListenBar({ text, auto }: { text: string; auto: boolean }) {
   const [state, setState] = useState<'wait' | 'voice' | 'flash' | 'hidden'>('wait');
   const [shown, setShown] = useState(0);
-  // la voix n'a pas pu parler : lecture éclair
-  const fail = () => setState(st => (st === 'voice' ? 'flash' : st));
+  const [url, setUrl] = useState('');
+  const fail = () => setState(st => (st === 'hidden' ? st : 'flash'));
   useEffect(() => {
-    let alive = true;
+    let alive = true, u = '';
     setState('wait');
     setShown(0);
-    voicesReady().then(() => {
-      if (!alive) return;
-      if (canSpeak(voices)) {
-        setState('voice');
-        if (auto) speak(text, voices, 0.9, fail);
-      } else setState('flash');
-    });
+    cargar(text).then(x => {
+      u = x;
+      if (!alive) return URL.revokeObjectURL(u);
+      setUrl(u);
+      setState('voice');
+      if (auto) speak(u, 1, fail);
+    }).catch(() => alive && fail());
     return () => {
       alive = false;
       stopSpeaking();
+      if (u) URL.revokeObjectURL(u);
     };
   }, [text]);
   useEffect(() => {
@@ -373,17 +374,17 @@ export function ListenBar({ text, voices, auto }: { text: string; voices: string
   if (state === 'voice')
     return (
       <div class="escucha" role="group" aria-label="Écoute">
-        <button class="btn altavoz" onClick={() => speak(text, voices, 0.9, fail)}>
+        <button class="btn altavoz" onClick={() => speak(url, 1, fail)}>
           🔊 Écouter
         </button>
-        <button class="btn sec" onClick={() => speak(text, voices, 0.6, fail)}>
+        <button class="btn sec" onClick={() => speak(url, 0.65, fail)}>
           🐢 Plus lentement
         </button>
       </div>
     );
   return (
     <div class="escucha sin-voz">
-      <p class="muted">Pas de voix espagnole disponible sur cet appareil : lis la phrase, elle disparaît au bout de 5 secondes. <small>(Sous Windows : Paramètres › Heure et langue › Voix › ajouter une voix espagnole.)</small></p>
+      <p class="muted">Le son n'a pas pu être chargé : lis la phrase, elle disparaît au bout de 5 secondes.</p>
       {state === 'flash' ? (
         <p class="flash-texto" lang="es">
           « {text} »

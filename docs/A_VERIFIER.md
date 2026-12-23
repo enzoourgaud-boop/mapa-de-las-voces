@@ -64,3 +64,7 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 - ☐ **Mission « La ofrenda de la familia »** (inventée) : les parents de Rosa ne sont pas dans le texte. Indices : « tiene el pelo blanco y lleva trenzas, pero no lleva gafas » ; « tiene el pelo negro y lleva bigote, pero no lleva barba ».
 - ☐ **Mots nouveaux** : *ofrenda*, *foto*, *bisabuela*, « recordamos », « ha mezclado » (compris grâce à la traduction de Totopo).
 - ☐ **« Hoy es domingo y es el Día de Muertos »** : le 1er novembre 2026 est bien un dimanche ; à changer si tu veux que la phrase reste vraie une autre année.
+
+## Les voix enregistrées (questions d'écoute)
+
+- ☐ **19 phrases à écouter** (`public/voces/`) : voix de synthèse d'homme, accent d'Espagne. Une reconnaissance vocale les a toutes bien réécrites, mais aucune oreille humaine ne les a validées, surtout les six mots épelés (jardín, helado, zorro, uva, España, guitarra).

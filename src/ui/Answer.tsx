@@ -125,13 +125,13 @@ export function Options({ asked, q, given, done, hidden = [], onPick }: {
 }
 
 /** Zone de réponse, selon le mode de la question. */
-export function AnswerArea({ q, asked, scenes, voices, done, given, hidden = [], onAnswer, resetKey }: {
-  q: Question; asked: Asked; scenes: Scenes; voices: string[]; done: boolean; given: string | null; hidden?: string[];
+export function AnswerArea({ q, asked, scenes, done, given, hidden = [], onAnswer, resetKey }: {
+  q: Question; asked: Asked; scenes: Scenes; done: boolean; given: string | null; hidden?: string[];
   onAnswer: (v: string) => void; resetKey: string;
 }) {
   return (
     <>
-      {q.type === 'ecoute' && <ListenBar text={q.say ?? q.answer} voices={voices} auto={!done} />}
+      {q.type === 'ecoute' && <ListenBar text={q.say ?? q.answer} auto={!done} />}
       {q.type === 'qcm' && q.scene && <SceneView scenes={scenes} decorId={q.scene.decor} placed={sceneCells(q.scene)} />}
       {asked.mode === 'qcm' && <Options asked={asked} q={q} given={given} done={done} hidden={hidden} onPick={onAnswer} />}
       {asked.mode === 'write' && !done && <WriteInput onSubmit={onAnswer} resetKey={resetKey} />}
@@ -168,9 +168,9 @@ export function Solution({ q, asked, verdict, given, scenes }: { q: Question; as
 }
 
 /** Question complète hors combat : énoncé, réponse, correction. */
-export function QuizView({ q, asked, fb, onAnswer, scenes, voices, children, hidden = [], help }: {
+export function QuizView({ q, asked, fb, onAnswer, scenes, children, hidden = [], help }: {
   q: Question; asked: Asked; fb: { verdict: string; given: string } | null; onAnswer: (v: string) => void;
-  scenes: Scenes; voices: string[]; children?: ComponentChildren;
+  scenes: Scenes; children?: ComponentChildren;
   /** Réponses retirées (aide) et zone d'aide affichée sous l'énoncé. */
   hidden?: string[]; help?: ComponentChildren;
 }) {
@@ -184,7 +184,7 @@ export function QuizView({ q, asked, fb, onAnswer, scenes, voices, children, hid
       </div>
       <Prompt q={q} revealed={!!fb} />
       {help}
-      <AnswerArea q={q} asked={asked} scenes={scenes} voices={voices} done={!!fb} given={fb?.given ?? null} hidden={hidden} onAnswer={onAnswer} resetKey={asked.id} />
+      <AnswerArea q={q} asked={asked} scenes={scenes} done={!!fb} given={fb?.given ?? null} hidden={hidden} onAnswer={onAnswer} resetKey={asked.id} />
       {fb && (
         <div class={`fb ${fb.verdict}`} role="status">
           <h3>{fb.verdict === 'ok' ? '¡Muy bien!' : fb.verdict === 'casi' ? '¡Casi! Ça passe.' : '¡Uy!'}</h3>
