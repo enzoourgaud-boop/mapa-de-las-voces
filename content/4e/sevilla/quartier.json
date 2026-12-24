@@ -27,31 +27,249 @@
   "notions": [
     {
       "id": "itinerario",
-      "label": "Indiquer un itinéraire"
+      "label": "Indiquer un itinéraire",
+      "album": [
+        {
+          "es": "Sigue todo recto.",
+          "fr": "Continue tout droit."
+        },
+        {
+          "es": "Gira a la izquierda.",
+          "fr": "Tourne à gauche."
+        },
+        {
+          "es": "Gira a la derecha.",
+          "fr": "Tourne à droite."
+        },
+        {
+          "es": "Toma la calle del Sol.",
+          "fr": "Prends la rue du Soleil."
+        },
+        {
+          "es": "Cruza el puente.",
+          "fr": "Traverse le pont."
+        },
+        {
+          "es": "Van todo recto y toman la calle Velasco.",
+          "fr": "Ils vont tout droit et prennent la rue Velasco."
+        },
+        {
+          "es": "Cruzan la calle Picasso.",
+          "fr": "Ils traversent la rue Picasso."
+        },
+        {
+          "es": "Su tienda preferida está a la derecha.",
+          "fr": "Son magasin préféré est à droite."
+        }
+      ]
     },
     {
       "id": "preposiciones-lugar",
-      "label": "Prépositions de lieu (al lado de, enfrente de…)"
+      "label": "Prépositions de lieu (al lado de, enfrente de…)",
+      "album": [
+        {
+          "es": "al lado de la biblioteca",
+          "fr": "à côté de la bibliothèque"
+        },
+        {
+          "es": "enfrente del parque",
+          "fr": "en face du parc"
+        },
+        {
+          "es": "delante de la biblioteca",
+          "fr": "devant la bibliothèque"
+        },
+        {
+          "es": "detrás de la fuente",
+          "fr": "derrière la fontaine"
+        },
+        {
+          "es": "cerca del colegio",
+          "fr": "près du collège"
+        },
+        {
+          "es": "lejos del centro",
+          "fr": "loin du centre"
+        },
+        {
+          "es": "La piscina está enfrente de la peluquería.",
+          "fr": "La piscine est en face du salon de coiffure."
+        },
+        {
+          "es": "Hay un parque muy grande.",
+          "fr": "Il y a un très grand parc."
+        }
+      ]
     },
     {
       "id": "obligacion",
-      "label": "Obligation personnelle et impersonnelle"
+      "label": "Obligation personnelle et impersonnelle",
+      "album": [
+        {
+          "es": "Hay que cruzar el puente.",
+          "fr": "Il faut traverser le pont."
+        },
+        {
+          "es": "Hay que tomar el tren.",
+          "fr": "Il faut prendre le train."
+        },
+        {
+          "es": "Tengo que tomar la avenida.",
+          "fr": "Je dois prendre l’avenue."
+        },
+        {
+          "es": "Tienes que girar a la derecha.",
+          "fr": "Tu dois tourner à droite."
+        },
+        {
+          "es": "Tenemos que tomar el tren.",
+          "fr": "Nous devons prendre le train."
+        }
+      ]
     },
     {
       "id": "comparacion",
-      "label": "Comparer : mientras que, muy, mucho, más"
+      "label": "Comparer : mientras que, muy, mucho, más",
+      "album": [
+        {
+          "es": "Sevilla es más grande que mi pueblo.",
+          "fr": "Séville est plus grande que mon village."
+        },
+        {
+          "es": "Mi ciudad es pequeña, mientras que Sevilla es muy grande.",
+          "fr": "Ma ville est petite, alors que Séville est très grande."
+        },
+        {
+          "es": "La Alhambra es muy bonita.",
+          "fr": "L’Alhambra est très belle."
+        },
+        {
+          "es": "Hay muchos parques y muchas tiendas.",
+          "fr": "Il y a beaucoup de parcs et beaucoup de magasins."
+        },
+        {
+          "es": "Hay pocos coches.",
+          "fr": "Il y a peu de voitures."
+        }
+      ]
     },
     {
       "id": "monumentos-espana",
-      "label": "Monuments et symboles d'Espagne"
+      "label": "Monuments et symboles d'Espagne",
+      "album": [
+        {
+          "es": "La Alhambra está en Granada. Es un palacio árabe.",
+          "fr": "L’Alhambra est à Grenade. C’est un palais arabe."
+        },
+        {
+          "es": "El Oso y el Madroño es el símbolo de Madrid.",
+          "fr": "L’Ours et l’Arbousier est le symbole de Madrid."
+        },
+        {
+          "es": "El Museo Guggenheim está en Bilbao.",
+          "fr": "Le musée Guggenheim est à Bilbao."
+        },
+        {
+          "es": "La Torre de Hércules está en A Coruña.",
+          "fr": "La tour d’Hercule est à La Corogne."
+        },
+        {
+          "es": "Antoni Gaudí diseñó el Parque Güell.",
+          "fr": "Antoni Gaudí a conçu le parc Güell."
+        },
+        {
+          "es": "Santiago Calatrava diseñó la Ciudad de las Artes y las Ciencias.",
+          "fr": "Santiago Calatrava a conçu la Cité des Arts et des Sciences."
+        }
+      ]
     },
     {
       "id": "ciudad-vocabulario",
-      "label": "Les lieux de la ville"
+      "label": "Les lieux de la ville",
+      "album": [
+        {
+          "es": "la calle",
+          "fr": "la rue"
+        },
+        {
+          "es": "la avenida",
+          "fr": "l’avenue"
+        },
+        {
+          "es": "la plaza",
+          "fr": "la place"
+        },
+        {
+          "es": "la estación",
+          "fr": "la gare"
+        },
+        {
+          "es": "la piscina",
+          "fr": "la piscine"
+        },
+        {
+          "es": "la panadería",
+          "fr": "la boulangerie"
+        },
+        {
+          "es": "la biblioteca",
+          "fr": "la bibliothèque"
+        },
+        {
+          "es": "la librería",
+          "fr": "la librairie"
+        },
+        {
+          "es": "la peluquería",
+          "fr": "le salon de coiffure"
+        },
+        {
+          "es": "el colegio",
+          "fr": "le collège, l’école"
+        },
+        {
+          "es": "el supermercado",
+          "fr": "le supermarché"
+        },
+        {
+          "es": "el restaurante",
+          "fr": "le restaurant"
+        },
+        {
+          "es": "el parque",
+          "fr": "le parc"
+        },
+        {
+          "es": "el banco",
+          "fr": "la banque (et aussi le banc)"
+        }
+      ]
     },
     {
       "id": "futuro-proximo",
-      "label": "Futur proche : ir a + infinitif"
+      "label": "Futur proche : ir a + infinitif",
+      "album": [
+        {
+          "es": "Voy a visitar Sevilla.",
+          "fr": "Je vais visiter Séville."
+        },
+        {
+          "es": "Voy a tomar el tren.",
+          "fr": "Je vais prendre le train."
+        },
+        {
+          "es": "¿Qué vas a hacer en Granada?",
+          "fr": "Que vas-tu faire à Grenade ?"
+        },
+        {
+          "es": "Vamos a tomar el tren.",
+          "fr": "Nous allons prendre le train."
+        },
+        {
+          "es": "Los turistas van a hacer fotos.",
+          "fr": "Les touristes vont faire des photos."
+        }
+      ]
     }
   ],
   "sources": [

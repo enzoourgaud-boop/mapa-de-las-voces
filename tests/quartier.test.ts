@@ -115,3 +115,10 @@ describe('du QCM à l’écrit', () => {
     }
   });
 });
+
+it('album de révision : pas deux fois la même ligne dans une notion', () => {
+  for (const d of [sevilla(), familia(), presentarse()]) {
+    expect(d.quartier.notions.some(n => n.album)).toBe(true);
+    for (const n of d.quartier.notions) expect(new Set(n.album?.map(l => l.es)).size, n.id).toBe(n.album?.length ?? 0);
+  }
+});

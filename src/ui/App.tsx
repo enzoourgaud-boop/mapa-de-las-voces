@@ -15,6 +15,7 @@ import { Grid, type Dir } from '../world/grid';
 import type { Controls, WorldApi } from '../world/World';
 import { QuizView } from './Answer';
 import { Oir } from './Boards';
+import { Album } from './Album';
 import { Clase } from './Clase';
 import { Escena, type Lucha, palabra } from './Combate';
 import { Foto } from './Foto';
@@ -116,7 +117,7 @@ export function App() {
   };
   const adelante = (destino: string) => rango(lista.find(x => x.quartier.id === destino)?.quartier) > rango(data.quartier);
   return (
-    <Mundo key={`${perfil.id}-${data.quartier.id}`} data={data} perfil={perfil} onIr={ir} adelante={adelante}
+    <Mundo key={`${perfil.id}-${data.quartier.id}`} data={data} lista={lista} perfil={perfil} onIr={ir} adelante={adelante}
       onCambiar={() => elegir(null)} onSalir={() => { store.set('perfil', null); setPerfil(null); setSec(null); }} />
   );
 }
@@ -216,8 +217,8 @@ interface Talk {
   quiz: { asked: Asked; fb: { verdict: Verdict; given: string } | null; hidden: string[]; help: string | null } | null;
 }
 
-function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
-  data: Loaded; perfil: Perfil; onSalir: () => void; onCambiar: () => void; onIr: (destino: string) => void; adelante: (destino: string) => boolean;
+function Mundo({ data, lista, perfil, onSalir, onCambiar, onIr, adelante }: {
+  data: Loaded; lista: Loaded[]; perfil: Perfil; onSalir: () => void; onCambiar: () => void; onIr: (destino: string) => void; adelante: (destino: string) => boolean;
 }) {
   const { quartier } = data;
   const key = `save:${perfil.id}:${quartier.id}`;
@@ -249,7 +250,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
   const [intro, setIntro] = useState(nuevo);
   const [talk, setTalk] = useState<Talk | null>(null);
   const [fr, setFr] = useState(false);
-  const [panel, setPanel] = useState<'misiones' | 'opciones' | 'viaje' | null>(null);
+  const [panel, setPanel] = useState<'misiones' | 'album' | 'opciones' | 'viaje' | null>(null);
   const [flair, setFlair] = useState<string | null>(null);
   const [opts, setOpts] = useState(() => ({ dys: false, reduit: false, musica: true, efectos: true, ...store.get('opciones', {}) }));
   const [pos, setPos] = useState('');
@@ -613,6 +614,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
         <span class="chip huesos" aria-label={`${prog.s.huesos} os pour Totopo`} title="Os : Totopo t'aide contre un os">🦴 {prog.s.huesos}</span>
         {almas > 0 && <span class="chip almas" aria-label={`${almas} almas pendientes`} title="Almas pendientes : des questions ratées qui reviendront">👻 {almas}</span>}
         <button class="btn sec diario" onClick={() => setPanel('misiones')}>📜 Misiones</button>
+        <button class="btn sec diario" disabled={!!talk} title={talk ? 'Pas pendant une conversation' : undefined} onClick={() => setPanel('album')}>📖 Álbum</button>
         <button class="btn-opciones" onClick={() => setPanel('opciones')} aria-label="Options et code de sauvegarde">⚙️</button>
       </header>
 
@@ -723,6 +725,12 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
             <button class="btn" ref={el => { nextRef.current = el; autoF(el); }} onClick={() => setPanel(null)}>Fermer</button>
           </div>
         </div>
+      )}
+
+      {panel === 'album' && (
+        <Album lista={lista} inicio={quartier.id} falladas={id => readSave(store.get(`save:${perfil.id}:${id}`, null)).missed} onClose={() => setPanel(null)}>
+          <button class="btn" ref={autoF} onClick={() => setPanel(null)}>Fermer</button>
+        </Album>
       )}
 
       {panel === 'viaje' && (

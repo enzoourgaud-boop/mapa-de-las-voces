@@ -28,31 +28,293 @@
   "notions": [
     {
       "id": "presentarse",
-      "label": "Se présenter (me llamo, tengo… años, soy)"
+      "label": "Se présenter (me llamo, tengo… años, soy)",
+      "album": [
+        {
+          "es": "¿Qué tal?",
+          "fr": "Comment ça va ?"
+        },
+        {
+          "es": "¿Cómo te llamas?",
+          "fr": "Comment tu t’appelles ?"
+        },
+        {
+          "es": "Me llamo Sara.",
+          "fr": "Je m’appelle Sara."
+        },
+        {
+          "es": "Mi amiga se llama Nina.",
+          "fr": "Mon amie s’appelle Nina."
+        },
+        {
+          "es": "¿Cuántos años tienes?",
+          "fr": "Quel âge as-tu ?"
+        },
+        {
+          "es": "Tengo doce años.",
+          "fr": "J’ai douze ans."
+        },
+        {
+          "es": "Hugo tiene trece años.",
+          "fr": "Hugo a treize ans."
+        },
+        {
+          "es": "Soy francés.",
+          "fr": "Je suis français."
+        },
+        {
+          "es": "Es española.",
+          "fr": "Elle est espagnole."
+        },
+        {
+          "es": "Mi color preferido es el azul.",
+          "fr": "Ma couleur préférée est le bleu."
+        }
+      ]
     },
     {
       "id": "consignas",
-      "label": "Les consignes de la classe (abrid, sentaos, no entiendo…)"
+      "label": "Les consignes de la classe (abrid, sentaos, no entiendo…)",
+      "album": [
+        {
+          "es": "¡Sentaos!",
+          "fr": "Asseyez-vous !"
+        },
+        {
+          "es": "¡Abrid los libros!",
+          "fr": "Ouvrez les livres !"
+        },
+        {
+          "es": "¡Cerrad los cuadernos!",
+          "fr": "Fermez les cahiers !"
+        },
+        {
+          "es": "¿Puedes repetir?",
+          "fr": "Peux-tu répéter ?"
+        },
+        {
+          "es": "No entiendo.",
+          "fr": "Je ne comprends pas."
+        }
+      ]
     },
     {
       "id": "abecedario",
-      "label": "L’alphabet, épeler"
+      "label": "L’alphabet, épeler",
+      "album": [
+        {
+          "es": "la ge",
+          "fr": "la lettre G"
+        },
+        {
+          "es": "la hache",
+          "fr": "la lettre H"
+        },
+        {
+          "es": "la jota",
+          "fr": "la lettre J"
+        },
+        {
+          "es": "la eñe",
+          "fr": "la lettre Ñ"
+        },
+        {
+          "es": "la uve",
+          "fr": "la lettre V"
+        },
+        {
+          "es": "la uve doble",
+          "fr": "la lettre W"
+        },
+        {
+          "es": "la zeta",
+          "fr": "la lettre Z"
+        },
+        {
+          "es": "el helado",
+          "fr": "la glace"
+        },
+        {
+          "es": "la naranja",
+          "fr": "l’orange"
+        },
+        {
+          "es": "la guitarra",
+          "fr": "la guitare"
+        },
+        {
+          "es": "la uva",
+          "fr": "le raisin"
+        }
+      ]
     },
     {
       "id": "numeros",
-      "label": "Les nombres de 0 à 31"
+      "label": "Les nombres de 0 à 31",
+      "album": [
+        {
+          "es": "cero, uno, dos, tres, cuatro, cinco",
+          "fr": "0, 1, 2, 3, 4, 5"
+        },
+        {
+          "es": "seis, siete, ocho, nueve, diez",
+          "fr": "6, 7, 8, 9, 10"
+        },
+        {
+          "es": "once, doce, trece, catorce, quince",
+          "fr": "11, 12, 13, 14, 15"
+        },
+        {
+          "es": "dieciséis, diecisiete, dieciocho, diecinueve, veinte",
+          "fr": "16, 17, 18, 19, 20"
+        },
+        {
+          "es": "veintiuno, veintidós, veintitrés, veinticuatro, veinticinco",
+          "fr": "21, 22, 23, 24, 25"
+        },
+        {
+          "es": "veintiséis, veintisiete, veintiocho, veintinueve",
+          "fr": "26, 27, 28, 29"
+        },
+        {
+          "es": "treinta, treinta y uno",
+          "fr": "30, 31"
+        }
+      ]
     },
     {
       "id": "fecha",
-      "label": "La date : jours, mois, saisons"
+      "label": "La date : jours, mois, saisons",
+      "album": [
+        {
+          "es": "lunes, martes, miércoles, jueves",
+          "fr": "lundi, mardi, mercredi, jeudi"
+        },
+        {
+          "es": "viernes, sábado, domingo",
+          "fr": "vendredi, samedi, dimanche"
+        },
+        {
+          "es": "enero, febrero, marzo, abril",
+          "fr": "janvier, février, mars, avril"
+        },
+        {
+          "es": "mayo, junio, julio, agosto",
+          "fr": "mai, juin, juillet, août"
+        },
+        {
+          "es": "septiembre, octubre, noviembre, diciembre",
+          "fr": "septembre, octobre, novembre, décembre"
+        },
+        {
+          "es": "la primavera",
+          "fr": "le printemps"
+        },
+        {
+          "es": "el verano",
+          "fr": "l’été"
+        },
+        {
+          "es": "el otoño",
+          "fr": "l’automne"
+        },
+        {
+          "es": "el invierno",
+          "fr": "l’hiver"
+        },
+        {
+          "es": "Hoy es jueves quince de octubre.",
+          "fr": "Aujourd’hui, nous sommes jeudi 15 octobre."
+        },
+        {
+          "es": "Mi cumpleaños es el veintidós de marzo.",
+          "fr": "Mon anniversaire est le 22 mars."
+        }
+      ]
     },
     {
       "id": "tiempo",
-      "label": "Le temps qu’il fait"
+      "label": "Le temps qu’il fait",
+      "album": [
+        {
+          "es": "¿Qué tiempo hace?",
+          "fr": "Quel temps fait-il ?"
+        },
+        {
+          "es": "Hace sol.",
+          "fr": "Il y a du soleil."
+        },
+        {
+          "es": "Hace calor.",
+          "fr": "Il fait chaud."
+        },
+        {
+          "es": "Hace frío.",
+          "fr": "Il fait froid."
+        },
+        {
+          "es": "Hay viento.",
+          "fr": "Il y a du vent."
+        },
+        {
+          "es": "Hay una tormenta.",
+          "fr": "Il y a un orage."
+        },
+        {
+          "es": "Está nublado.",
+          "fr": "Le ciel est nuageux."
+        },
+        {
+          "es": "Llueve.",
+          "fr": "Il pleut."
+        },
+        {
+          "es": "Graniza.",
+          "fr": "Il grêle."
+        }
+      ]
     },
     {
       "id": "colores",
-      "label": "Les couleurs"
+      "label": "Les couleurs",
+      "album": [
+        {
+          "es": "azul",
+          "fr": "bleu"
+        },
+        {
+          "es": "rojo",
+          "fr": "rouge"
+        },
+        {
+          "es": "amarillo",
+          "fr": "jaune"
+        },
+        {
+          "es": "verde",
+          "fr": "vert"
+        },
+        {
+          "es": "rosa",
+          "fr": "rose"
+        },
+        {
+          "es": "naranja",
+          "fr": "orange"
+        },
+        {
+          "es": "violeta",
+          "fr": "violet"
+        },
+        {
+          "es": "marrón",
+          "fr": "marron"
+        },
+        {
+          "es": "negro",
+          "fr": "noir"
+        }
+      ]
     },
     {
       "id": "nina",
@@ -60,11 +322,91 @@
     },
     {
       "id": "emociones",
-      "label": "Les émotions (estoy contento, triste…)"
+      "label": "Les émotions (estoy contento, triste…)",
+      "album": [
+        {
+          "es": "Estoy contento.",
+          "fr": "Je suis content."
+        },
+        {
+          "es": "Estoy contenta.",
+          "fr": "Je suis contente."
+        },
+        {
+          "es": "Estoy triste.",
+          "fr": "Je suis triste."
+        },
+        {
+          "es": "Estoy enfadado.",
+          "fr": "Je suis en colère."
+        },
+        {
+          "es": "Estoy asustado.",
+          "fr": "Je suis effrayé."
+        },
+        {
+          "es": "Estoy cansado.",
+          "fr": "Je suis fatigué."
+        },
+        {
+          "es": "Estoy enamorado.",
+          "fr": "Je suis amoureux."
+        },
+        {
+          "es": "Nina está enfadada.",
+          "fr": "Nina est en colère."
+        }
+      ]
     },
     {
       "id": "portada",
-      "label": "La pochette de Karol G (animaux, objets)"
+      "label": "La pochette de Karol G (animaux, objets)",
+      "album": [
+        {
+          "es": "un gato",
+          "fr": "un chat"
+        },
+        {
+          "es": "un perro",
+          "fr": "un chien"
+        },
+        {
+          "es": "un tigre",
+          "fr": "un tigre"
+        },
+        {
+          "es": "un caracol",
+          "fr": "un escargot"
+        },
+        {
+          "es": "un cerdo",
+          "fr": "un cochon"
+        },
+        {
+          "es": "una abeja",
+          "fr": "une abeille"
+        },
+        {
+          "es": "la luna",
+          "fr": "la lune"
+        },
+        {
+          "es": "una estrella",
+          "fr": "une étoile"
+        },
+        {
+          "es": "un arcoíris",
+          "fr": "un arc-en-ciel"
+        },
+        {
+          "es": "el corazón",
+          "fr": "le cœur"
+        },
+        {
+          "es": "Karol G es una cantante colombiana.",
+          "fr": "Karol G est une chanteuse colombienne."
+        }
+      ]
     }
   ],
   "sources": [

@@ -535,6 +535,38 @@ test('4e Sevilla : guider Hans, qui suit les consignes sur la carte et peut se p
   await expect(dlg.locator('.totopo')).toContainText('Mission accomplie');
 });
 
+test('l’album : les mots de chaque quartier, avec leur voix, les notions ratées signalées, le français à cacher', async ({ page }) => {
+  await start(page, 'Album');
+  await position(page);
+  await page.evaluate(() => {
+    const k = Object.keys(localStorage).find(x => x.startsWith('mapa:save:') && x.endsWith(':sevilla'))!;
+    localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), missed: ['sev-girar'] }));
+  });
+  await page.reload();
+  await position(page);
+  await page.getByRole('button', { name: /Álbum/ }).click();
+  const alb = page.getByRole('dialog', { name: /Álbum/ });
+  await expect(alb.locator('.album-tema small')).toHaveCount(1);
+  await alb.getByRole('button', { name: /Indiquer un itinéraire.*à revoir/ }).click();
+  const fila = alb.locator('li', { hasText: 'Gira a la izquierda.' });
+  await expect(fila).toContainText('Tourne à gauche');
+  await expect(fila.getByRole('button', { name: 'Écouter', exact: true })).toBeEnabled();
+  await alb.getByRole('checkbox').check();
+  await expect(fila).not.toContainText('Tourne à gauche');
+  await fila.getByRole('button', { name: /Voir le français/ }).click();
+  await expect(fila).toContainText('Tourne à gauche');
+  // un autre quartier, même jamais visité
+  await alb.getByRole('button', { name: /El barrio de Lucía/ }).click();
+  await alb.getByRole('button', { name: /La famille/ }).click();
+  await expect(alb.locator('li').first()).toContainText('la familia');
+  await page.keyboard.press('Escape');
+  await expect(alb).toHaveCount(0);
+  // pas d'album pendant une conversation : les réponses y sont
+  await walkTo(page, 'florista');
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('button', { name: /Álbum/ })).toBeDisabled();
+});
+
 test('question d’écoute : la phrase enregistrée se lit, même hors ligne, sans jamais afficher la réponse', async ({ page, context }) => {
   await page.addInitScript(() => {
     const play = HTMLMediaElement.prototype.play;

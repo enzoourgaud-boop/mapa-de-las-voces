@@ -101,7 +101,8 @@ export const QuartierSchema = z
     /** Message de Totopo à l'arrivée (en français : c'est l'interface). */
     intro: z.string().min(1),
     themes: z.array(z.object({ id, label: z.string(), color: z.string(), check: CheckSchema.optional() }).strict()).min(1),
-    notions: z.array(z.object({ id, label: z.string() }).strict()).min(1),
+    /** album : les mots et les phrases à retenir, montrés dans l'album de révision. */
+    notions: z.array(z.object({ id, label: z.string(), album: z.array(Texto).min(1).optional() }).strict()).min(1),
     sources: z.array(z.object({ id, title: z.string(), file: z.string() }).strict()).min(1),
     /** Les cartes du quartier (la première est ouverte dès le départ) ; on voyage de l'une à l'autre en train. */
     mapas: z.array(z.object({ id, nombre: z.string().min(1) }).strict()).min(1),

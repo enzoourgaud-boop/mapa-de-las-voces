@@ -20,7 +20,10 @@ SALIDA = RAIZ / 'public' / 'voces'
 PAUSA = 0.25  # secondes ajoutées entre deux lettres d'un mot épelé
 TOMAS = 40
 TOMAS_DICHO = 6
-CIFRAS = {'2': 'dos', '6': 'seis', '12': 'doce', '13': 'trece', '14': 'catorce', '15': 'quince', '22': 'veintidós', '38': 'treinta y ocho', '40': 'cuarenta', '43': 'cuarenta y tres'}  # Whisper écrit les nombres en chiffres
+# Whisper écrit les nombres en chiffres
+DECENAS = {30: 'treinta', 40: 'cuarenta', 50: 'cincuenta', 60: 'sesenta', 70: 'setenta', 80: 'ochenta', 90: 'noventa'}
+CIFRAS = dict(enumerate('cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve'.split()))
+CIFRAS |= {d + u: t + (f' y {CIFRAS[u]}' if u else '') for d, t in DECENAS.items() for u in range(10)} | {100: 'cien'}
 
 # lettres dont le nom ne commence pas par elles-mêmes
 LETRAS = {'hache': 'h', 'efe': 'f', 'ele': 'l', 'eme': 'm', 'ene': 'n', 'eñe': 'ñ', 'erre': 'r', 'ese': 's', 'equis': 'x'}
@@ -91,7 +94,7 @@ def main(voz, oido, parte='1/1'):
         s = asr.create_stream()
         s.accept_waveform(sr, np.concatenate([np.zeros(sr // 2, 'f'), x, np.zeros(sr // 2, 'f')]))
         asr.decode_stream(s)
-        return re.sub(r'\d+', lambda m: CIFRAS.get(m[0], m[0]), s.result.text.strip())
+        return re.sub(r'\d+', lambda m: CIFRAS.get(int(m[0])) or ' '.join(CIFRAS[int(c)] for c in m[0]), s.result.text.strip())
 
     def mejor_toma(texto, deletreo, meta, tomas, quien='hombre'):
         mejor = (-1, '', None, 0)
@@ -143,7 +146,7 @@ def main(voz, oido, parte='1/1'):
         if ' – ' in d['es']:
             nota, oido_, x, sr = con_deletreo(d['es'], d['voz'])
         elif texto:
-            nota, oido_, x, sr = mejor_toma(texto, False, oido_exacto(texto), TOMAS_DICHO, d['voz'])
+            nota, oido_, x, sr = mejor_toma(texto, False, oido_exacto(texto), TOMAS_DICHO if len(texto.split()) > 3 else TOMAS // 2, d['voz'])  # un mot seul est plus difficile à bien dire
         else:
             nota, oido_, x, sr = 1, '', np.zeros(0, 'f'), 22050
         if d['es'].startswith('Shhh'):

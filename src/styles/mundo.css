@@ -355,3 +355,26 @@ html.reduit :is(.cb-bandas, .cb-numero, .cb-shh, .cb-ambiente) { display: none; 
   .guiar-palabras .btn, .guiar-frases .fila .btn { padding: 6px 11px; font-size: .92rem; }
   .guiar-frases .fila { flex-wrap: nowrap; gap: 6px; }
 }
+
+/* --- l'album de révision --- */
+.panel.album { max-height: calc(100vh - 80px); }
+.album .btn.on { background: var(--cempa); color: #1a0f2b; }
+.album h3 { margin: 0; font-family: inherit; }
+.album-tema { width: 100%; text-align: left; background: var(--noche); border: 2px solid transparent; border-radius: 10px; padding: 10px 12px; min-height: 44px; color: var(--texto); font: 700 1rem var(--body); cursor: pointer; }
+.album-tema:hover, .album-tema[aria-expanded='true'] { border-color: var(--cempa); }
+.album-tema small { margin-left: 8px; color: var(--cempa); white-space: nowrap; }
+.album ul { list-style: none; margin: 6px 0 4px; padding: 0; }
+.album li { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 6px 4px 6px 12px; border-bottom: 1px solid var(--noche-3); }
+.album li > div { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; align-items: center; }
+.album li span { color: var(--texto-2); }
+.album li .oir { flex: none; gap: 6px; }
+.album li .oir .btn { padding: 4px 10px; font-size: 1rem; }
+.album-ver { justify-self: start; min-height: 36px; padding: 4px 12px; border: 2px dashed var(--noche-3); border-radius: 8px; background: none; color: var(--texto-2); font: inherit; cursor: pointer; }
+.album-pie { position: sticky; bottom: -14px; background: var(--noche-2); padding: 8px 0; margin-bottom: -6px; }
+@media (max-width: 640px) {
+  .panel.album { max-height: 88vh; }
+  .album > .fila { gap: 6px; }
+  .album > .fila .btn { padding: 7px 12px; font-size: .92rem; }
+  .barra .diario { padding: 6px 10px; } /* « Misiones » et « Álbum » tiennent sur une ligne, même avec les 👻 */
+  .album li > div { grid-template-columns: 1fr; }
+}

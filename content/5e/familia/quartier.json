@@ -28,43 +28,335 @@
   "notions": [
     {
       "id": "familia-miembros",
-      "label": "La famille : les membres (padre, madre, hermano…)"
+      "label": "La famille : les membres (padre, madre, hermano…)",
+      "album": [
+        {
+          "es": "la familia",
+          "fr": "la famille"
+        },
+        {
+          "es": "el padre",
+          "fr": "le père"
+        },
+        {
+          "es": "la madre",
+          "fr": "la mère"
+        },
+        {
+          "es": "los padres",
+          "fr": "les parents"
+        },
+        {
+          "es": "el hermano",
+          "fr": "le frère"
+        },
+        {
+          "es": "la hermana",
+          "fr": "la sœur"
+        },
+        {
+          "es": "el abuelo",
+          "fr": "le grand-père"
+        },
+        {
+          "es": "la abuela",
+          "fr": "la grand-mère"
+        },
+        {
+          "es": "los abuelos",
+          "fr": "les grands-parents"
+        },
+        {
+          "es": "el perro",
+          "fr": "le chien"
+        }
+      ]
     },
     {
       "id": "familia-relaciones",
-      "label": "Les liens de parenté (tío, primo, hijo único…)"
+      "label": "Les liens de parenté (tío, primo, hijo único…)",
+      "album": [
+        {
+          "es": "el tío",
+          "fr": "l’oncle"
+        },
+        {
+          "es": "la tía",
+          "fr": "la tante"
+        },
+        {
+          "es": "el primo",
+          "fr": "le cousin"
+        },
+        {
+          "es": "la prima",
+          "fr": "la cousine"
+        },
+        {
+          "es": "el hijo",
+          "fr": "le fils"
+        },
+        {
+          "es": "la hija",
+          "fr": "la fille (de ses parents)"
+        },
+        {
+          "es": "Es hijo único.",
+          "fr": "Il est fils unique."
+        },
+        {
+          "es": "El hermano de mi madre es mi tío.",
+          "fr": "Le frère de ma mère est mon oncle."
+        }
+      ]
     },
     {
       "id": "pelo-ojos",
-      "label": "Les cheveux et les yeux"
+      "label": "Les cheveux et les yeux",
+      "album": [
+        {
+          "es": "el pelo rubio",
+          "fr": "les cheveux blonds"
+        },
+        {
+          "es": "el pelo castaño",
+          "fr": "les cheveux châtains"
+        },
+        {
+          "es": "el pelo negro",
+          "fr": "les cheveux noirs"
+        },
+        {
+          "es": "el pelo pelirrojo",
+          "fr": "les cheveux roux"
+        },
+        {
+          "es": "el pelo canoso",
+          "fr": "les cheveux gris ou blancs"
+        },
+        {
+          "es": "el pelo largo",
+          "fr": "les cheveux longs"
+        },
+        {
+          "es": "el pelo corto",
+          "fr": "les cheveux courts"
+        },
+        {
+          "es": "el pelo rizado",
+          "fr": "les cheveux frisés"
+        },
+        {
+          "es": "el pelo liso",
+          "fr": "les cheveux lisses"
+        },
+        {
+          "es": "los ojos azules",
+          "fr": "les yeux bleus"
+        },
+        {
+          "es": "los ojos verdes",
+          "fr": "les yeux verts"
+        },
+        {
+          "es": "los ojos cafés",
+          "fr": "les yeux marron"
+        }
+      ]
     },
     {
       "id": "fisico",
-      "label": "Le physique (alto, bajo, delgado, joven…)"
+      "label": "Le physique (alto, bajo, delgado, joven…)",
+      "album": [
+        {
+          "es": "Es alto.",
+          "fr": "Il est grand."
+        },
+        {
+          "es": "Es baja.",
+          "fr": "Elle est petite."
+        },
+        {
+          "es": "Es delgado.",
+          "fr": "Il est mince."
+        },
+        {
+          "es": "Es joven.",
+          "fr": "Il est jeune. / Elle est jeune."
+        },
+        {
+          "es": "Es vieja.",
+          "fr": "Elle est vieille."
+        },
+        {
+          "es": "Es muy bonita.",
+          "fr": "Elle est très jolie."
+        },
+        {
+          "es": "Mi hermana es baja y delgada.",
+          "fr": "Ma sœur est petite et mince."
+        },
+        {
+          "es": "Mis hermanos son delgados.",
+          "fr": "Mes frères sont minces."
+        }
+      ]
     },
     {
       "id": "complementos",
-      "label": "Ce qu’on porte : gafas, barba, bigote, gorra, trenzas"
+      "label": "Ce qu’on porte : gafas, barba, bigote, gorra, trenzas",
+      "album": [
+        {
+          "es": "Lleva gafas.",
+          "fr": "Il porte des lunettes. / Elle porte des lunettes."
+        },
+        {
+          "es": "las gafas",
+          "fr": "les lunettes"
+        },
+        {
+          "es": "la barba",
+          "fr": "la barbe"
+        },
+        {
+          "es": "el bigote",
+          "fr": "la moustache"
+        },
+        {
+          "es": "la gorra",
+          "fr": "la casquette"
+        },
+        {
+          "es": "las trenzas",
+          "fr": "les tresses"
+        }
+      ]
     },
     {
       "id": "ser-tener",
-      "label": "Ser et tener au présent (et l’âge)"
+      "label": "Ser et tener au présent (et l’âge)",
+      "album": [
+        {
+          "es": "soy, eres, es, somos, sois, son",
+          "fr": "ser : je suis, tu es, il est, nous sommes, vous êtes, ils sont"
+        },
+        {
+          "es": "tengo, tienes, tiene, tenemos, tenéis, tienen",
+          "fr": "tener : j’ai, tu as, il a, nous avons, vous avez, ils ont"
+        },
+        {
+          "es": "Tengo doce años.",
+          "fr": "J’ai douze ans."
+        },
+        {
+          "es": "Mi madre es profesora.",
+          "fr": "Ma mère est professeure."
+        },
+        {
+          "es": "Tenemos un perro.",
+          "fr": "Nous avons un chien."
+        }
+      ]
     },
     {
       "id": "llamarse-llevar",
-      "label": "Llamarse et llevar au présent"
+      "label": "Llamarse et llevar au présent",
+      "album": [
+        {
+          "es": "Me llamo Lucía.",
+          "fr": "Je m’appelle Lucía."
+        },
+        {
+          "es": "¿Cómo se llama tu hermano?",
+          "fr": "Comment s’appelle ton frère ?"
+        },
+        {
+          "es": "Mi madre se llama Carmen.",
+          "fr": "Ma mère s’appelle Carmen."
+        },
+        {
+          "es": "Mis abuelos se llaman Rosa y Antonio.",
+          "fr": "Mes grands-parents s’appellent Rosa et Antonio."
+        },
+        {
+          "es": "llevo, llevas, lleva, llevamos, lleváis, llevan",
+          "fr": "llevar : je porte, tu portes, il porte, nous portons, vous portez, ils portent"
+        },
+        {
+          "es": "Mi padre lleva barba.",
+          "fr": "Mon père porte la barbe."
+        }
+      ]
     },
     {
       "id": "posesivos",
-      "label": "Les adjectifs possessifs"
+      "label": "Les adjectifs possessifs",
+      "album": [
+        {
+          "es": "mi madre, mis hermanos",
+          "fr": "ma mère, mes frères"
+        },
+        {
+          "es": "tu hermana, tus primos",
+          "fr": "ta sœur, tes cousins"
+        },
+        {
+          "es": "su padre, sus primos",
+          "fr": "son père, ses cousins"
+        },
+        {
+          "es": "nuestro perro, nuestra abuela",
+          "fr": "notre chien, notre grand-mère"
+        },
+        {
+          "es": "vuestros amigos",
+          "fr": "vos amis"
+        }
+      ]
     },
     {
       "id": "numeros",
-      "label": "Les nombres (jusqu’à 100) et l’âge"
+      "label": "Les nombres (jusqu’à 100) et l’âge",
+      "album": [
+        {
+          "es": "diez, veinte, treinta, cuarenta, cincuenta",
+          "fr": "10, 20, 30, 40, 50"
+        },
+        {
+          "es": "sesenta, setenta, ochenta, noventa, cien",
+          "fr": "60, 70, 80, 90, 100"
+        },
+        {
+          "es": "treinta y ocho",
+          "fr": "38"
+        },
+        {
+          "es": "cuarenta y tres",
+          "fr": "43"
+        },
+        {
+          "es": "sesenta y cinco",
+          "fr": "65"
+        }
+      ]
     },
     {
       "id": "lucia",
-      "label": "Compréhension écrite : La familia de Lucía"
+      "label": "Compréhension écrite : La familia de Lucía",
+      "album": [
+        {
+          "es": "Vivo en Valencia, en España.",
+          "fr": "Je vis à Valence, en Espagne."
+        },
+        {
+          "es": "Los domingos comemos todos juntos.",
+          "fr": "Le dimanche, nous mangeons tous ensemble."
+        },
+        {
+          "es": "Mi familia no es muy grande, pero es muy divertida.",
+          "fr": "Ma famille n’est pas très grande, mais elle est très amusante."
+        }
+      ]
     }
   ],
   "sources": [

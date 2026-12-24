@@ -12,6 +12,9 @@ export const VUELVE = { es: 'Hmm… Vuelve más tarde, por favor.', fr: 'Hmm… 
 export const VUELVE_SILENCIO = { es: 'Shhh… Vuelve cuando sepas más.', fr: 'Chut… Reviens quand tu en sauras plus.' };
 export const NO_ENTIENDO = { es: 'Perdona, no te entiendo. ¿Lo intentas otra vez?', fr: 'Pardon, je ne te comprends pas. Tu réessaies ?' };
 
+/** Voix qui lit l'album de révision. */
+export const VOZ_ALBUM: Voz = 'mujer';
+
 /** Fichier d'une réplique dans public/voces. */
 export const archivoDicho = (voz: Voz, es: string) =>
   `${voz}/${es.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-/, '').slice(0, 28).replace(/-$/, '')}.mp3`;
@@ -34,6 +37,7 @@ export function dichos(q: Quartier): { voz: Voz; es: string }[] {
     di(npc.voz, ...npc.dialogo, ...npc.dialogo.flatMap(l => (l.opciones ?? []).map(o => o.respuesta)), npc.gracias);
     if (npc.pregunta) di(npc.voz, REPASO, REPASO_ESCRITO, VUELVE);
   }
+  for (const n of q.notions) di(VOZ_ALBUM, ...(n.album ?? []));
   q.misiones.forEach((m, i) => m.pasos.forEach((p, k) => {
     const voz = 'npc' in p ? q.npcs[p.npc].voz : undefined;
     if (p.tipo === 'volver') di(voz, p.texto);

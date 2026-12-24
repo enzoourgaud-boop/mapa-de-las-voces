@@ -27,6 +27,12 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 - ☐ **Nouveaux habitants** inventés : Hans le touriste, Carmen la taquillera, Rafaela la voisine (Córdoba), Lucas le jardinier (Granada), le Silencio.
 - ☐ **Mission « Hans visita Sevilla »** (inventée) : consignes *Sigue todo recto*, *Gira a la izquierda / a la derecha*, *Cruza el puente* (déjà dans les questions). Règle du jeu : *Gira* fait tourner Hans sur place, *Sigue* le fait avancer jusqu’au point suivant. Phrases de Hans hors documents : « siempre me pierdo », « ¡Estoy perdido! », « Por aquí no puedo pasar », « Mi tren sale más tarde », « ¿Cómo vuelvo a la plaza? », « voy a descansar ».
 
+## Album de révision
+
+- ☐ **Le choix des 200 lignes** est de moi, à partir des questions du jeu. Je complète les listes : tous les nombres de 0 à 31, les dizaines jusqu’à 100, les douze mois, les conjugaisons entières de *ser*, *tener* et *llevar*.
+- ☐ **Mots ajoutés** : *la librería*, *lejos de*, *los padres*, *el hijo*, *el primo*. Traductions à vérifier : « el Oso y el Madroño » = l’Ours et l’Arbousier ; *el pelo canoso* = les cheveux gris ou blancs ; *está nublado* = le ciel est nuageux.
+- ☐ **Une seule voix** de synthèse (femme, Espagne) lit l’album.
+
 ## 5e · Presentarse (El colegio)
 
 - ☐ **Le collège du jeu est inventé** : la cour, le jardin du concierge, la salle de musique, le portail. Aucun lieu réel.
@@ -71,7 +77,7 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 ## Les voix enregistrées (questions d'écoute)
 
 - ☐ **29 phrases à écouter** (`public/voces/`) : voix de synthèse d'homme, accent d'Espagne. Une reconnaissance vocale les a toutes bien réécrites, mais aucune oreille humaine ne les a validées, surtout les six mots épelés (jardín, helado, zorro, uva, España, guitarra).
-- ☐ **193 répliques d'habitants à écouter** (`public/voces/hombre/`, `mujer/`…) : mêmes voix de synthèse d'Espagne, rendues plus graves ou plus aiguës selon l'âge. Contrôlées par reconnaissance vocale, pas par une oreille humaine ; surtout les prénoms épelés (Hugo, Luis, Pablo), « Karol G » et le « Shhh… » du Silencio.
+- ☐ **393 enregistrements à écouter : 193 répliques d’habitants et les 200 lignes de l’album** (`public/voces/hombre/`, `mujer/`…) : mêmes voix de synthèse d'Espagne, rendues plus graves ou plus aiguës selon l'âge. Contrôlées par reconnaissance vocale, pas par une oreille humaine ; surtout les prénoms épelés (Hugo, Luis, Pablo), « Karol G » et le « Shhh… » du Silencio.
 
 ## Les musiques
 

@@ -38,10 +38,10 @@ export function readSave(raw: unknown): Save {
   return { ...freshSave(), ...(s ?? {}) };
 }
 
-/** Étape où un habitant attend l'élève pour une épreuve : question, combat, photo ou consignes. */
 /** Étape qui se joue dans son propre panneau. */
 export type Taller = Extract<Paso, { tipo: 'foto' | 'ordenes' | 'ruta' }>;
 export const esTaller = (p: Paso | null | undefined): p is Taller => p?.tipo === 'foto' || p?.tipo === 'ordenes' || p?.tipo === 'ruta';
+/** Étape où un habitant attend l'élève pour une épreuve : question, combat ou panneau. */
 type Espera = Extract<Paso, { tipo: 'responder' | 'prueba' }> | Taller;
 const espera = (p: Paso | null): p is Espera => p?.tipo === 'responder' || p?.tipo === 'prueba' || esTaller(p);
 
