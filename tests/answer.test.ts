@@ -35,6 +35,15 @@ describe('correction tolérante', () => {
     expect(checkAnswer('leiendo', ['leyendo'])).toBe('ko');
     expect(checkAnswer('somos bailando', ['estamos bailando'])).toBe('ko');
   });
+  it('une seule lettre fausse donne « casi », sauf si elle change le sens', () => {
+    const palabras = new Set(['sesenta', 'setenta', 'madre', 'padre']);
+    const v = (mia: string, buena: string) => checkAnswer(mia, [buena], { ignoreArticles: true, palabras });
+    for (const [mia, buena] of [['quinze', 'quince'], ['la biblioteka', 'la biblioteca'], ['bibloteca', 'la biblioteca'], ['famillia', 'la familia'], ['izqiuerda', 'izquierda'], ['Hay que crusar el puente', 'Hay que cruzar el puente'], ['espagnol', 'español'], ['miercolles', 'miércoles']])
+      expect(v(mia, buena), mia).toBe('casi');
+    for (const [mia, buena] of [['hermana', 'el hermano'], ['hermanos', 'el hermano'], ['tienen', 'tiene'], ['tiene', 'tienes'], ['tene', 'tiene'], ['tenimos', 'tenemos'], ['leiendo', 'leyendo'], ['setenta', 'sesenta'], ['padre', 'la madre'], ['fuerte', 'la fuente'], ['gata', 'un gato'], ['te llamo', 'me llamo'], ['bibloteka', 'la biblioteca'], ['crusar el puante', 'cruzar el puente']])
+      expect(v(mia, buena), mia).toBe('ko');
+    expect(checkAnswer('quinze', ['quince'])).toBe('ko'); // tolérance non demandée
+  });
   it('articles facultatifs (vocabulaire)', () => {
     expect(checkAnswer('vela', ['la vela'], { ignoreArticles: true })).toBe('ok');
     expect(checkAnswer('las velas', ['la vela'], { ignoreArticles: true })).toBe('ko');

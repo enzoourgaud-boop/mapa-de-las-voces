@@ -15,6 +15,8 @@ export const CheckSchema = z
     ignoreArticles: z.boolean().optional(),
     /** Le pronom sujet (yo, tú, nosotros…) est facultatif. */
     optionalSubject: z.boolean().optional(),
+    /** Aucune faute de lettre acceptée (mot épelé). */
+    exact: z.boolean().optional(),
   })
   .strict();
 

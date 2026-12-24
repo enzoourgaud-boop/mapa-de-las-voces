@@ -91,6 +91,16 @@ describe('du QCM à l’écrit', () => {
     b.pickEscrita(notions);
     expect(b.pickEscrita(notions)).toBeNull();
   });
+  it('une lettre fausse passe (« casi »), mais pas dans un mot épelé ni si elle donne un autre mot du quartier', () => {
+    const escribe = (d: ReturnType<typeof familia>, id: string, v: string) =>
+      new Bank(d.quartier, d.questions, new Rng('E'), { done: [id] }).answer({ id, mode: 'write', options: [], escrita: true }, v);
+    expect(escribe(sevilla(), 'sev-piscina', 'la pizcina')).toBe('casi');
+    expect(escribe(presentarse(), 'pre-num-15', 'quinze')).toBe('casi');
+    expect(escribe(presentarse(), 'pre-deletrear-5', 'guittarra')).toBe('ko');
+    expect(escribe(familia(), 'fam-hermano', 'la hermana')).toBe('ko');
+    expect(escribe(familia(), 'fam-65', 'setenta y cinco')).toBe('ko');
+    expect(escribe(familia(), 'fam-madre', 'el padre')).toBe('ko');
+  });
   it('chaque question écrite accepte ses réponses et refuse les mauvaises du QCM', () => {
     for (const d of [sevilla(), familia(), presentarse()]) {
       const b = new Bank(d.quartier, d.questions, new Rng('D'), { done: d.questions.map(q => q.id) });

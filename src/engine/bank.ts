@@ -3,7 +3,7 @@
  * Une question se pose d'abord en QCM ; réussie, elle revient une fois à l'écrit (si elle s'y prête), puis plus du tout.
  * Une question ratée revient plus tard, en QCM (almas pendientes).
  */
-import type { CheckOptions, Verdict } from './answer';
+import { type CheckOptions, normalize, stripAccents, type Verdict } from './answer';
 import { enEscrito, fixedMode, isChoice, isWritable, judgeQuestion, type Mode, orderTokens, TF_OPTIONS } from './questions';
 import type { Rng } from './rng';
 import type { Question } from './schema';
@@ -26,6 +26,8 @@ export class Bank {
   /** Questions réussies aussi à l'écrit. */
   readonly escritas: Set<string>;
   private recent: string[] = [];
+  /** Les mots espagnols des réponses, bonnes ou mauvaises. */
+  private palabras: Set<string>;
 
   /** done et missed : repris de la sauvegarde (les almas pendientes survivent d'une séance à l'autre). */
   constructor(readonly quartier: Quartier, readonly questions: Question[], private rng: Rng, saved: { done?: string[]; missed?: string[]; escritas?: string[] } = {}) {
@@ -33,6 +35,10 @@ export class Bank {
     this.done = new Set((saved.done ?? []).filter(id => this.byId.has(id)));
     this.missed = (saved.missed ?? []).filter(id => this.byId.has(id));
     this.escritas = new Set((saved.escritas ?? []).filter(id => this.byId.has(id)));
+    this.palabras = new Set(questions.flatMap(q => {
+      if (!isChoice(q)) return q.type === 'ordre' ? [q.answer] : [];
+      return q.answerLang === 'es' ? [q.answer, ...q.accept, ...q.distractors] : [enEscrito(q)].flatMap(e => (isChoice(e) && e !== q ? [e.answer] : []));
+    }).flatMap(t => stripAccents(normalize(t)).split(' ')));
   }
 
   /** Une question précise (étape « responder » d'une mission). */
@@ -113,6 +119,7 @@ export class Bank {
       ignoreArticles: q.check?.ignoreArticles ?? theme?.check?.ignoreArticles ?? false,
       optionalSubject: q.check?.optionalSubject ?? theme?.check?.optionalSubject ?? true,
       accents: 'casi',
+      palabras: q.check?.exact ? undefined : this.palabras,
     };
     const v = judgeQuestion(q, asked.mode, value, opts);
     if (!v) return null;

@@ -753,6 +753,9 @@
  },
  {
   "id": "pre-deletrear-0",
+  "check": {
+   "exact": true
+  },
   "theme": "vocabulario",
   "notions": [
    "abecedario"
@@ -780,6 +783,9 @@
  },
  {
   "id": "pre-deletrear-1",
+  "check": {
+   "exact": true
+  },
   "theme": "vocabulario",
   "notions": [
    "abecedario"
@@ -807,6 +813,9 @@
  },
  {
   "id": "pre-deletrear-2",
+  "check": {
+   "exact": true
+  },
   "theme": "vocabulario",
   "notions": [
    "abecedario"
@@ -834,6 +843,9 @@
  },
  {
   "id": "pre-deletrear-3",
+  "check": {
+   "exact": true
+  },
   "theme": "vocabulario",
   "notions": [
    "abecedario"
@@ -861,6 +873,9 @@
  },
  {
   "id": "pre-deletrear-4",
+  "check": {
+   "exact": true
+  },
   "theme": "vocabulario",
   "notions": [
    "abecedario"
@@ -888,6 +903,9 @@
  },
  {
   "id": "pre-deletrear-5",
+  "check": {
+   "exact": true
+  },
   "theme": "vocabulario",
   "notions": [
    "abecedario"
