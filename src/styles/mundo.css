@@ -129,28 +129,97 @@ body:has(.perfiles) { background: var(--noche) url(/graficos/mapas/portada.png) 
 .cb-pv i.cb-medio { background: #f2c230; } .cb-pv i.cb-bajo { background: #e5484d; }
 .cb-accion { position: absolute; left: 0; right: 0; top: 45%; width: fit-content; margin: 0 auto; background: rgba(20, 14, 30, .8); color: #fff; padding: 4px 12px; border-radius: 99px; font-weight: 700; max-width: 90%; text-align: center; animation: entra .3s both; }
 
-/* la cinématique d'entrée : bandes noires, éclair, chacun glisse à sa place */
+/* la cinématique d'entrée : bandes noires, chacun glisse à sa place */
 .cb-bandas { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 .cb-bandas::before, .cb-bandas::after { content: ''; position: absolute; left: 0; right: 0; height: 50%; background: #0d0a14; animation: abre .7s .35s ease-in both; }
 .cb-bandas::before { top: 0; } .cb-bandas::after { bottom: 0; animation-name: abre2; }
 @keyframes abre { from { transform: none; } to { transform: translateY(-100%); } }
 @keyframes abre2 { from { transform: none; } to { transform: translateY(100%); } }
-.cb-intro { animation: eclair .35s steps(2) 2; }
-@keyframes eclair { 50% { filter: brightness(2.2) contrast(.6); } }
 .cb-intro .cb-lado.cb-ene { animation: llega-der .6s .9s ease-out both; }
 .cb-intro .cb-lado.cb-yo { animation: llega-izq .6s .9s ease-out both; }
 .cb-intro .cb-ficha-pv { animation: entra .4s 1.4s both; }
 @keyframes llega-der { from { transform: translateX(120%); } }
 @keyframes llega-izq { from { transform: translateX(-120%); } }
 
-/* les coups : le Silencio clignote, ou l'écran tremble quand il attaque */
-.cb-golpe-ene .cb-lado.cb-ene .cb-grande, .cb-golpe-ene .cb-fantasma { animation: toque .12s steps(2) 4; }
-@keyframes toque { 50% { opacity: .1; } }
-.cb-golpe-yo { animation: tiembla .4s; }
-.cb-golpe-yo .cb-lado.cb-yo .cb-grande { animation: toque .12s steps(2) 4; }
-@keyframes tiembla { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
-@media (prefers-reduced-motion: reduce) { .cb-escena, .cb-escena * , .cb-bandas { animation: none !important; } .cb-bandas { display: none; } }
-html.reduit .cb-bandas { display: none; }
+/* --- les coups. Instants : lancer .1 s, choc .6 s, chute 1.15 s ; ce sont aussi ceux des sons (sonido.ts) --- */
+.cb-mov { position: absolute; inset: 0; transform-origin: 50% 90%; }
+.cb-numero { position: absolute; z-index: 4; left: 40%; top: 0; font: 700 calc(6px * var(--s)) / 1 var(--body); color: #fff; text-shadow: 2px 2px 0 var(--noche), -2px -2px 0 var(--noche), 2px -2px 0 var(--noche), -2px 2px 0 var(--noche); animation: cb-numero 1.1s .6s both; }
+@keyframes cb-numero { 0% { opacity: 0; transform: translateY(8px) scale(1.5); } 15% { opacity: 1; transform: none; } 75% { opacity: 1; } to { opacity: 0; transform: translateY(-22px); } }
+.cb-accion { z-index: 5; animation-delay: .65s; }
+.cb-cae .cb-accion { animation-delay: 1.8s; }
+@media (max-width: 640px) { .cb-accion { top: 52%; font-size: .9rem; } }
+.cb-golpe-ene .cb-ficha-pv.cb-ene i, .cb-golpe-yo .cb-ficha-pv.cb-yo i { transition-delay: .6s; }
+.cb-pv i.cb-bajo { animation: cb-alerta 1.2s ease-in-out infinite; }
+@keyframes cb-alerta { 50% { opacity: .55; } }
+
+/* l'élève prend son élan et lance le mot ; Totopo bondit avec lui */
+.cb-golpe-ene .cb-yo .cb-mov { animation: cb-lanza .5s ease-out; }
+@keyframes cb-lanza { 25% { transform: translate(-7%, 2%) rotate(-6deg); } 55% { transform: translate(10%, -8%) rotate(6deg); } }
+.cb-golpe-ene .cb-yo .cb-salto { animation: cb-salto .45s .1s ease-out; }
+@keyframes cb-salto { 50% { transform: translate(6%, -22%); } }
+.cb-palabra {
+  position: absolute; z-index: 4; left: 70%; top: 30%; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none;
+  padding: 3px 12px; border-radius: 14px 14px 14px 2px; border: 3px solid var(--noche-3); background: var(--papel); color: var(--tinta);
+  font-weight: 700; font-size: clamp(1rem, 2.6vw, 1.35rem); opacity: 0; animation: cb-vuela .52s .1s linear both;
+}
+.cb-fuerte .cb-palabra { background: var(--amarillo); font-size: clamp(1.15rem, 3.2vw, 1.7rem); }
+@keyframes cb-vuela { 0% { left: 27%; top: 62%; opacity: 0; transform: translate(-50%, -50%) scale(.5) rotate(-8deg); } 15% { opacity: 1; } 55% { top: 26%; transform: translate(-50%, -50%) scale(1); } 95% { opacity: 1; } 100% { left: 76%; top: 34%; opacity: 0; transform: translate(-50%, -50%) scale(1.1) rotate(6deg); } }
+
+/* le choc : pâli et repoussé, figé un instant, puis retour ; il ne disparaît jamais, donc rien ne clignote */
+.cb-golpe-ene .cb-ene .cb-mov { animation: cb-golpe .45s .6s; }
+.cb-fuerte .cb-ene .cb-mov { animation-name: cb-golpazo; animation-duration: .6s; }
+@keyframes cb-golpe { 0%, 28% { filter: brightness(1.7); transform: translateX(9%) scale(.9, 1.08) rotate(5deg); } 65% { filter: none; transform: translateX(-3%) scale(1.05, .95); } }
+@keyframes cb-golpazo { 0%, 30% { filter: brightness(1.8); transform: translateX(17%) scale(.84, 1.12) rotate(10deg); } 60% { filter: none; transform: translateX(-5%) scale(1.08, .92); } 80% { transform: translateX(2%); } }
+.cb-estallido { position: absolute; z-index: 3; left: 45%; bottom: 45%; pointer-events: none; }
+.cb-estallido i { position: absolute; font: 700 calc(5px * var(--s)) / 1 var(--body); color: var(--amarillo); text-shadow: 0 0 3px var(--noche), 0 0 3px var(--noche); opacity: 0; animation: cb-estalla .8s cubic-bezier(.1, .7, .4, 1) both; }
+.cb-estallido i:nth-child(3n) { color: #ff9ac2; } .cb-estallido i:nth-child(3n + 1) { color: #7fe3da; }
+.cb-niebla i { width: calc(5px * var(--s)); height: calc(5px * var(--s)); background: #b9b0cf; border-radius: 50%; }
+@keyframes cb-estalla { 0% { opacity: 0; transform: rotate(var(--a)) translateX(4px) rotate(calc(-1 * var(--a))); } 10%, 60% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) rotate(calc(-1 * var(--a))) scale(.6); } }
+
+/* plus qu'un PV : le Silencio tremble */
+.cb-debil .cb-ene .cb-mov { animation: cb-tiembla-poco .5s linear infinite; }
+@keyframes cb-tiembla-poco { 25% { transform: translateX(-1%); } 75% { transform: translateX(1%); } }
+
+/* la chute : le Silencio chancelle, s'écrase et se défait en brume ; l'habitant reprend ses couleurs */
+.cb-cae .cb-sombra { opacity: 0; transform-origin: 50% 100%; animation: cb-cae .55s 1.05s ease-in both; }
+@keyframes cb-cae { 0% { opacity: 1; } 35% { opacity: 1; transform: rotate(-12deg); } 75% { opacity: 1; transform: translateY(10%) scale(1.2, .5); } 100% { opacity: 0; transform: translateY(20%) scale(1.5, .1); } }
+.cb-cae .cb-fantasma.cb-sombra { animation-name: cb-huye; }
+@keyframes cb-huye { 0% { opacity: 1; transform: scale(.75); } 35% { opacity: 1; transform: scale(.75) rotate(-14deg); } 100% { opacity: 0; transform: translate(25%, -45%) scale(.15) rotate(40deg); } }
+.cb-lado .cb-libre { animation: cb-color .7s 1.5s ease-out both, cb-alegre .4s 2.1s ease-out 2; }
+@keyframes cb-color { from { filter: grayscale(1) brightness(.85); } to { filter: none; } }
+@keyframes cb-alegre { 50% { transform: translateY(-14%); } }
+.cb-cae .cb-yo .cb-mov { animation: cb-lanza .5s ease-out, cb-alegre .4s 1.8s ease-out 2; }
+
+/* le Silencio attaque : il fond en avant, des ondes grises éteignent la couleur de l'élève un instant */
+.cb-golpe-yo .cb-ene .cb-mov { animation: cb-embiste .6s ease-in-out; }
+@keyframes cb-embiste { 25% { transform: translate(6%, -5%) scale(.96); } 60% { transform: translate(-16%, 14%) scale(1.08); } }
+.cb-golpe-yo .cb-yo .cb-mov { animation: cb-herido .9s .5s; }
+@keyframes cb-herido { 0%, 20% { filter: grayscale(1) brightness(.75); transform: translateX(-9%) rotate(-7deg); } 45% { transform: translateX(3%) rotate(2deg); } 70% { filter: grayscale(1) brightness(.85); transform: none; } }
+.cb-golpe-yo { animation: tiembla .35s .5s; }
+@keyframes tiembla { 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+.cb-shh { position: absolute; z-index: 4; left: 26%; top: 60%; pointer-events: none; }
+.cb-shh i { position: absolute; width: calc(14px * var(--s)); height: calc(14px * var(--s)); margin: calc(-7px * var(--s)); border: 4px solid #cfc7e2; border-radius: 50%; opacity: 0; animation: cb-onda .5s .1s ease-in both; }
+.cb-shh i:nth-child(2) { animation-delay: .2s; } .cb-shh i:nth-child(3) { animation-delay: .3s; }
+@keyframes cb-onda { 0% { opacity: 0; transform: translate(calc(80px * var(--s)), calc(-16px * var(--s))) scale(.3); } 20%, 80% { opacity: .9; } 100% { opacity: 0; transform: none; } }
+.cb-shh b { position: absolute; left: calc(38px * var(--s)); top: calc(-16px * var(--s)); color: #fff; font-size: 1.3rem; text-shadow: 0 0 4px var(--noche), 0 0 4px var(--noche); animation: cb-numero .9s .1s both; }
+/* plus de PV : l'élève s'assoit, sans couleur */
+.cb-fin .cb-yo .cb-mov { filter: grayscale(.8) brightness(.8); transform: translateY(6%) scale(1.04, .86); animation: cb-herido .9s .5s backwards; }
+
+/* vie du décor : pétales, feuilles ou flocons selon le lieu */
+.cb-ambiente { position: absolute; inset: 0; pointer-events: none; }
+.cb-ambiente i { position: absolute; top: -8px; left: 8%; width: calc(1px * var(--s)); height: calc(1px * var(--s)); background: #ff9f1c; opacity: 0; animation: cb-petalo 9s linear infinite; }
+.cb-ambiente i:nth-child(2) { left: 26%; animation-delay: -2.6s; } .cb-ambiente i:nth-child(3) { left: 44%; animation-delay: -6.1s; } .cb-ambiente i:nth-child(4) { left: 60%; animation-delay: -4.2s; }
+.cb-ambiente i:nth-child(5) { left: 77%; animation-delay: -7.7s; } .cb-ambiente i:nth-child(6) { left: 93%; animation-delay: -1.3s; }
+.sevilla .cb-ambiente i { background: #fff6e0; } .cordoba .cb-ambiente i { background: #e8559a; } .granada .cb-ambiente i { background: #ffffff; } .colegio .cb-ambiente i { background: #9ccf5a; }
+@keyframes cb-petalo { 10%, 80% { opacity: .9; } 50% { transform: translate(26px, 130px); } 100% { transform: translate(-10px, 280px); opacity: 0; } }
+
+/* sans animations : chaque image est celle de la fin (Silencio parti, habitant en couleurs) */
+@media (prefers-reduced-motion: reduce) {
+  .cb-escena, .cb-escena *, .cb-escena *::before, .cb-escena *::after { animation: none !important; transition: none !important; }
+  .cb-bandas, .cb-numero, .cb-shh, .cb-ambiente { display: none; }
+}
+html.reduit .cb-escena, html.reduit .cb-escena *, html.reduit .cb-escena *::before, html.reduit .cb-escena *::after { animation: none !important; transition: none !important; }
+html.reduit :is(.cb-bandas, .cb-numero, .cb-shh, .cb-ambiente) { display: none; }
 
 /* --- choix de la séquence --- */
 .secuencias { display: flex; flex-direction: column; gap: 12px; align-items: stretch; max-width: 520px; }

@@ -20,7 +20,7 @@ Projet en construction : le document de conception est dans [`docs/CONCEPTION.md
 - **Se déplacer** : flèches, ou Z Q S D, ou W A S D ; sur tablette et téléphone, la croix à l'écran.
 - **Parler** : Espace ou Entrée face à un habitant, ou le bouton « Parler ».
 - **Traduire** : dans un dialogue, le bouton 🐾 affiche la traduction française (gratuit, toujours).
-- **Combats** (⚔️) : rendre une voix, c'est un combat contre le Silencio caché dans l'habitant. Chaque bonne réponse lui fait perdre 1 PV (il en a 3), chaque erreur en fait perdre 1 à l'élève (3 aussi). À 0 PV, l'élève bat en retraite et peut revenir plus tard.
+- **Combats** (⚔️) : rendre une voix, c'est un combat contre le Silencio caché dans l'habitant. Chaque bonne réponse lui fait perdre 1 PV (il en a 3), chaque erreur en fait perdre 1 à l'élève (3 aussi). À 0 PV, l'élève bat en retraite et peut revenir plus tard. L'élève lance sa réponse en espagnol sur le Silencio (plus fort si elle est écrite) ; au dernier coup, le Silencio s'enfuit et l'habitant reprend ses couleurs. Avec « Réduire les animations », on voit directement le résultat.
 - **Missions** (📜) : un habitant qui retrouve sa voix demande un service, avec un indice en espagnol (« Mi cesta está a la derecha de la fuente »). Il y a des leurres : il faut comprendre l'indice pour trouver le bon objet.
 - **Os de Totopo** (🦴) : 3 au départ, +1 par voix rendue, plus en fin de mission. Un os = deux mauvaises réponses retirées (ou un indice), ou la direction de l'objet cherché.
 - **Almas pendientes** (👻) : une question ratée revient plus tard, même lors d'une autre séance ; un habitant qui a déjà retrouvé sa voix propose de la réviser.

@@ -89,6 +89,23 @@ test('Totopo aide contre un os ; une erreur crée une alma pendiente, gardée ap
   await expect(page.locator('.almas')).toContainText('1');
 });
 
+for (const reducedMotion of ['no-preference', 'reduce'] as const) test(`dernier coup (${reducedMotion}) : le Silencio s'en va, Lola reprend ses couleurs`, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion });
+  await start(page);
+  await walkTo(page, 'florista');
+  await page.keyboard.press('Space');
+  await advance(page);
+  const lola = page.locator('.cb-ene .cb-grande');
+  await expect(lola).toHaveCSS('filter', /grayscale/);
+  for (let i = 0; i < 3; i++) {
+    if (i) await page.getByRole('button', { name: 'Continuer' }).click();
+    await answer(page);
+  }
+  await expect(page.locator('.cb-accion')).toHaveText('¡Lola recupera su voz!');
+  await expect(lola).toHaveCSS('filter', /^(none|grayscale\(0\) brightness\(1\))$/);
+  await expect(page.locator('.cb-fantasma')).toHaveCSS('opacity', '0');
+});
+
 test('les flèches ne servent plus à marcher quand un dialogue est ouvert', async ({ page }) => {
   await start(page);
   await walkTo(page, 'florista');

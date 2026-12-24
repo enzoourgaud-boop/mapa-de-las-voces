@@ -13,7 +13,7 @@ import { Rng } from '../engine/rng';
 import { Grid, type Dir } from '../world/grid';
 import type { Controls, WorldApi } from '../world/World';
 import { QuizView } from './Answer';
-import { Escena, type Lucha } from './Combate';
+import { Escena, type Lucha, palabra } from './Combate';
 import { Profesor } from './Profesor';
 import { efecto, musica, setSonido } from './sonido';
 
@@ -316,6 +316,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
   /** Entrer dans un moment de la conversation : une question se tire à ce moment-là. */
   const enter = (t: Talk): Talk => {
     const b = t.beats[t.i];
+    if (b?.t === 'combate') efecto('combate');
     if (b?.t !== 'quiz') return { ...t, quiz: null };
     const remate = !!t.goal && 'need' in t.goal && t.goal.aciertos === t.goal.need - 1;
     const asked = (b.id ? bank.pickId(b.id) : null)
@@ -456,7 +457,13 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
     if (!talk?.quiz || talk.quiz.fb) return;
     const verdict = bank.answer(talk.quiz.asked, v);
     if (!verdict) return;
-    efecto(verdict === 'ko' ? 'mal' : 'bien');
+    const pelea = talk.goal && 'need' in talk.goal ? talk.goal : null;
+    if (!pelea) efecto(verdict === 'ko' ? 'mal' : 'bien');
+    else if (verdict === 'ko') efecto('ataque');
+    else {
+      efecto(talk.quiz.asked.mode === 'write' ? 'golpazo' : 'golpe');
+      if (pelea.aciertos + 1 >= pelea.need) efecto('cae');
+    }
     setTalk({ ...talk, quiz: { ...talk.quiz, fb: { verdict, given: v } } });
     save();
   };
@@ -571,6 +578,8 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
           pv: g.vidas - g.fallos - (golpe === 'yo' ? 1 : 0),
           pvMax: g.vidas,
           golpe,
+          palabra: q ? palabra(q) : '♪',
+          fuerte: talk.quiz?.asked.mode === 'write',
           intro: beat.t === 'combate',
         }
       : null;

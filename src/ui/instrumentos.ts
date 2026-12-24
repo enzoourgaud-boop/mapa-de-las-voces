@@ -232,6 +232,22 @@ function golpe(at: number, tipo: BiquadFilterType, freq: number, dur: number, vo
   s.start(at, Math.random() * 0.5);
   s.stop(at + dur + 0.02);
 }
+/** Souffle : le filtre glisse d'une hauteur à l'autre, le son enfle puis retombe (un mot lancé, un « shhh »). */
+export function soplo(at: number, dur: number, de: number, a: number, vol: number) {
+  const c = ac();
+  if (!c || !lados) return;
+  const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = ruido(c);
+  f.type = 'bandpass';
+  f.frequency.setValueAtTime(de, at);
+  f.frequency.exponentialRampToValueAtTime(a, at + dur);
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(vol, at + dur * 0.4);
+  g.gain.linearRampToValueAtTime(0, at + dur);
+  s.connect(f).connect(g).connect(lados.centro);
+  s.start(at);
+  s.stop(at + dur + 0.02);
+}
 export const palmas = (at: number, vol: number) => golpe(at, 'bandpass', 1900, 0.06, vol);
 export const maracas = (at: number, vol: number) => golpe(at, 'highpass', 6500, 0.04, vol);
 export const caja = (at: number, vol: number) => golpe(at, 'bandpass', 1500, 0.12, vol);
