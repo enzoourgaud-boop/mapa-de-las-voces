@@ -57,8 +57,11 @@ export async function walkTo(page: Page, target: string, gone: string[] = []) {
   };
   for (const d of path) {
     // un appui bref dans une nouvelle direction fait seulement tourner ; un second appui fait le pas
+    const antes = await position(page);
     if (!(await pos())!.endsWith(`,${d}`)) await press(d);
     const p = await position(page), [dx, dy] = STEP[d];
+    // appuyé avant la fin du pas précédent : l'élève a avancé au lieu de seulement tourner
+    if (p.x !== antes.x || p.y !== antes.y) continue;
     if (g.free(p.x + dx, p.y + dy)) await press(d);
   }
   // un chemin vers un autre quartier : si le tout premier appui s'est perdu (monde encore en train de s'ouvrir), on insiste
