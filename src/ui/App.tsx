@@ -72,6 +72,7 @@ export function App() {
   useEffect(() => {
     const on = () => setHash(location.hash);
     addEventListener('hashchange', on);
+    on(); // l'adresse a pu changer entre l'affichage et cet abonnement
     return () => removeEventListener('hashchange', on);
   }, []);
   const [perfil, setPerfil] = useState<Perfil | null>(() => {
@@ -234,6 +235,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
   const save = () => {
     prog.s.done = [...bank.done];
     prog.s.missed = [...bank.missed];
+    prog.s.escritas = [...bank.escritas];
     store.set(key, prog.s);
     rerender(x => x + 1);
   };
@@ -315,7 +317,12 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
   const enter = (t: Talk): Talk => {
     const b = t.beats[t.i];
     if (b?.t !== 'quiz') return { ...t, quiz: null };
-    const asked = (b.id ? bank.pickId(b.id) : null) ?? (b.review ? bank.pickMissed(b.notions) : null) ?? bank.pick(b.notions);
+    const remate = !!t.goal && 'need' in t.goal && t.goal.aciertos === t.goal.need - 1;
+    const asked = (b.id ? bank.pickId(b.id) : null)
+      ?? (b.review ? bank.pickMissed(b.notions) : null)
+      // le coup de grâce se donne à l'écrit, avec une question déjà réussie en QCM
+      ?? (b.review || remate ? bank.pickEscrita(b.notions) : null)
+      ?? bank.pick(b.notions);
     return { ...t, quiz: { asked, fb: null, hidden: [], help: null } };
   };
   /** Ce qui doit être dit avant la prochaine conversation (« ¡Sí, soy yo! » quand on trouve la bonne personne). */
@@ -428,6 +435,9 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
     // les habitants qui ont retrouvé leur voix rappellent l'indice en cours (la famille aide à chercher)
     const waiting = prog.misiones().find(x => (x.paso?.tipo === 'buscar' || x.paso?.tipo === 'ir' || x.paso?.tipo === 'encontrar') && (x.paso.tipo === 'encontrar' ? !!npc.pregunta : x.m.pasos.some(p => 'npc' in p && p.npc === id)));
     if (waiting?.paso?.tipo === 'buscar' || waiting?.paso?.tipo === 'ir' || waiting?.paso?.tipo === 'encontrar') return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...waiting.paso.pista }] });
+    if (npc.pregunta && bank.quedaEscribir(npc.pregunta.notions)) {
+      return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', es: '¿Repasamos? Ahora, por escrito.', fr: 'On révise ? Maintenant, à l’écrit.' }, { t: 'quiz', notions: npc.pregunta.notions, review: true }] });
+    }
     if (!npc.pregunta) return open({ title: npc.nombre, npc: id, beats: [...npc.dialogo.map(l => ({ t: 'line' as const, ...l })), ...noEs] });
     open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...(npc.gracias ?? npc.dialogo[npc.dialogo.length - 1]) }] });
   };
@@ -504,13 +514,13 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
   /** Totopo aide pendant une question, contre un os : deux mauvaises réponses en moins, ou un indice. */
   const totopoHelp = () => {
     if (!talk?.quiz || talk.quiz.fb || talk.quiz.help !== null || !prog.gastarHueso()) return;
-    const q = bank.get(talk.quiz.asked.id)!;
+    const q = bank.question(talk.quiz.asked)!;
     let hidden: string[] = [];
     let help: string;
     if (talk.quiz.asked.mode === 'qcm' && isChoice(q)) {
       hidden = talk.quiz.asked.options.filter(o => o !== q.answer).slice(0, 2);
       help = 'Totopo a flairé deux mauvaises réponses : elles ont disparu.';
-    } else help = q.translation ? `En français : ${q.translation}` : isChoice(q) ? autoHint(q.answer) : q.explanation;
+    } else help = talk.quiz.asked.mode === 'write' && isChoice(q) ? autoHint(q.answer) : q.translation ? `En français : ${q.translation}` : isChoice(q) ? autoHint(q.answer) : q.explanation;
     setTalk({ ...talk, quiz: { ...talk.quiz, hidden, help } });
     save();
   };
@@ -536,7 +546,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
   };
 
   const beat = talk?.beats[talk.i];
-  const q = talk?.quiz ? bank.get(talk.quiz.asked.id) : null;
+  const q = talk?.quiz ? bank.question(talk.quiz.asked) : null;
   const total = Object.values(quartier.npcs).filter(n => n.pregunta).length;
   const almas = bank.missed.length;
   const misiones = prog.misiones();
@@ -623,6 +633,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
           {talk.quiz && q && (
             <>
               {talk.quiz.asked.again && <p class="alma-chip">👻 Alma pendiente : tu avais raté cette question</p>}
+              {talk.quiz.asked.escrita && <p class="alma-chip escrita-chip">✍️ Tu la connais : écris-la !</p>}
               <QuizView
                 q={q}
                 asked={talk.quiz.asked}

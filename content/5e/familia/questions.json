@@ -20,7 +20,13 @@
    "la sœur",
    "la grand-mère"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "la mère",
+   "promptLang": "fr",
+   "answer": "la madre"
+  }
  },
  {
   "id": "fam-hermano",
@@ -43,7 +49,13 @@
    "l’oncle",
    "le cousin"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "le frère",
+   "promptLang": "fr",
+   "answer": "el hermano"
+  }
  },
  {
   "id": "fam-abuela",
@@ -66,7 +78,13 @@
    "la tante",
    "la sœur"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "la grand-mère",
+   "promptLang": "fr",
+   "answer": "la abuela"
+  }
  },
  {
   "id": "fam-padre",
@@ -89,7 +107,13 @@
    "le grand-père",
    "l’oncle"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "le père",
+   "promptLang": "fr",
+   "answer": "el padre"
+  }
  },
  {
   "id": "fam-hermana",
@@ -191,7 +215,10 @@
    "el abuelo",
    "la madre"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "prompt": "Écoute et écris ce que tu entends."
+  }
  },
  {
   "id": "fam-ecr-familia",
@@ -252,7 +279,7 @@
    "primo",
    "padre"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-prima",
@@ -273,7 +300,7 @@
    "tía",
    "abuela"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-abuela-padre",
@@ -294,7 +321,7 @@
    "madre",
    "prima"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-hijo-padres",
@@ -315,7 +342,7 @@
    "tío",
    "abuelo"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-tia",
@@ -336,7 +363,7 @@
    "abuela",
    "madre"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-hijo-unico",
@@ -357,7 +384,7 @@
    "uno",
    "primero"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-vf-abuelos-lucia",
@@ -432,7 +459,7 @@
    "padre",
    "tío"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-rubio",
@@ -455,7 +482,13 @@
    "les cheveux bruns",
    "les cheveux gris"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "les cheveux blonds",
+   "promptLang": "fr",
+   "answer": "el pelo rubio"
+  }
  },
  {
   "id": "fam-rizado",
@@ -478,7 +511,13 @@
    "les cheveux courts",
    "les cheveux longs"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "les cheveux frisés",
+   "promptLang": "fr",
+   "answer": "el pelo rizado"
+  }
  },
  {
   "id": "fam-liso",
@@ -501,7 +540,13 @@
    "les cheveux longs",
    "les cheveux blancs"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "les cheveux lisses",
+   "promptLang": "fr",
+   "answer": "el pelo liso"
+  }
  },
  {
   "id": "fam-pelirrojo",
@@ -568,7 +613,7 @@
    "negros",
    "rubios"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-vf-canoso",
@@ -605,7 +650,7 @@
    "rubio",
    "liso"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-eco-castano",
@@ -628,7 +673,10 @@
    "el pelo corto",
    "el pelo largo"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "prompt": "Écoute et écris ce que tu entends."
+  }
  },
  {
   "id": "fam-ecr-ojos-azules",
@@ -675,7 +723,16 @@
    "les yeux verts",
    "les yeux bleus"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "les yeux marron",
+   "promptLang": "fr",
+   "answer": "los ojos cafés",
+   "accept": [
+    "los ojos marrones"
+   ]
+  }
  },
  {
   "id": "fam-alto",
@@ -698,7 +755,13 @@
    "mince",
    "jeune"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "grand (la taille)",
+   "promptLang": "fr",
+   "answer": "alto"
+  }
  },
  {
   "id": "fam-bajo",
@@ -721,7 +784,13 @@
    "gros",
    "vieux"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "petit (la taille)",
+   "promptLang": "fr",
+   "answer": "bajo"
+  }
  },
  {
   "id": "fam-delgado",
@@ -744,7 +813,13 @@
    "grand",
    "vieux"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "mince",
+   "promptLang": "fr",
+   "answer": "delgado"
+  }
  },
  {
   "id": "fam-joven",
@@ -767,7 +842,13 @@
    "petit",
    "beau"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "jeune",
+   "promptLang": "fr",
+   "answer": "joven"
+  }
  },
  {
   "id": "fam-vieja",
@@ -788,7 +869,12 @@
    "rubia",
    "delgada"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "accept": [
+    "mayor"
+   ]
+  }
  },
  {
   "id": "fam-alta",
@@ -809,7 +895,10 @@
    "altos",
    "altas"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "grande (la taille)"
+  }
  },
  {
   "id": "fam-delgados",
@@ -830,7 +919,10 @@
    "delgada",
    "delgadas"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "minces"
+  }
  },
  {
   "id": "fam-vf-poco-alto",
@@ -869,7 +961,10 @@
    "es muy joven",
    "es muy pequeña"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "prompt": "Écoute et écris ce que tu entends."
+  }
  },
  {
   "id": "fam-orden-baja",
@@ -919,7 +1014,13 @@
    "la casquette",
    "les tresses"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "les lunettes",
+   "promptLang": "fr",
+   "answer": "las gafas"
+  }
  },
  {
   "id": "fam-bigote",
@@ -942,7 +1043,13 @@
    "les lunettes",
    "la casquette"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "la moustache",
+   "promptLang": "fr",
+   "answer": "el bigote"
+  }
  },
  {
   "id": "fam-barba",
@@ -965,7 +1072,13 @@
    "les tresses",
    "les lunettes"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "la barbe",
+   "promptLang": "fr",
+   "answer": "la barba"
+  }
  },
  {
   "id": "fam-gorra",
@@ -988,7 +1101,13 @@
    "la barbe",
    "les tresses"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "la casquette",
+   "promptLang": "fr",
+   "answer": "la gorra"
+  }
  },
  {
   "id": "fam-trenzas",
@@ -1011,7 +1130,13 @@
    "la casquette",
    "la moustache"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris-le en espagnol",
+   "prompt": "les tresses",
+   "promptLang": "fr",
+   "answer": "las trenzas"
+  }
  },
  {
   "id": "fam-lleva-gafas",
@@ -1034,7 +1159,13 @@
    "Es gafas.",
    "Lleva gorra."
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "accept": [
+    "Él lleva gafas",
+    "Lleva unas gafas"
+   ]
+  }
  },
  {
   "id": "fam-vf-lentes",
@@ -1123,7 +1254,7 @@
    "trenzas",
    "gorra"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-tengo",
@@ -1144,7 +1275,10 @@
    "tienes",
    "tenemos"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "tener, au présent"
+  }
  },
  {
   "id": "fam-tiene",
@@ -1165,7 +1299,10 @@
    "tienen",
    "tienes"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "tener, au présent"
+  }
  },
  {
   "id": "fam-tenemos",
@@ -1186,7 +1323,10 @@
    "tienen",
    "tengo"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "tener, au présent"
+  }
  },
  {
   "id": "fam-tienen",
@@ -1207,7 +1347,10 @@
    "tenemos",
    "tenéis"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "tener, au présent"
+  }
  },
  {
   "id": "fam-es",
@@ -1228,7 +1371,10 @@
    "son",
    "eres"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "ser, au présent"
+  }
  },
  {
   "id": "fam-son",
@@ -1249,7 +1395,10 @@
    "somos",
    "sois"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "ser, au présent"
+  }
  },
  {
   "id": "fam-eres",
@@ -1270,7 +1419,10 @@
    "soy",
    "sois"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "ser, au présent"
+  }
  },
  {
   "id": "fam-sois",
@@ -1291,7 +1443,10 @@
    "somos",
    "es"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "ser, au présent"
+  }
  },
  {
   "id": "fam-orden-doce",
@@ -1375,7 +1530,10 @@
    "se llaman",
    "te llamas"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "llamarse, au présent"
+  }
  },
  {
   "id": "fam-me-llamo",
@@ -1396,7 +1554,10 @@
    "te llamas",
    "nos llamamos"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "llamarse, au présent"
+  }
  },
  {
   "id": "fam-te-llamas",
@@ -1417,7 +1578,10 @@
    "me llamo",
    "os llamáis"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "llamarse, au présent"
+  }
  },
  {
   "id": "fam-se-llaman",
@@ -1438,7 +1602,10 @@
    "nos llamamos",
    "os llamáis"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "llamarse, au présent"
+  }
  },
  {
   "id": "fam-lleva",
@@ -1459,7 +1626,10 @@
    "llevas",
    "llevan"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "llevar, au présent"
+  }
  },
  {
   "id": "fam-llevo",
@@ -1480,7 +1650,10 @@
    "llevas",
    "llevamos"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "llevar, au présent"
+  }
  },
  {
   "id": "fam-llevamos",
@@ -1501,7 +1674,10 @@
    "llevan",
    "llevo"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "llevar, au présent"
+  }
  },
  {
   "id": "fam-llevan",
@@ -1522,7 +1698,10 @@
    "llevamos",
    "lleváis"
   ],
-  "writable": true
+  "writable": true,
+  "escribir": {
+   "label": "llevar, au présent"
+  }
  },
  {
   "id": "fam-orden-como-se-llama",
@@ -1590,7 +1769,7 @@
    "Sus",
    "Tus"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-nuestra",
@@ -1611,7 +1790,7 @@
    "Vuestra",
    "Su"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-sus-primos",
@@ -1632,7 +1811,7 @@
    "tus",
    "nuestros"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-mi-madre",
@@ -1653,7 +1832,7 @@
    "Tu",
    "Nuestra"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-mis-abuelos",
@@ -1674,7 +1853,7 @@
    "Sus",
    "Nuestros"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-nuestro-perro",
@@ -1695,7 +1874,7 @@
    "Vuestro",
    "Su"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-vf-mi-tu-su",
@@ -1748,7 +1927,7 @@
    "su",
    "mi"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-nuestros-padres",
@@ -1816,7 +1995,7 @@
    "treinta y seis",
    "cuarenta y ocho"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-40",
@@ -1839,7 +2018,7 @@
    "cincuenta",
    "cuatro"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-15",
@@ -1862,7 +2041,7 @@
    "cincuenta",
    "doce"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-100",
@@ -1885,7 +2064,7 @@
    "mil",
    "noventa"
   ],
-  "writable": false
+  "writable": true
  },
  {
   "id": "fam-65",
@@ -1908,7 +2087,13 @@
    "75",
    "15"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "Écris ce nombre en lettres, en espagnol",
+   "prompt": "65",
+   "promptLang": "fr",
+   "answer": "sesenta y cinco"
+  }
  },
  {
   "id": "fam-eco-43",
@@ -1933,7 +2118,18 @@
    "34 ans"
   ],
   "writable": false,
-  "say": "Tengo cuarenta y tres años."
+  "say": "Tengo cuarenta y tres años.",
+  "escribir": {
+   "prompt": "Écoute et écris l’âge que tu entends, en lettres.",
+   "answer": "cuarenta y tres",
+   "accept": [
+    "cuarenta y tres años",
+    "Tengo cuarenta y tres años",
+    "43",
+    "43 años",
+    "Tengo 43 años"
+   ]
+  }
  },
  {
   "id": "fam-ecr-doce",
@@ -1976,7 +2172,12 @@
    "quince",
    "seis"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "accept": [
+    "38"
+   ]
+  }
  },
  {
   "id": "fam-vf-setenta",
@@ -2013,7 +2214,17 @@
    "Tiene doce años.",
    "Tiene dieciséis años."
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "accept": [
+    "seis años",
+    "seis",
+    "Tiene 6 años",
+    "6 años",
+    "6",
+    "Sara tiene seis años"
+   ]
+  }
  },
  {
   "id": "fam-vf-doce",
@@ -2109,7 +2320,14 @@
    "En Madrid.",
    "En Sevilla."
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "accept": [
+    "Valencia",
+    "Vive en Valencia",
+    "Lucía vive en Valencia"
+   ]
+  }
  },
  {
   "id": "fam-hermana-nombre",
@@ -2130,7 +2348,13 @@
    "Rosa",
    "Lola"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "accept": [
+    "Se llama Sara",
+    "La hermana de Lucía se llama Sara"
+   ]
+  }
  },
  {
   "id": "fam-profesora",
@@ -2151,7 +2375,16 @@
    "La hermana.",
    "Lucía."
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "accept": [
+    "Su madre",
+    "La madre de Lucía",
+    "Es la madre",
+    "Es su madre",
+    "Carmen"
+   ]
+  }
  },
  {
   "id": "fam-domingos",
@@ -2172,7 +2405,14 @@
    "Los lunes.",
    "Los viernes."
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "accept": [
+    "El domingo",
+    "Domingo",
+    "Comen juntos los domingos"
+   ]
+  }
  },
  {
   "id": "fam-toby",
@@ -2193,7 +2433,13 @@
    "Pablo",
    "Antonio"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "accept": [
+    "Se llama Toby",
+    "El perro de Lucía se llama Toby"
+   ]
+  }
  },
  {
   "id": "fam-viven-abuelos",
@@ -2235,7 +2481,10 @@
    "pequeña",
    "triste"
   ],
-  "writable": false
+  "writable": false,
+  "escribir": {
+   "label": "amusante"
+  }
  },
  {
   "id": "fam-orden-domingos",

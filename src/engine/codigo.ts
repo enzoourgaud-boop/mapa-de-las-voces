@@ -128,6 +128,6 @@ export function saveFromBilan(q: Quartier, b: Bilan): Save {
   const abiertos = [q.mapas[0].id, ...q.misiones.filter(m => (b.misiones[m.id] ?? 0) >= m.pasos.length).flatMap(m => m.premio.abre ?? [])];
   return {
     v: 1, mapa: abiertos.includes(b.mapa) ? b.mapa : q.mapas[0].id, pos: null, abiertos: [...new Set(abiertos)],
-    voces: b.voces, misiones: b.misiones, cogidos: b.quitados, huesos: b.huesos, done: [], missed: [],
+    voces: b.voces, misiones: b.misiones, cogidos: b.quitados, huesos: b.huesos, done: [], missed: [], escritas: [],
   };
 }

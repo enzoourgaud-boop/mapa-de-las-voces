@@ -134,7 +134,13 @@
     "writable": false,
     "translation": "",
     "explanation": "al lado de = à côté de.",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "label": "Écris-le en espagnol",
+      "prompt": "à côté de",
+      "promptLang": "fr",
+      "answer": "al lado de"
+    }
   },
   {
     "id": "sev-enfrente",
@@ -157,7 +163,16 @@
     "writable": false,
     "translation": "",
     "explanation": "enfrente de = en face de (enfrente de + el = enfrente del).",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "label": "Écris-le en espagnol",
+      "prompt": "en face de",
+      "promptLang": "fr",
+      "answer": "enfrente de",
+      "accept": [
+        "frente a"
+      ]
+    }
   },
   {
     "id": "sev-delante",
@@ -223,7 +238,12 @@
     "writable": true,
     "translation": "Pour aller au parc, tu dois prendre l'avenue du Príncipe.",
     "explanation": "Obligation personnelle : tener que + infinitif (tú → tienes que).",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "accept": [
+        "debes"
+      ]
+    }
   },
   {
     "id": "sev-mientras-que",
@@ -245,7 +265,12 @@
     "writable": true,
     "translation": "Ma ville est petite, alors que ma ville idéale est grande.",
     "explanation": "« mientras que » oppose deux idées : alors que.",
-    "source": "criterios-oral"
+    "source": "criterios-oral",
+    "escribir": {
+      "accept": [
+        "mientras"
+      ]
+    }
   },
   {
     "id": "sev-muy",
@@ -310,7 +335,13 @@
     "writable": false,
     "translation": "Dans quelle ville se trouve l'Alhambra ?",
     "explanation": "La Alhambra está en una colina con vistas a Granada.",
-    "source": "monumentos"
+    "source": "monumentos",
+    "escribir": {
+      "accept": [
+        "Granada",
+        "Está en Granada"
+      ]
+    }
   },
   {
     "id": "sev-alhambra-que",
@@ -352,7 +383,13 @@
     "writable": false,
     "translation": "Quel est le patio le plus célèbre de l'Alhambra ?",
     "explanation": "El Patio de los Leones es el más famoso.",
-    "source": "monumentos"
+    "source": "monumentos",
+    "escribir": {
+      "accept": [
+        "Patio de los Leones",
+        "Los Leones"
+      ]
+    }
   },
   {
     "id": "sev-oso-madrid",
@@ -373,7 +410,13 @@
     "writable": false,
     "translation": "Quelle statue est le symbole de Madrid ?",
     "explanation": "En la Puerta del Sol, el Oso y el Madroño es el símbolo de Madrid.",
-    "source": "monumentos"
+    "source": "monumentos",
+    "escribir": {
+      "accept": [
+        "Oso y el Madroño",
+        "El Oso"
+      ]
+    }
   },
   {
     "id": "sev-vf-guggenheim",
@@ -439,7 +482,13 @@
     "writable": false,
     "translation": "Où nages-tu ?",
     "explanation": "la piscina = la piscine.",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "label": "à la piscine",
+      "accept": [
+        "la piscina"
+      ]
+    }
   },
   {
     "id": "sev-donde-pan",
@@ -460,7 +509,13 @@
     "writable": false,
     "translation": "Où achètes-tu du pain ?",
     "explanation": "la panadería = la boulangerie.",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "label": "à la boulangerie",
+      "accept": [
+        "la panadería"
+      ]
+    }
   },
   {
     "id": "sev-donde-libros",
@@ -481,7 +536,13 @@
     "writable": false,
     "translation": "Où lis-tu des livres ?",
     "explanation": "la biblioteca = la bibliothèque.",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "label": "à la bibliothèque",
+      "accept": [
+        "la biblioteca"
+      ]
+    }
   },
   {
     "id": "sev-donde-pelo",
@@ -502,7 +563,13 @@
     "writable": false,
     "translation": "Où te coupe-t-on les cheveux ?",
     "explanation": "la peluquería = le salon de coiffure.",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "label": "au salon de coiffure",
+      "accept": [
+        "la peluquería"
+      ]
+    }
   },
   {
     "id": "sev-donde-estudiar",
@@ -523,7 +590,13 @@
     "writable": false,
     "translation": "Où étudient les élèves ?",
     "explanation": "el colegio = le collège, l’école.",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "label": "au collège",
+      "accept": [
+        "el colegio"
+      ]
+    }
   },
   {
     "id": "sev-donde-fruta",
@@ -544,7 +617,13 @@
     "writable": false,
     "translation": "Où achètes-tu des fruits, du lait et de l’eau ?",
     "explanation": "el supermercado = le supermarché.",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "label": "au supermarché",
+      "accept": [
+        "el supermercado"
+      ]
+    }
   },
   {
     "id": "sev-donde-arboles",
@@ -565,7 +644,13 @@
     "writable": false,
     "translation": "Où y a-t-il des arbres et des bancs pour se promener ?",
     "explanation": "el parque = le parc (un banco, dans un parc, c’est un banc).",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "label": "au parc",
+      "accept": [
+        "el parque"
+      ]
+    }
   },
   {
     "id": "sev-donde-dinero",
@@ -586,7 +671,13 @@
     "writable": false,
     "translation": "Où gardes-tu ton argent ?",
     "explanation": "el banco = la banque… et aussi le banc ! Le contexte dit lequel.",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "label": "à la banque",
+      "accept": [
+        "el banco"
+      ]
+    }
   },
   {
     "id": "sev-biblioteca",
@@ -794,7 +885,10 @@
     "writable": false,
     "translation": "",
     "explanation": "Tu as entendu « la biblioteca » (la bibliothèque).",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "prompt": "Écoute et écris ce que tu entends."
+    }
   },
   {
     "id": "sev-eco-panaderia",
@@ -817,7 +911,10 @@
     "writable": false,
     "translation": "",
     "explanation": "Tu as entendu « la panadería » (la boulangerie).",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "prompt": "Écoute et écris ce que tu entends."
+    }
   },
   {
     "id": "sev-tomar",
@@ -839,7 +936,12 @@
     "writable": true,
     "translation": "Marta et Felipe prennent l’avenue du Príncipe.",
     "explanation": "tomar una calle = prendre une rue ; ellos → toman.",
-    "source": "eval-2"
+    "source": "eval-2",
+    "escribir": {
+      "accept": [
+        "cogen"
+      ]
+    }
   },
   {
     "id": "sev-pasar-lado",
@@ -884,7 +986,17 @@
     "translation": "",
     "explanation": "girar = tourner ; a la derecha = à droite.",
     "source": "progression",
-    "answerLang": "fr"
+    "answerLang": "fr",
+    "escribir": {
+      "label": "Écris-le en espagnol",
+      "prompt": "Tourne à droite. (tú)",
+      "promptLang": "fr",
+      "answer": "Gira a la derecha.",
+      "accept": [
+        "Tuerce a la derecha",
+        "Gira hacia la derecha"
+      ]
+    }
   },
   {
     "id": "sev-cruzar-fr",
@@ -907,7 +1019,13 @@
     "translation": "",
     "explanation": "cruzar = traverser.",
     "source": "eval-2",
-    "answerLang": "fr"
+    "answerLang": "fr",
+    "escribir": {
+      "label": "Écris-le en espagnol",
+      "prompt": "Traverse la rue. (tú)",
+      "promptLang": "fr",
+      "answer": "Cruza la calle."
+    }
   },
   {
     "id": "sev-sigue",
@@ -929,7 +1047,14 @@
     "writable": false,
     "translation": "",
     "explanation": "Impératif de « seguir » (tú) : sigue. Todo recto = tout droit.",
-    "source": "progression"
+    "source": "progression",
+    "escribir": {
+      "label": "Écris-le en espagnol",
+      "accept": [
+        "Continúa todo recto",
+        "Sigue recto"
+      ]
+    }
   },
   {
     "id": "sev-vf-izquierda",
@@ -1145,7 +1270,13 @@
     "translation": "",
     "explanation": "detrás de = derrière ; delante de = devant.",
     "source": "progression",
-    "answerLang": "fr"
+    "answerLang": "fr",
+    "escribir": {
+      "label": "Écris-le en espagnol",
+      "prompt": "derrière la fontaine",
+      "promptLang": "fr",
+      "answer": "detrás de la fuente"
+    }
   },
   {
     "id": "sev-cerca",
@@ -1168,7 +1299,13 @@
     "translation": "",
     "explanation": "cerca de = près de ; lejos de = loin de.",
     "source": "progression",
-    "answerLang": "fr"
+    "answerLang": "fr",
+    "escribir": {
+      "label": "Écris-le en espagnol",
+      "prompt": "près du collège",
+      "promptLang": "fr",
+      "answer": "cerca del colegio"
+    }
   },
   {
     "id": "sev-enfrente-del",
@@ -1253,7 +1390,12 @@
     "writable": true,
     "translation": "Pour aller à la gare, je dois traverser le pont.",
     "explanation": "Obligation personnelle : tener que + infinitif (yo → tengo que).",
-    "source": "progression"
+    "source": "progression",
+    "escribir": {
+      "accept": [
+        "debo"
+      ]
+    }
   },
   {
     "id": "sev-tenemos-que",
@@ -1275,7 +1417,12 @@
     "writable": true,
     "translation": "Nous devons prendre le train à huit heures.",
     "explanation": "tener que : tengo, tienes, tiene, tenemos, tenéis, tienen + que.",
-    "source": "progression"
+    "source": "progression",
+    "escribir": {
+      "accept": [
+        "debemos"
+      ]
+    }
   },
   {
     "id": "sev-hay-que-2",
@@ -1448,7 +1595,12 @@
     "writable": true,
     "translation": "Ma ville a un fleuve, alors que ma ville idéale a une plage.",
     "explanation": "mientras que = alors que : on compare deux choses différentes.",
-    "source": "criterios-oral"
+    "source": "criterios-oral",
+    "escribir": {
+      "accept": [
+        "mientras"
+      ]
+    }
   },
   {
     "id": "sev-ord-comparar",
@@ -1647,7 +1799,14 @@
     "writable": false,
     "translation": "Sur quelle place de Madrid se trouve l’Ours et l’Arbousier ?",
     "explanation": "En el centro de Madrid, en la Puerta del Sol, hay una estatua muy famosa.",
-    "source": "monumentos"
+    "source": "monumentos",
+    "escribir": {
+      "accept": [
+        "La Puerta del Sol",
+        "Puerta del Sol",
+        "Está en la Puerta del Sol"
+      ]
+    }
   },
   {
     "id": "sev-oso-come",
@@ -1689,7 +1848,15 @@
     "writable": false,
     "translation": "Où se trouve la tour d’Hercule ?",
     "explanation": "En A Coruña, en Galicia, está la Torre de Hércules.",
-    "source": "monumentos"
+    "source": "monumentos",
+    "escribir": {
+      "accept": [
+        "A Coruña",
+        "En La Coruña",
+        "La Coruña",
+        "Está en A Coruña"
+      ]
+    }
   },
   {
     "id": "sev-guggenheim-que",
@@ -1752,7 +1919,12 @@
     "writable": false,
     "translation": "Qui a conçu la Cité des arts et des sciences ?",
     "explanation": "El arquitecto valenciano Santiago Calatrava lo diseñó.",
-    "source": "monumentos"
+    "source": "monumentos",
+    "escribir": {
+      "accept": [
+        "Calatrava"
+      ]
+    }
   },
   {
     "id": "sev-gaudi",
@@ -1773,7 +1945,12 @@
     "writable": false,
     "translation": "Qui a conçu le parc Güell ?",
     "explanation": "El famoso arquitecto Antoni Gaudí lo diseñó entre 1900 y 1914.",
-    "source": "monumentos"
+    "source": "monumentos",
+    "escribir": {
+      "accept": [
+        "Gaudí"
+      ]
+    }
   },
   {
     "id": "sev-trencadis",
@@ -1794,7 +1971,13 @@
     "writable": false,
     "translation": "Comment s’appellent les mosaïques colorées du parc Güell ?",
     "explanation": "Todo está decorado con mosaicos de colores llamados «trencadís».",
-    "source": "monumentos"
+    "source": "monumentos",
+    "escribir": {
+      "accept": [
+        "el trencadís",
+        "los trencadís"
+      ]
+    }
   },
   {
     "id": "sev-dragon",
@@ -1815,7 +1998,12 @@
     "writable": false,
     "translation": "Quel est le monument le plus célèbre du parc Güell ?",
     "explanation": "El monumento más famoso es el dragón (o salamandra).",
-    "source": "monumentos"
+    "source": "monumentos",
+    "escribir": {
+      "accept": [
+        "dragón"
+      ]
+    }
   },
   {
     "id": "sev-alhambra-reyes",
@@ -1952,5 +2140,265 @@
     "translation": "",
     "explanation": "Futur proche : voy a + infinitif.",
     "source": "monumentos"
+  },
+  {
+    "id": "sev-eco-gira",
+    "type": "ecoute",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 1,
+    "label": "Compréhension orale",
+    "prompt": "Écoute et choisis ce que tu entends.",
+    "promptLang": "fr",
+    "answer": "Gira a la izquierda",
+    "accept": [],
+    "distractors": [
+      "Gira a la derecha",
+      "Cruza a la izquierda",
+      "Mira a la izquierda"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "Tu as entendu « Gira a la izquierda » (tourne à gauche).",
+    "source": "eval-2",
+    "escribir": {
+      "prompt": "Écoute et écris ce que tu entends."
+    }
+  },
+  {
+    "id": "sev-eco-sigue",
+    "type": "ecoute",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 1,
+    "label": "Compréhension orale",
+    "prompt": "Écoute et choisis ce que tu entends.",
+    "promptLang": "fr",
+    "answer": "Sigue todo recto",
+    "accept": [],
+    "distractors": [
+      "Sigue a la derecha",
+      "Siempre todo recto",
+      "Sigue hasta el río"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "Tu as entendu « Sigue todo recto » (continue tout droit).",
+    "source": "eval-2",
+    "escribir": {
+      "prompt": "Écoute et écris ce que tu entends."
+    }
+  },
+  {
+    "id": "sev-eco-cruza",
+    "type": "ecoute",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 1,
+    "label": "Compréhension orale",
+    "prompt": "Écoute et choisis ce que tu entends.",
+    "promptLang": "fr",
+    "answer": "Cruza el puente",
+    "accept": [],
+    "distractors": [
+      "Cruza la fuente",
+      "Cruzan el puente",
+      "Cruza el parque"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "Tu as entendu « Cruza el puente » (traverse le pont).",
+    "source": "eval-2",
+    "escribir": {
+      "prompt": "Écoute et écris ce que tu entends."
+    }
+  },
+  {
+    "id": "sev-eco-toma",
+    "type": "ecoute",
+    "theme": "vocabulario",
+    "notions": [
+      "itinerario"
+    ],
+    "level": 1,
+    "label": "Compréhension orale",
+    "prompt": "Écoute et choisis ce que tu entends.",
+    "promptLang": "fr",
+    "answer": "Toma la calle del Sol",
+    "accept": [],
+    "distractors": [
+      "Toman la calle del Sol",
+      "Toma la avenida del Sol",
+      "Toma el sol en la calle"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "Tu as entendu « Toma la calle del Sol » (prends la rue du Soleil).",
+    "source": "eval-2",
+    "escribir": {
+      "prompt": "Écoute et écris ce que tu entends."
+    }
+  },
+  {
+    "id": "sev-eco-detras",
+    "type": "ecoute",
+    "theme": "vocabulario",
+    "notions": [
+      "preposiciones-lugar"
+    ],
+    "level": 1,
+    "label": "Compréhension orale",
+    "prompt": "Écoute et choisis ce que tu entends.",
+    "promptLang": "fr",
+    "answer": "Está detrás del parque",
+    "accept": [],
+    "distractors": [
+      "Está delante del parque",
+      "Está al lado del parque",
+      "Está detrás del puente"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "Tu as entendu « Está detrás del parque » (c’est derrière le parc).",
+    "source": "eval-2",
+    "escribir": {
+      "prompt": "Écoute et écris ce que tu entends."
+    }
+  },
+  {
+    "id": "sev-eco-cerca",
+    "type": "ecoute",
+    "theme": "vocabulario",
+    "notions": [
+      "preposiciones-lugar"
+    ],
+    "level": 1,
+    "label": "Compréhension orale",
+    "prompt": "Écoute et choisis ce que tu entends.",
+    "promptLang": "fr",
+    "answer": "Está cerca de la estación",
+    "accept": [],
+    "distractors": [
+      "Está enfrente de la estación",
+      "Está lejos de la estación",
+      "Está cerca de la panadería"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "Tu as entendu « Está cerca de la estación » (c’est près de la gare).",
+    "source": "eval-2",
+    "escribir": {
+      "prompt": "Écoute et écris ce que tu entends."
+    }
+  },
+  {
+    "id": "sev-eco-peluqueria",
+    "type": "ecoute",
+    "theme": "vocabulario",
+    "notions": [
+      "ciudad-vocabulario"
+    ],
+    "level": 1,
+    "label": "Compréhension orale",
+    "prompt": "Écoute et choisis ce que tu entends.",
+    "promptLang": "fr",
+    "answer": "la peluquería",
+    "accept": [],
+    "distractors": [
+      "la panadería",
+      "la pescadería",
+      "la película"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "Tu as entendu « la peluquería » (le salon de coiffure).",
+    "source": "eval-2",
+    "escribir": {
+      "prompt": "Écoute et écris ce que tu entends."
+    }
+  },
+  {
+    "id": "sev-eco-hay-que",
+    "type": "ecoute",
+    "theme": "gramatica",
+    "notions": [
+      "obligacion"
+    ],
+    "level": 2,
+    "label": "Compréhension orale",
+    "prompt": "Écoute et choisis ce que tu entends.",
+    "promptLang": "fr",
+    "answer": "Hay que tomar el tren",
+    "accept": [],
+    "distractors": [
+      "Tengo que tomar el tren",
+      "Hay que comprar el tren",
+      "Tienes que tomar el tren"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "Tu as entendu « Hay que tomar el tren » (il faut prendre le train).",
+    "source": "eval-2",
+    "escribir": {
+      "prompt": "Écoute et écris ce que tu entends."
+    }
+  },
+  {
+    "id": "sev-eco-grande",
+    "type": "ecoute",
+    "theme": "gramatica",
+    "notions": [
+      "comparacion"
+    ],
+    "level": 2,
+    "label": "Compréhension orale",
+    "prompt": "Écoute et choisis ce que tu entends.",
+    "promptLang": "fr",
+    "answer": "Sevilla es más grande",
+    "accept": [],
+    "distractors": [
+      "Sevilla es muy grande",
+      "Sevilla no es grande",
+      "Sevilla es más bonita"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "Tu as entendu « Sevilla es más grande » (Séville est plus grande).",
+    "source": "eval-2",
+    "escribir": {
+      "prompt": "Écoute et écris ce que tu entends."
+    }
+  },
+  {
+    "id": "sev-eco-voy",
+    "type": "ecoute",
+    "theme": "gramatica",
+    "notions": [
+      "futuro-proximo"
+    ],
+    "level": 2,
+    "label": "Compréhension orale",
+    "prompt": "Écoute et choisis ce que tu entends.",
+    "promptLang": "fr",
+    "answer": "Voy a visitar la Alhambra",
+    "accept": [],
+    "distractors": [
+      "Vas a visitar la Alhambra",
+      "Voy a dibujar la Alhambra",
+      "Vamos a visitar la Alhambra"
+    ],
+    "writable": false,
+    "translation": "",
+    "explanation": "Tu as entendu « Voy a visitar la Alhambra » (je vais visiter l’Alhambra).",
+    "source": "eval-2",
+    "escribir": {
+      "prompt": "Écoute et écris ce que tu entends."
+    }
   }
 ]

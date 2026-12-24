@@ -179,7 +179,7 @@ export function QuizView({ q, asked, fb, onAnswer, scenes, children, hidden = []
       <div class="tipo">
         <span class="lbl">
           {q.label ?? ''}
-          {asked.mode === 'write' ? " · à l'écrit" : ''}
+          {asked.mode === 'write' && q.type !== 'ecrit' ? " · à l'écrit" : ''}
         </span>
       </div>
       <Prompt q={q} revealed={!!fb} />

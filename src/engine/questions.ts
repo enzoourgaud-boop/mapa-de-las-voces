@@ -20,7 +20,14 @@ export function isChoice(q: Question): q is ChoiceQuestion {
 
 /** La question peut-elle être posée à l'écrit ? */
 export function isWritable(q: Question): boolean {
-  return q.type === 'ecrit' || ((q.type === 'qcm' || q.type === 'ecoute') && q.writable);
+  return q.type === 'ecrit' || ((q.type === 'qcm' || q.type === 'ecoute') && (q.writable || !!q.escribir));
+}
+
+/** La question telle qu'on la pose à l'écrit (champ `escribir` du contenu). */
+export function enEscrito(q: Question): Question {
+  if ((q.type !== 'qcm' && q.type !== 'ecoute') || !q.escribir) return q;
+  const escrita = { ...q, answerLang: 'es' as const, accept: q.escribir.answer ? [] : q.accept, ...q.escribir };
+  return escrita.type === 'ecoute' ? { ...escrita, say: escrita.say ?? q.answer } : escrita;
 }
 
 /** Modes qui demandent un effort de production (dégâts renforcés). */

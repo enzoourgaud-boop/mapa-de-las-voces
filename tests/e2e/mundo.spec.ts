@@ -388,3 +388,68 @@ test('question d’écoute : la phrase enregistrée se lit, même hors ligne, sa
   await expect(page.locator('.flash-texto')).toHaveCount(0);
   await context.setOffline(false);
 });
+
+test('le coup de grâce se donne à l’écrit, avec une question déjà réussie en QCM', async ({ page }) => {
+  await start(page, 'Pluma');
+  await position(page);
+  await page.evaluate(() => {
+    const k = Object.keys(localStorage).find(x => x.startsWith('mapa:save:') && x.endsWith(':sevilla'))!;
+    localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), done: ['sev-girar', 'sev-izquierda'] }));
+  });
+  await page.reload();
+  const vamos = page.getByRole('button', { name: '¡Vamos!' });
+  await vamos.or(page.locator('.lienzo[data-pos]')).first().waitFor();
+  if (await vamos.isVisible()) await vamos.click();
+  await walkTo(page, 'florista');
+  await page.keyboard.press('Space');
+  await advance(page);
+  const qa = page.locator('.qa[data-qid]');
+  for (let k = 0; k < 2; k++) {
+    await expect(page.locator('.escrita-chip')).toHaveCount(0);
+    await answer(page);
+    await page.getByRole('button', { name: 'Continuer' }).click();
+  }
+  // 3e coup : l'énoncé propre à l'écrit, et une réponse sans accent ni majuscule passe
+  await expect(qa).toHaveAttribute('data-qid', 'sev-girar');
+  await expect(qa).toHaveAttribute('data-mode', 'write');
+  await expect(qa.locator('.enun')).toContainText('Tourne à droite');
+  await page.getByRole('button', { name: /Aide de Totopo/ }).click();
+  await expect(page.locator('.pista')).toContainText('commence par « G »');
+  await qa.locator('input').fill('gira a la derecha');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.fb.ok')).toBeVisible();
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await advance(page);
+  await expect(page.locator('.voces')).toContainText('1/5');
+  // gardé dans la sauvegarde
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find(x => x.startsWith('mapa:save:') && x.endsWith(':sevilla'))!)!).escritas)).toEqual(['sev-girar']);
+});
+
+test('un habitant qui a retrouvé sa voix fait réviser à l’écrit : une écoute devient une dictée', async ({ page }) => {
+  await start(page, 'Dictado');
+  await position(page);
+  await page.evaluate(() => {
+    const k = Object.keys(localStorage).find(x => x.startsWith('mapa:save:') && x.endsWith(':sevilla'))!;
+    localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), voces: ['abuelo'], done: ['sev-eco-hay-que'] }));
+  });
+  await page.reload();
+  const vamos = page.getByRole('button', { name: '¡Vamos!' });
+  await vamos.or(page.locator('.lienzo[data-pos]')).first().waitFor();
+  if (await vamos.isVisible()) await vamos.click();
+  await walkTo(page, 'abuelo');
+  await page.keyboard.press('Space');
+  expect((await advance(page)).join(' ')).toContain('por escrito');
+  const qa = page.locator('.qa[data-qid="sev-eco-hay-que"]');
+  await expect(qa).toHaveAttribute('data-mode', 'write');
+  await expect(qa.locator('.enun')).toContainText('écris ce que tu entends');
+  // sur téléphone, « Valider » se voit sans défiler
+  await page.setViewportSize({ width: 390, height: 664 });
+  await expect(page.getByRole('button', { name: 'Valider' })).toBeInViewport({ ratio: 1 });
+  await expect(qa).not.toContainText('Hay que tomar');
+  await answer(page);
+  await expect(page.locator('.fb.ok')).toBeVisible();
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  // tout est écrit : il ne redemande plus
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialogo-mundo .replica')).toContainText('Hay que practicar mucho');
+});

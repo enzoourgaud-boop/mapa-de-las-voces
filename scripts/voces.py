@@ -27,6 +27,11 @@ def nombre(texto):
     return re.sub(r'[^a-z0-9]+', '-', re.sub(r'[\u0300-\u036f]', '', t)).strip('-')
 
 
+def oido_exacto(texto):
+    """Avec les accents : « cruzá » n'est pas « cruza »."""
+    return re.sub(r'\W', '', texto.lower())
+
+
 def letras(x, sr):
     """Coupe un mot épelé à chaque silence."""
     fuerte = np.flatnonzero(np.abs(x) > 0.02)
@@ -67,14 +72,14 @@ def main(voz, oido):
             if not texto or mp3.exists():
                 continue
             deletreo = 'abecedario' in q['notions']
-            meta = nombre(q['answer'] if deletreo else texto).replace('-', '')
+            meta = oido_exacto(q['answer'] if deletreo else texto)
             mejor = (-1, '', None, 0)
             for k in range(TOMAS):
                 t = toma(texto, deletreo, k)
                 if not t:
                     continue
                 oido_ = oir(*t)
-                nota = SequenceMatcher(None, meta, nombre(oido_).replace('-', '')).ratio()
+                nota = SequenceMatcher(None, meta, oido_exacto(oido_)).ratio()
                 mejor = max(mejor, (nota, oido_, *t), key=lambda m: m[0])
                 if nota == 1:
                     break

@@ -80,7 +80,7 @@ export function fillBlanks(prompt: string, answer: string): string {
 export function autoHint(answer: string): string {
   const core = answer.replace(ARTICLES, '');
   const letters = core.replace(/[^\p{L}]/gu, '').length;
-  return `La réponse commence par « ${core.charAt(0).toUpperCase()} » et compte ${letters} lettres.`;
+  return `La réponse commence par « ${(core.match(/\p{L}/u)?.[0] ?? '').toUpperCase()} » et compte ${letters} lettres.`;
 }
 
 /** Masque une lettre sur deux (pouvoir Tijeras à l'écrit). */

@@ -50,6 +50,24 @@ const choiceFields = {
   distractors: z.array(z.string().min(1)).min(3, 'il faut au moins 3 distracteurs'),
 };
 
+/**
+ * Une question réussie en QCM revient à l'écrit : `writable` la repose telle quelle, `escribir` change ce qui est donné ici
+ * (consigne, énoncé, réponse toujours en espagnol, autres réponses acceptées).
+ */
+const writeFields = {
+  writable: z.boolean().default(false),
+  escribir: z
+    .object({
+      label: z.string().optional(),
+      prompt: z.string().min(1).optional(),
+      promptLang: z.enum(['es', 'fr']).optional(),
+      answer: z.string().min(1).optional(),
+      accept: z.array(z.string().min(1)).optional(),
+    })
+    .strict()
+    .optional(),
+};
+
 /** Placement d'un objet sur une scène. row / col absents = position libre sur cet axe. */
 export const PlacementSchema = z
   .object({ object: z.string(), row: z.string().optional(), col: z.string().optional() })
@@ -63,8 +81,7 @@ export const QcmQuestionSchema = z
     ...commonFields,
     ...choiceFields,
     type: z.literal('qcm'),
-    /** La question peut aussi être posée à l'écrit (champ de saisie). */
-    writable: z.boolean().default(false),
+    ...writeFields,
     /** Image de scène affichée avec la question (décrire une image). */
     scene: SceneRefSchema.optional(),
   })
@@ -80,7 +97,7 @@ export const EcouteQuestionSchema = z
     type: z.literal('ecoute'),
     /** Texte lu à voix haute (par défaut : la réponse, pour une dictée ou une reconnaissance). */
     say: z.string().optional(),
-    writable: z.boolean().default(false),
+    ...writeFields,
   })
   .strict();
 

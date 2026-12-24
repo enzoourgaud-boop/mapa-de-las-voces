@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { Bank } from '../src/engine/bank';
 import { LIMITS, orders } from '../src/engine/codigo';
-import { canonicalValue, judgeQuestion, wrongValue } from '../src/engine/questions';
+import { canonicalValue, enEscrito, isWritable, judgeQuestion, wrongValue } from '../src/engine/questions';
 import { objetoIds } from '../src/engine/quartier';
 import { readQuartier } from '../scripts/valider';
 import { Rng } from '../src/engine/rng';
-import { sevilla } from './helpers';
+import { familia, presentarse, sevilla } from './helpers';
 
 describe('quartier Sevilla', () => {
   const data = sevilla();
@@ -41,21 +41,67 @@ describe('banque de questions', () => {
       const a = b.pick(notions);
       expect(seen.has(a.id), a.id).toBe(false);
       seen.add(a.id);
-      expect(b.answer(a, canonicalValue(b.get(a.id)!))).toBe('ok');
+      expect(b.answer(a, canonicalValue(b.question(a)!))).toBe('ok');
     }
   });
   it('une question ratée revient plus tard, puis disparaît une fois réussie', () => {
     const b = new Bank(data.quartier, data.questions, new Rng('B'));
     const a = b.pick(['monumentos-espana']);
-    expect(b.answer(a, wrongValue(b.get(a.id)!, a.options))).toBe('ko');
+    expect(b.answer(a, wrongValue(b.question(a)!, a.options))).toBe('ko');
     expect(b.missed).toContain(a.id);
     let back = null;
     for (let i = 0; i < 60 && !back; i++) {
       const x = b.pick(['monumentos-espana']);
       if (x.id === a.id) back = x;
-      b.answer(x, canonicalValue(b.get(x.id)!));
+      b.answer(x, canonicalValue(b.question(x)!));
     }
     expect(back?.again).toBe(true);
     expect(b.missed).not.toContain(a.id);
+  });
+});
+
+describe('du QCM à l’écrit', () => {
+  const data = sevilla();
+  const notions = ['ciudad-vocabulario'];
+  const bank = (saved = {}) => new Bank(data.quartier, data.questions, new Rng('C'), saved);
+  it('réussie en QCM, une question revient une seule fois à l’écrit', () => {
+    const b = bank({ done: ['sev-piscina', 'sev-calle'] });
+    const a = b.pickEscrita(notions)!;
+    expect([a.id, a.mode, a.escrita]).toEqual(['sev-piscina', 'write', true]);
+    expect(b.answer(a, 'la piscina')).toBe('ok');
+    const c = b.pickEscrita(notions)!;
+    expect(c.id).toBe('sev-calle');
+    b.answer(c, 'calle');
+    expect(b.pickEscrita(notions)).toBeNull();
+    expect([...b.escritas]).toEqual(['sev-piscina', 'sev-calle']);
+  });
+  it('ratée à l’écrit, elle repasse par le QCM, puis revient à l’écrit', () => {
+    const b = bank({ done: ['sev-piscina'] });
+    expect(b.answer(b.pickEscrita(notions)!, 'la playa')).toBe('ko');
+    expect(b.pickEscrita(notions)).toBeNull();
+    const again = b.pickMissed(notions)!;
+    expect([again.mode, again.again]).toEqual(['qcm', true]);
+    b.answer(again, 'la piscina');
+    expect(b.pickId('sev-piscina')!.mode).toBe('write');
+  });
+  it('jamais deux fois de suite la même question', () => {
+    const b = bank();
+    const a = b.pickId('sev-piscina')!;
+    b.answer(a, 'la piscina');
+    b.pickEscrita(notions);
+    expect(b.pickEscrita(notions)).toBeNull();
+  });
+  it('chaque question écrite accepte ses réponses et refuse les mauvaises du QCM', () => {
+    for (const d of [sevilla(), familia(), presentarse()]) {
+      const b = new Bank(d.quartier, d.questions, new Rng('D'), { done: d.questions.map(q => q.id) });
+      for (const q of d.questions.filter(x => (x.type === 'qcm' || x.type === 'ecoute') && isWritable(x))) {
+        const e = enEscrito(q);
+        if (e.type !== 'qcm' && e.type !== 'ecoute') continue;
+        for (const v of [e.answer, ...e.accept]) expect(b.answer(b.pickId(q.id)!, v), `${q.id} : ${v}`).toBe('ok');
+        for (const v of e.distractors) {
+          expect(b.answer({ id: q.id, mode: 'write', options: [], escrita: true }, v), `${q.id} : ${v}`).toBe('ko');
+        }
+      }
+    }
   });
 });

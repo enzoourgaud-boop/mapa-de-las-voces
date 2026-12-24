@@ -7,7 +7,7 @@ import { Grid, type Dir, STEP } from '../../src/world/grid';
 // tous les quartiers : content/<niveau>/<séquence>/
 const DIRS = globSync(join(import.meta.dirname, '..', '..', 'content', '*', '*', 'quartier.json')).map(f => join(f, '..'));
 const mapOf = (id: string) => JSON.parse(readFileSync(globSync(join(import.meta.dirname, '..', '..', 'content', '*', '*', 'mapas', `${id}.tmj`))[0], 'utf8'));
-export const bank: Record<string, { answer?: string; tokens?: string[]; type: string }> = Object.fromEntries(
+export const bank: Record<string, { answer?: string; tokens?: string[]; type: string; escribir?: { answer?: string } }> = Object.fromEntries(
   DIRS.flatMap(d => JSON.parse(readFileSync(join(d, 'questions.json'), 'utf8')) as { id: string; answer?: string; type: string }[]).map(q => [q.id, q]),
 );
 const KEY: Record<Dir, string> = { abajo: 'ArrowDown', arriba: 'ArrowUp', izquierda: 'ArrowLeft', derecha: 'ArrowRight' };
@@ -102,7 +102,7 @@ export async function answer(page: Page, wrong = false) {
     }
     return qa.locator('.tablero .btn').first().click();
   } else if (mode === 'write') {
-    await qa.locator('.escr input').fill(wrong ? 'zzz' : q.answer!);
+    await qa.locator('.escr input').fill(wrong ? 'zzz' : (!!(await page.locator('.escrita-chip').count()) && q.escribir?.answer) || q.answer!);
     return qa.locator('.escr button[type=submit]').click();
   }
   throw new Error(`mode non géré : ${mode}`);

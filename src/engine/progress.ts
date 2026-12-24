@@ -20,6 +20,8 @@ export interface Save {
   /** Questions réussies, et ratées pas encore réussies (almas pendientes). */
   done: string[];
   missed: string[];
+  /** Questions réussies en QCM, puis à l'écrit. */
+  escritas: string[];
 }
 
 export const HUESOS_INICIO = 3;
@@ -27,7 +29,7 @@ export const HUESOS_INICIO = 3;
 export const HUESOS_VOZ = 1;
 
 export function freshSave(): Save {
-  return { v: 1, mapa: null, pos: null, abiertos: [], voces: [], misiones: {}, cogidos: [], huesos: HUESOS_INICIO, done: [], missed: [] };
+  return { v: 1, mapa: null, pos: null, abiertos: [], voces: [], misiones: {}, cogidos: [], huesos: HUESOS_INICIO, done: [], missed: [], escritas: [] };
 }
 
 /** Relit une sauvegarde, en complétant ce qui manque (ancienne version, données abîmées). */

@@ -49,6 +49,7 @@
 @media (max-width: 640px) {
   .lienzo { --hmax: 52vh; }
   .panel { max-height: 62vh; padding: 12px; }
+  .panel:has(.escr):not(.combate) { max-height: 88vh; } /* le champ, « Valider » et les accents tiennent sans défiler */
 }
 
 /* --- étape 1 : profils, journal, conversations à choix, Totopo --- */
