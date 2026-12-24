@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { decodeCodigo, encodeCodigo, LIMITS, orders } from '../src/engine/codigo';
-import { freshSave, Progress } from '../src/engine/progress';
+import { fotoMal, freshSave, Progress } from '../src/engine/progress';
 import { objetoIds } from '../src/engine/quartier';
 import { familia } from './helpers';
 
@@ -41,6 +41,23 @@ describe('5e La familia : reconnaître les membres de la famille', () => {
     expect(p.objeto('retrato-bigote').ok).toBe(true);
     p.volver('rosa');
     expect(p.s.misiones.ofrenda).toBe(4);
+  });
+
+  it('la photo de famille : elle s’ouvre après le repas, dit qui est mal placé, et ne referme pas le chemin', () => {
+    const p = new Progress(q, freshSave());
+    p.s.misiones = { madre: 3, padre: 2, hermanos: 4, abuelos: 4, ofrenda: 4, comida: 1 };
+    expect(p.pendiente('elena')).toBeNull();
+    expect(p.completo()).toBe(false);
+    expect(p.volver('lucia')!.avance.quien).toBe('elena');
+    expect(p.completo()).toBe(true); // mission en plus : une partie déjà finie le reste
+    const { m, paso } = p.pendiente('elena')!;
+    if (paso.tipo !== 'foto') throw new Error('foto');
+    const bien = paso.sitios.map(s => s.npc);
+    expect(fotoMal(paso, bien)).toEqual([]);
+    expect(fotoMal(paso, ['mercedes', ...bien.slice(1)])).toEqual([bien[0]]);
+    expect(fotoMal(paso, bien.map(() => null))).toEqual(bien);
+    expect(p.resuelto(m).fin).toBe(true);
+    expect(p.pendiente('elena')).toBeNull();
   });
 
   it('tient dans le code de sauvegarde', () => {

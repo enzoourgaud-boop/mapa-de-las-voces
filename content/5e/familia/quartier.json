@@ -618,6 +618,101 @@
       "premio": {
         "huesos": 2
       }
+    },
+    {
+      "id": "foto",
+      "titulo": "La foto de familia",
+      "tras": "comida",
+      "extra": true,
+      "pasos": [
+        {
+          "tipo": "foto",
+          "npc": "elena",
+          "texto": {
+            "es": "¡Hola! Hoy hacemos una foto de mi familia. Mi hijo Hugo y yo ya estamos. ¿Me ayudas con los otros?",
+            "fr": "Salut ! Aujourd’hui, nous faisons une photo de ma famille. Mon fils Hugo et moi, nous y sommes déjà. Tu m’aides avec les autres ?"
+          },
+          "sitios": [
+            {
+              "npc": "pilar",
+              "es": "la abuela de Hugo",
+              "fr": "la grand-mère de Hugo"
+            },
+            {
+              "npc": "miguel",
+              "es": "el padre de Hugo",
+              "fr": "le père de Hugo"
+            },
+            {
+              "npc": "ines",
+              "es": "la hermana de Hugo",
+              "fr": "la sœur de Hugo"
+            },
+            {
+              "npc": "marta",
+              "es": "la tía de Hugo",
+              "fr": "la tante de Hugo"
+            },
+            {
+              "npc": "luis",
+              "es": "el tío de Hugo",
+              "fr": "l’oncle de Hugo"
+            },
+            {
+              "npc": "nuria",
+              "es": "la prima de Hugo",
+              "fr": "la cousine de Hugo"
+            }
+          ],
+          "pistas": [
+            {
+              "npc": "luis",
+              "es": "Mi hermano tiene el pelo negro, pero no lleva barba.",
+              "fr": "Mon frère a les cheveux noirs, mais il ne porte pas la barbe."
+            },
+            {
+              "npc": "ines",
+              "es": "Mi hija tiene el pelo rubio, pero no lleva trenzas.",
+              "fr": "Ma fille a les cheveux blonds, mais elle ne porte pas de tresses."
+            },
+            {
+              "npc": "pilar",
+              "es": "Mi madre tiene el pelo blanco y no lleva gafas.",
+              "fr": "Ma mère a les cheveux blancs et elle ne porte pas de lunettes."
+            },
+            {
+              "npc": "nuria",
+              "es": "La hija de mi hermano es pelirroja y lleva trenzas.",
+              "fr": "La fille de mon frère est rousse et elle porte des tresses."
+            },
+            {
+              "npc": "miguel",
+              "es": "El padre de mis hijos lleva barba.",
+              "fr": "Le père de mes enfants porte la barbe."
+            },
+            {
+              "npc": "marta",
+              "es": "Mi hermana tiene el pelo corto y castaño, y lleva gafas.",
+              "fr": "Ma sœur a les cheveux courts et châtains, et elle porte des lunettes."
+            }
+          ],
+          "otros": [
+            "mercedes",
+            "diego"
+          ],
+          "ya": [
+            "elena",
+            "hugo"
+          ],
+          "hecha": {
+            "es": "¡Qué foto tan bonita! Toda mi familia está junta. ¡Muchas gracias!",
+            "fr": "Quelle belle photo ! Toute ma famille est réunie. Merci beaucoup !"
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 3
+      }
     }
   ]
 }

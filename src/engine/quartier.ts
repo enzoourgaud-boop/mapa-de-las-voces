@@ -23,6 +23,7 @@ export type Linea = z.infer<typeof Linea>;
  * hablar : rendre sa voix à un habitant · buscar : trouver un objet d'après un indice (avec des leurres) ·
  * volver : rapporter l'objet · ir : suivre un itinéraire jusqu'à un lieu · responder : répondre à une question précise
  * (donner un itinéraire, dire ce qu'on va faire) · prueba : l'épreuve du Silencio, plusieurs questions d'affilée ·
+ * foto : placer plusieurs personnes sur une photo, chacune décrite par une phrase (avec des personnes en trop) ·
  * encontrar : reconnaître un habitant d'après sa description (avec des sosies) ; avant, il ne fait que marmonner.
  */
 const Paso = z.discriminatedUnion('tipo', [
@@ -38,6 +39,16 @@ const Paso = z.discriminatedUnion('tipo', [
     /** voz : si ce n'est pas le Silencio qui parle. */
     victoria: Texto.extend({ voz: Voz.optional() }).strict(),
   }).strict(),
+  z.object({
+    tipo: z.literal('foto'), npc: z.string(), texto: Texto,
+    /** Les places (es, fr : l'étiquette) et qui doit y être. */
+    sitios: z.array(Texto.extend({ npc: z.string() }).strict()).min(2).max(8),
+    /** Dites par l'habitant : une phrase par personne à placer, dans un autre ordre que les places. */
+    pistas: z.array(Texto.extend({ npc: z.string() }).strict()),
+    /** Personnes en trop, et personnes déjà sur la photo. */
+    otros: z.array(z.string()), ya: z.array(z.string()),
+    hecha: Texto,
+  }).strict(),
 ]);
 export type Paso = z.infer<typeof Paso>;
 const Mision = z
@@ -47,6 +58,8 @@ const Mision = z
     /** La mission ne commence qu'une fois celle-ci terminée. */
     tras: z.string().optional(),
     pasos: z.array(Paso).min(1),
+    /** Mission en plus : le chemin vers la séquence suivante s'ouvre sans elle. */
+    extra: z.boolean().optional(),
     premio: z.object({ huesos: z.number().int().min(0), abre: z.array(z.string()).optional() }).strict(),
   })
   .strict();
@@ -190,6 +203,12 @@ export function coherence({ quartier, questions, maps }: Loaded): string[] {
       if (p.tipo === 'encontrar' && !m.pasos.some(x => x.tipo === 'hablar' && x.npc === p.npc)) out.push(`mission ${m.id} : après avoir trouvé « ${p.npc} », il faut lui rendre sa voix (étape hablar)`);
       if (p.tipo === 'hablar' && !quartier.npcs[p.npc]?.pregunta) out.push(`mission ${m.id} : « ${p.npc} » ne pose pas de question, sa voix ne peut pas revenir`);
       if (p.tipo === 'responder' && !qids.has(p.pregunta)) out.push(`mission ${m.id} : question « ${p.pregunta} » inconnue`);
+      if (p.tipo === 'foto') {
+        const gente = [...p.sitios.map(s => s.npc), ...p.otros, ...p.ya];
+        for (const n of gente) if (!quartier.npcs[n]) out.push(`mission ${m.id} : habitant « ${n} » inconnu`);
+        if (new Set(gente).size !== gente.length) out.push(`mission ${m.id} : une personne est deux fois sur la photo`);
+        if (p.sitios.map(s => s.npc).sort().join() !== p.pistas.map(s => s.npc).sort().join()) out.push(`mission ${m.id} : il faut une phrase (pistas) par personne à placer (sitios)`);
+      }
       if (p.tipo === 'prueba') {
         if (p.aciertos > p.preguntas) out.push(`mission ${m.id} : l'épreuve demande plus de bonnes réponses que de questions`);
         for (const n of p.notions) if (!notions.has(n)) out.push(`mission ${m.id} : notion inconnue « ${n} »`);

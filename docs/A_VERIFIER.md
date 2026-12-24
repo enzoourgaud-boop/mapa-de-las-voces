@@ -64,11 +64,12 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 - ☐ **Mission « La ofrenda de la familia »** (inventée) : les parents de Rosa ne sont pas dans le texte. Indices : « tiene el pelo blanco y lleva trenzas, pero no lleva gafas » ; « tiene el pelo negro y lleva bigote, pero no lleva barba ».
 - ☐ **Mots nouveaux** : *ofrenda*, *foto*, *bisabuela*, « recordamos », « ha mezclado » (compris grâce à la traduction de Totopo).
 - ☐ **« Hoy es domingo y es el Día de Muertos »** : le 1er novembre 2026 est bien un dimanche ; à changer si tu veux que la phrase reste vraie une autre année.
+- ☐ **Mission « La foto de familia »** (inventée) : les sosies du quartier deviennent la famille d'Elena et de Hugo (Pilar grand-mère, Miguel père, Marta tante, Luis oncle, Inés sœur, Nuria cousine). Les phrases sont dites par Elena (« mi hermana ») et les places nommées par rapport à Hugo (« la tía de Hugo »). Mots hors documents : *foto*, *junta*, « ¿Me ayudas con los otros? ».
 
 ## Les voix enregistrées (questions d'écoute)
 
 - ☐ **29 phrases à écouter** (`public/voces/`) : voix de synthèse d'homme, accent d'Espagne. Une reconnaissance vocale les a toutes bien réécrites, mais aucune oreille humaine ne les a validées, surtout les six mots épelés (jardín, helado, zorro, uva, España, guitarra).
-- ☐ **169 répliques d'habitants à écouter** (`public/voces/hombre/`, `mujer/`…) : mêmes voix de synthèse d'Espagne, rendues plus graves ou plus aiguës selon l'âge. Contrôlées par reconnaissance vocale, pas par une oreille humaine ; surtout les prénoms épelés (Hugo, Luis, Pablo), « Karol G » et le « Shhh… » du Silencio.
+- ☐ **177 répliques d'habitants à écouter** (`public/voces/hombre/`, `mujer/`…) : mêmes voix de synthèse d'Espagne, rendues plus graves ou plus aiguës selon l'âge. Contrôlées par reconnaissance vocale, pas par une oreille humaine ; surtout les prénoms épelés (Hugo, Luis, Pablo), « Karol G » et le « Shhh… » du Silencio.
 
 ## Les musiques
 

@@ -5,7 +5,7 @@ import { PERSONAJES } from '../world/graficos';
 
 const COL = { abajo: 0, arriba: 6 };
 
-function Sprite({ who, dir, cls }: { who: string; dir: keyof typeof COL; cls: string }) {
+export function Sprite({ who, dir, cls }: { who: string; dir: keyof typeof COL; cls: string }) {
   return <div class={`cb-sprite ${cls}`} style={{ backgroundImage: 'url(graficos/personajes.png)', '--c': String(COL[dir]), '--r': String(Math.max(0, PERSONAJES.indexOf(who))) }} />;
 }
 

@@ -9,7 +9,7 @@ let playing: string | null = null;
 /** Mesure où chaque morceau s'est arrêté : après un combat, il reprend là au lieu de recommencer. */
 const parada: Record<string, number> = {};
 
-export type Efecto = 'hablar' | 'bien' | 'mal' | 'voz' | 'hallazgo' | 'viaje' | 'victoria' | 'choque' | 'combate' | 'golpe' | 'golpazo' | 'cae' | 'ataque';
+export type Efecto = 'hablar' | 'bien' | 'mal' | 'voz' | 'hallazgo' | 'viaje' | 'victoria' | 'choque' | 'combate' | 'foto' | 'golpe' | 'golpazo' | 'cae' | 'ataque' | 'foto';
 
 export function efecto(e: Efecto) {
   const c = ac();
@@ -22,13 +22,14 @@ export function efecto(e: Efecto) {
   const k = 0.9 + Math.random() * 0.2; // jamais deux fois tout à fait le même coup
   switch (e) {
     case 'combate': return [0, 0.14, 0.28].forEach((d, i) => { rasgueo([45, 52, 57, 60, 64], t + d, 0.4 + i * 0.1); bombo(t + d, 0.8, 110); });
+    case 'foto': return caja(t, 0.5), caja(t + 0.09, 0.8), soplo(t + 0.12, 0.35, 3000, 7000, 0.25);
     case 'golpe': return soplo(t + 0.1, 0.45, 500, 2600, 0.7), lames(t, 0.07, 84, 88, 91), caja(t + 0.6, 0.6), bombo(t + 0.6, 1, 190 * k);
     case 'golpazo': return soplo(t + 0.1, 0.45, 400, 3200, 0.9), lames(t, 0.055, 79, 84, 88, 91, 96), caja(t + 0.6, 0.9), bombo(t + 0.6, 1.3, 230 * k), bombo(t + 0.7, 0.8, 140);
     // il se tait pour de bon, puis la voix remonte
     case 'cae': return soplo(t + 1.15, 0.5, 2400, 300, 0.8), rasgueo([48, 55, 60, 64, 67], t + 1.6, 0.6, 0.6), lames(t + 1.6, 0.09, 72, 76, 79, 84), flauta(91, t + 1.95, 0.7, 0.35);
     case 'ataque': return soplo(t + 0.05, 0.5, 5200, 3400, 0.8), bombo(t + 0.5, 1.2, 105), lames(t + 0.5, 0.13, 64, 58);
   }
-  const seq: Record<Exclude<Efecto, 'choque' | 'combate' | 'golpe' | 'golpazo' | 'cae' | 'ataque'>, [number, number, number][]> = {
+  const seq: Record<Exclude<Efecto, 'choque' | 'combate' | 'foto' | 'golpe' | 'golpazo' | 'cae' | 'ataque'>, [number, number, number][]> = {
     hablar: [[76, 0, 0.06]],
     bien: [[72, 0, 0.1], [76, 0.08, 0.1], [79, 0.16, 0.2]],
     mal: [[64, 0, 0.15], [60, 0.14, 0.3]],

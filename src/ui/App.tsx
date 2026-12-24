@@ -16,6 +16,7 @@ import type { Controls, WorldApi } from '../world/World';
 import { QuizView } from './Answer';
 import { Oir } from './Boards';
 import { Escena, type Lucha, palabra } from './Combate';
+import { Foto } from './Foto';
 import { Profesor } from './Profesor';
 import { efecto, musica, setSonido } from './sonido';
 
@@ -187,6 +188,7 @@ type Beat =
   | ({ t: 'line'; voz?: Voz | null } & Linea)
   | { t: 'totopo'; text: string }
   | { t: 'combate'; text: string }
+  | { t: 'foto'; mision: string }
   | { t: 'quiz'; notions: string[]; review?: boolean; id?: string };
 
 /** Ce que la conversation fait avancer : rendre une voix, résoudre une étape « responder », gagner une épreuve. */
@@ -347,7 +349,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
     else if (av.quien && av.quien !== npc) out.push({ t: 'totopo', text: `Va parler à ${nombre(av.quien)}.` });
     if (av.fin) out.push({ t: 'totopo', text: `Mission accomplie : ${av.mision.titulo} !${av.huesos ? ` +${av.huesos} 🦴` : ''}` });
     // tout est fini ici : le chemin vers la séquence suivante s'ouvre
-    const nuevos = av.fin && quartier.misiones.every(m => prog.terminada(m)) ? [...grid.salidas.entries()].filter(([id]) => adelante(id)) : [];
+    const nuevos = av.fin && !av.mision.extra && prog.completo() ? [...grid.salidas.entries()].filter(([id]) => adelante(id)) : [];
     for (const [, c] of nuevos) out.push({ t: 'totopo', text: `Ouaf ! Tout est fini ici. Un nouveau chemin s'ouvre : « ${grid.zonaAt(c.x, c.y) ?? 'au bord de la carte'} ». Suis la flèche jaune au bord de la carte !` });
     if (av.abre.length) out.push({ t: 'totopo', text: `Nouveau : le train t'emmène à ${av.abre.map(a => quartier.mapas.find(m => m.id === a)!.nombre).join(' et à ')}. Va à la gare !` });
     return out;
@@ -362,7 +364,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
     if (salida) {
       // en avant (la séquence suivante), seulement une fois toutes les missions d'ici terminées ; en arrière, ou vers un lieu déjà visité, toujours
       const visitado = !!store.get<{ pos?: unknown } | null>(`save:${perfil.id}:${salida}`, null)?.pos;
-      if (!adelante(salida) || visitado || quartier.misiones.every(m => prog.terminada(m))) return onIr(salida);
+      if (!adelante(salida) || visitado || prog.completo()) return onIr(salida);
       return open({ title: 'Totopo', npc: null, beats: [{ t: 'totopo', text: "Grrr… Le Silencio bloque encore la route. Termine d'abord toutes les missions d'ici (📜 Misiones), et le chemin s'ouvrira." }] });
     }
     const lugar = grid.lugarAt(x, y);
@@ -420,6 +422,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
     if (pend?.paso.tipo === 'responder') {
       return open({ title: npc.nombre, npc: id, goal: { k: 'responder', mision: pend.m.id }, beats: [{ t: 'line', ...pend.paso.texto }, { t: 'quiz', notions: [], id: pend.paso.pregunta }] });
     }
+    if (pend?.paso.tipo === 'foto') return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...pend.paso.texto }, { t: 'foto', mision: pend.m.id }] });
     if (pend?.paso.tipo === 'prueba') {
       const p = pend.paso;
       return open({
@@ -556,6 +559,15 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
   };
 
   const beat = talk?.beats[talk.i];
+  const mFoto = beat?.t === 'foto' ? quartier.misiones.find(m => m.id === beat.mision)! : null;
+  const pFoto = mFoto && prog.paso(mFoto);
+  const fotoHecha = () => {
+    if (!talk || !mFoto || pFoto?.tipo !== 'foto') return;
+    const av = prog.resuelto(mFoto);
+    efecto('victoria');
+    save();
+    setTalk(enter({ ...talk, beats: [...talk.beats, { t: 'line', ...pFoto.hecha }, ...said(av, talk.npc)], i: talk.i + 1 }));
+  };
   // qui parle : l'habitant, sauf si la réplique dit autre chose
   const voz = beat?.t === 'line' ? (beat.voz === undefined && talk!.npc ? quartier.npcs[talk!.npc].voz : beat.voz) : null;
   const q = talk?.quiz ? bank.question(talk.quiz.asked) : null;
@@ -665,7 +677,8 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
               </QuizView>
             </>
           )}
-          {!talk.quiz && (
+          {pFoto?.tipo === 'foto' && <Foto quartier={quartier} paso={pFoto} fr={fr} frBtn={frBtn} onDone={fotoHecha} onClose={close} />}
+          {!talk.quiz && beat.t !== 'foto' && (
             <div class="fila">
               {beat.t === 'line' && frBtn}
               {!choosing && (
@@ -685,6 +698,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
             {misiones.map(({ m, paso }) => (
               <li key={m.id} class={paso ? '' : 'hecha'}>
                 <b>{m.titulo}</b>
+                {m.extra && paso && <span> ⭐ en plus</span>}
                 {!paso && <span> ✔ terminée</span>}
                 {(paso?.tipo === 'buscar' || paso?.tipo === 'ir' || paso?.tipo === 'encontrar') && (
                   <>
@@ -694,7 +708,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
                 )}
                 {paso?.tipo === 'volver' && <p>Rapporte-le à {nombre(paso.npc)}.</p>}
                 {paso?.tipo === 'hablar' && <p>Rends sa voix à {nombre(paso.npc)} ({quartier.mapas.find(x => x.id === (quartier.npcs[paso.npc].mapa ?? quartier.mapas[0].id))!.nombre}).</p>}
-                {(paso?.tipo === 'responder' || paso?.tipo === 'prueba') && <p>Parle à {nombre(paso.npc)}.</p>}
+                {(paso?.tipo === 'responder' || paso?.tipo === 'prueba' || paso?.tipo === 'foto') && <p>Parle à {nombre(paso.npc)}.</p>}
               </li>
             ))}
           </ul>

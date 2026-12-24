@@ -399,6 +399,45 @@ test('5e La familia : l’ofrenda, retrouver la photo décrite et la rapporter �
   await expect(page.locator('.dialogo-mundo .replica')).toContainText('es mi madre');
 });
 
+test('5e La familia : la photo, placer chacun d’après les phrases d’Elena ; une partie finie garde son chemin ouvert', async ({ page }) => {
+  await start(page, 'Foto', 'familia');
+  await page.evaluate(() => {
+    const k = `mapa:save:${JSON.parse(localStorage.getItem('mapa:perfil')!)}:familia`;
+    const s = JSON.parse(localStorage.getItem(k)!);
+    s.misiones = { madre: 3, padre: 2, hermanos: 4, abuelos: 4, ofrenda: 4, comida: 2 };
+    s.voces = ['lucia', 'carmen', 'javier', 'pablo', 'sara', 'antonio', 'rosa'];
+    s.cogidos = ['silencio-mesa', 'retrato-trenzas', 'retrato-bigote'];
+    localStorage.setItem(k, JSON.stringify(s));
+  });
+  await page.reload();
+  await walkTo(page, 'elena', ['silencio-mesa', 'retrato-trenzas', 'retrato-bigote']);
+  await page.keyboard.press('Space');
+  const dlg = page.locator('.dialogo-mundo');
+  await expect(dlg.locator('.replica')).toContainText('una foto de mi familia');
+  await page.keyboard.press('Enter');
+  const foto = dlg.getByRole('button', { name: '¡Foto!' });
+  await expect(foto).toBeDisabled();
+  const poner = (n: string) => dlg.getByRole('button', { name: new RegExp(`^${n}\\.`) }).click();
+  // les places se remplissent dans l'ordre ; Mercedes n'est pas la grand-mère, et l'oncle et le père sont inversés
+  for (const n of ['Mercedes', 'Luis', 'Inés', 'Marta', 'Miguel', 'Nuria']) await poner(n);
+  await foto.click();
+  await expect(dlg.locator('.pista')).toContainText('3 places ne vont pas');
+  for (const [sitio, n] of [['la abuela', 'Pilar'], ['el padre', 'Diego'], ['el tío', 'Luis'], ['el padre', 'Miguel']]) {
+    await dlg.getByRole('button', { name: new RegExp(`^${sitio} de Hugo`) }).click();
+    await poner(n);
+  }
+  await foto.click();
+  await expect(dlg.getByRole('img', { name: /Pilar/ })).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(dlg.locator('.replica')).toContainText('Qué foto tan bonita');
+  await page.keyboard.press('Enter');
+  await expect(dlg.locator('.totopo')).toContainText('Mission accomplie');
+  await page.keyboard.press('Enter');
+  await expect(dlg).toHaveCount(0);
+  await page.getByRole('button', { name: /Misiones/ }).click();
+  await expect(page.locator('.misiones li.hecha')).toHaveCount(7);
+});
+
 test('question d’écoute : la phrase enregistrée se lit, même hors ligne, sans jamais afficher la réponse', async ({ page, context }) => {
   await page.addInitScript(() => {
     const play = HTMLMediaElement.prototype.play;

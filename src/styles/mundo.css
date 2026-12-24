@@ -52,6 +52,7 @@
 @media (max-width: 640px) {
   .lienzo { --hmax: 52vh; }
   .panel { max-height: 62vh; padding: 12px; }
+  .panel:has(.foto) { max-height: 92vh; }
   .panel:has(.escr):not(.combate) { max-height: 88vh; } /* le champ, « Valider » et les accents tiennent sans défiler */
 }
 
@@ -251,4 +252,37 @@ html.reduit :is(.cb-bandas, .cb-numero, .cb-shh, .cb-ambiente) { display: none; 
   .panel .ops { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
   .panel .op { padding: 10px; }
   .panel .enun { font-size: 1.3rem; }
+}
+
+/* --- la photo de famille --- */
+.panel:has(.foto) { max-height: 92vh; }
+.foto { display: flex; flex-direction: column; gap: 10px; --s: 3; }
+.cb-sprite.foto-sprite { position: static; display: block; }
+.foto-pistas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px; }
+.foto-pistas li { display: flex; gap: 8px; align-items: center; justify-content: space-between; background: var(--noche); border-radius: 10px; padding: 6px 10px; border: 2px solid transparent; }
+.foto-pistas li.relire { border-color: var(--cempa); }
+.foto-pistas p { margin: 0; font-weight: 700; line-height: 1.3; }
+.foto-pistas .oir .btn { padding: 4px 10px; }
+.foto-sitios { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.foto-sitio, .foto-persona { font: inherit; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 4px; border-radius: 10px; padding: 6px 4px; cursor: pointer; background: var(--noche); border: 3px solid var(--noche-3); }
+.foto-sitio { border-style: dashed; }
+.foto-sitio.activo { border-color: var(--turquesa); border-style: solid; }
+.foto-sitio b { font-size: .85rem; line-height: 1.15; }
+.foto-sitio small, .foto-persona small { font-size: .8rem; }
+.foto-hueco { width: 48px; height: 48px; display: grid; place-items: center; font-size: 1.5rem; color: var(--texto-2); }
+.foto-gente { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.foto-persona:disabled { opacity: .3; cursor: default; }
+.foto-marco { --s: 4; align-self: center; display: grid; grid-template-columns: repeat(4, auto); gap: 6px 10px; padding: 18px 22px 16px; background: linear-gradient(#ffd89a, #e98a5b 42%, #b9643f 42%); border: 12px solid var(--papel); border-bottom-width: 36px; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); animation: revelar 1.2s both; }
+@keyframes revelar { from { filter: brightness(3) saturate(0); } }
+@media (max-width: 640px) {
+  /* les phrases glissent sur le côté : on les garde sous les yeux en plaçant les gens */
+  .foto-pistas { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; flex: none; }
+  .foto-pistas li { scroll-snap-align: start; }
+  .foto-pistas li.relire { order: -1; }
+  .foto { gap: 7px; }
+  .foto .muted { font-size: .85rem; }
+  .foto .fila .btn { padding: 8px 14px; font-size: .95rem; }
+  .foto-sitio, .foto-persona { padding: 3px; gap: 2px; }
+  .foto-sitios { grid-template-columns: repeat(3, 1fr); }
+  .foto-gente { grid-template-columns: repeat(4, 1fr); }
 }

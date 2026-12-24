@@ -9,6 +9,7 @@ Le quartier « El barrio de Lucía » reprend ta séquence 2 de 5e : le texte *L
 3. Le Silencio a pris la voix de toute la famille : sans voix, on ne sait plus qui est qui. Lucía décrit sa mère (*« tiene el pelo largo y castaño y lleva gafas »*) et l'élève doit **la reconnaître parmi des sosies**. Chaque sosie se décrit (*« Tengo el pelo largo y castaño, pero no llevo gafas »*) : il faut lire jusqu'au bout.
 4. La bonne personne reconnue se présente, puis combat pour sa voix. Et ainsi de suite : le père, le frère et la sœur (au parc, avec Toby), les grands-parents.
 5. Pour finir, le Silencio s'est installé à la table du repas du dimanche : un combat plus dur (6 questions, 4 bonnes réponses).
+6. En plus, pour les plus rapides : **la photo de famille**. Elena décrit six personnes et l'élève les place sur la photo ; il doit passer de « mi hermana » à « la tía de Hugo ».
 
 Questions : vocabulaire de la famille, liens de parenté, cheveux et yeux, physique, *llevar* (gafas, barba, bigote, gorra, trenzas), *ser* / *tener* / *llamarse* / *llevar* au présent, possessifs, âges et nombres, compréhension du texte de Lucía. 106 questions, toutes reliées à tes documents (la liste de ce qui vient de moi est dans `docs/A_VERIFIER.md`).
 

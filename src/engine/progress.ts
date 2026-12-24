@@ -38,12 +38,19 @@ export function readSave(raw: unknown): Save {
   return { ...freshSave(), ...(s ?? {}) };
 }
 
+/** Étape où un habitant attend l'élève pour une épreuve : question, combat ou photo. */
+type Espera = Extract<Paso, { tipo: 'responder' | 'prueba' | 'foto' }>;
+const espera = (p: Paso | null): p is Espera => p?.tipo === 'responder' || p?.tipo === 'prueba' || p?.tipo === 'foto';
+
+/** Photo : les personnes attendues dont la place est mal remplie. */
+export const fotoMal = (p: Extract<Paso, { tipo: 'foto' }>, puestos: (string | null)[]) => p.sitios.filter((s, k) => puestos[k] !== s.npc).map(s => s.npc);
+
 /** Ce qu'une étape franchie apporte : la réplique suivante à dire, et la récompense si la mission est finie. */
 export interface Avance {
   mision: Mision;
   /** Indice de l'étape suivante (buscar ou ir), à faire dire à l'habitant. */
   pista: { es: string; fr: string } | null;
-  /** Habitant qui attend la suite (étape responder ou prueba), sinon null. */
+  /** Habitant qui attend la suite (étape responder, prueba ou foto), sinon null. */
   quien: string | null;
   fin: boolean;
   huesos: number;
@@ -63,6 +70,10 @@ export class Progress {
   }
   terminada(m: Mision): boolean {
     return (this.s.misiones[m.id] ?? 0) >= m.pasos.length;
+  }
+  /** Tout ce qui ouvre le chemin vers la séquence suivante est fait. */
+  completo(): boolean {
+    return this.quartier.misiones.every(m => m.extra || this.terminada(m));
   }
   /** Étape en cours (null : mission terminée ou pas encore ouverte). */
   paso(m: Mision): Paso | null {
@@ -94,8 +105,8 @@ export class Progress {
     }
     // la suite : l'étape suivante de cette mission, ou la première d'une mission qui s'ouvre
     const next = this.paso(m) ?? this.quartier.misiones.map(x => (x.tras === m.id ? this.paso(x) : null)).find(Boolean) ?? null;
-    const pista = next && (next.tipo === 'buscar' || next.tipo === 'ir' || next.tipo === 'encontrar') ? next.pista : next && (next.tipo === 'responder' || next.tipo === 'prueba') ? next.texto : null;
-    const quien = next && (next.tipo === 'responder' || next.tipo === 'prueba') ? next.npc : null;
+    const pista = next && (next.tipo === 'buscar' || next.tipo === 'ir' || next.tipo === 'encontrar') ? next.pista : espera(next) ? next.texto : null;
+    const quien = espera(next) ? next.npc : null;
     return { mision: m, pista, quien, fin, huesos: fin ? m.premio.huesos : 0, abre };
   }
 
@@ -171,13 +182,13 @@ export class Progress {
     return null;
   }
 
-  /** Étape « responder » ou « prueba » qui attend cet habitant. */
-  pendiente(npc: string): { m: Mision; paso: Extract<Paso, { tipo: 'responder' | 'prueba' }> } | null {
-    const m = this.find(p => (p.tipo === 'responder' || p.tipo === 'prueba') && p.npc === npc);
-    return m ? { m, paso: this.paso(m) as Extract<Paso, { tipo: 'responder' | 'prueba' }> } : null;
+  /** Étape « responder », « prueba » ou « foto » qui attend cet habitant. */
+  pendiente(npc: string): { m: Mision; paso: Espera } | null {
+    const m = this.find(p => espera(p) && p.npc === npc);
+    return m ? { m, paso: this.paso(m) as Espera } : null;
   }
 
-  /** La question demandée (responder) est réussie, ou l'épreuve (prueba) gagnée. */
+  /** La question demandée (responder) est réussie, ou l'épreuve (prueba) gagnée, ou la photo réussie. */
   resuelto(m: Mision): Avance {
     const p = this.paso(m);
     if (p?.tipo === 'prueba') this.s.cogidos.push(p.npc);
