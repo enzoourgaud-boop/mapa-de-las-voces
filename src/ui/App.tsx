@@ -8,11 +8,13 @@ import { type Asked, Bank } from '../engine/bank';
 import { decodeCodigo, encodeCodigo, saveFromBilan } from '../engine/codigo';
 import { type Avance, Progress, readSave } from '../engine/progress';
 import { isChoice } from '../engine/questions';
-import { type Linea, type Loaded, objetoIds, parseQuartier } from '../engine/quartier';
+import { type Linea, type Loaded, objetoIds, parseQuartier, type Voz } from '../engine/quartier';
 import { Rng } from '../engine/rng';
+import { archivoDicho, NO_ENTIENDO, REPASO, REPASO_ESCRITO, VUELVE, VUELVE_SILENCIO, vozDeMision } from '../engine/voces';
 import { Grid, type Dir } from '../world/grid';
 import type { Controls, WorldApi } from '../world/World';
 import { QuizView } from './Answer';
+import { Oir } from './Boards';
 import { Escena, type Lucha, palabra } from './Combate';
 import { Profesor } from './Profesor';
 import { efecto, musica, setSonido } from './sonido';
@@ -181,7 +183,8 @@ function Perfiles({ onPick }: { onPick: (p: Perfil) => void }) {
 
 /** Un moment de conversation : une réplique, un mot de Totopo, ou une question. */
 type Beat =
-  | ({ t: 'line' } & Linea)
+  /** voz : quand ce n'est pas l'habitant à qui on parle ; null : personne ne le dit à voix haute. */
+  | ({ t: 'line'; voz?: Voz | null } & Linea)
   | { t: 'totopo'; text: string }
   | { t: 'combate'; text: string }
   | { t: 'quiz'; notions: string[]; review?: boolean; id?: string };
@@ -340,7 +343,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
   /** Ce qu'une étape franchie fait dire : la suite de l'itinéraire, la récompense, les villes qui s'ouvrent. */
   const said = (av: Avance, npc: string | null): Beat[] => {
     const out: Beat[] = [];
-    if (av.pista && (!av.quien || av.quien === npc)) out.push({ t: 'line', ...av.pista });
+    if (av.pista && (!av.quien || av.quien === npc)) out.push({ t: 'line', voz: npc ? undefined : vozDeMision(quartier, av.mision), ...av.pista });
     else if (av.quien && av.quien !== npc) out.push({ t: 'totopo', text: `Va parler à ${nombre(av.quien)}.` });
     if (av.fin) out.push({ t: 'totopo', text: `Mission accomplie : ${av.mision.titulo} !${av.huesos ? ` +${av.huesos} 🦴` : ''}` });
     // tout est fini ici : le chemin vers la séquence suivante s'ouvre
@@ -366,7 +369,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
     const r = lugar && prog.llegar(lugar);
     if (!r) return;
     save();
-    open({ title: r.avance.mision.titulo, npc: null, beats: [{ t: 'line', ...r.llegada }, ...said(r.avance, null)] });
+    open({ title: r.avance.mision.titulo, npc: null, beats: [{ t: 'line', voz: vozDeMision(quartier, r.avance.mision), ...r.llegada }, ...said(r.avance, null)] });
   };
 
   onTalk.current = what => {
@@ -405,7 +408,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
       return open({
         title: npc.desconocido ?? '¿…?',
         npc: id,
-        beats: [{ t: 'line', es: 'Mmm… mmm…', fr: '(Le Silencio lui a pris sa voix : on ne sait pas qui c’est.)' }, ...(noEs.length ? noEs : [{ t: 'totopo' as const, text: 'Le Silencio lui a pris sa voix. On ne sait pas encore qui c’est.' }])],
+        beats: [{ t: 'line', voz: null, es: 'Mmm… mmm…', fr: '(Le Silencio lui a pris sa voix : on ne sait pas qui c’est.)' }, ...(noEs.length ? noEs : [{ t: 'totopo' as const, text: 'Le Silencio lui a pris sa voix. On ne sait pas encore qui c’est.' }])],
       });
     }
     const back = prog.volver(id);
@@ -431,13 +434,13 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
     }
     // voix déjà rendue (ou pas de voix à rendre) : révision des almas pendientes, sinon rappel de ce qu'il attend
     if (npc.pregunta && bank.missedFor(npc.pregunta.notions).length) {
-      return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', es: '¿Repasamos? Tengo una pregunta para ti.', fr: 'On révise ? J’ai une question pour toi.' }, { t: 'quiz', notions: npc.pregunta.notions, review: true }] });
+      return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...REPASO }, { t: 'quiz', notions: npc.pregunta.notions, review: true }] });
     }
     // les habitants qui ont retrouvé leur voix rappellent l'indice en cours (la famille aide à chercher)
     const waiting = prog.misiones().find(x => (x.paso?.tipo === 'buscar' || x.paso?.tipo === 'ir' || x.paso?.tipo === 'encontrar') && (x.paso.tipo === 'encontrar' ? !!npc.pregunta : x.m.pasos.some(p => 'npc' in p && p.npc === id)));
     if (waiting?.paso?.tipo === 'buscar' || waiting?.paso?.tipo === 'ir' || waiting?.paso?.tipo === 'encontrar') return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...waiting.paso.pista }] });
     if (npc.pregunta && bank.quedaEscribir(npc.pregunta.notions)) {
-      return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', es: '¿Repasamos? Ahora, por escrito.', fr: 'On révise ? Maintenant, à l’écrit.' }, { t: 'quiz', notions: npc.pregunta.notions, review: true }] });
+      return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...REPASO_ESCRITO }, { t: 'quiz', notions: npc.pregunta.notions, review: true }] });
     }
     if (!npc.pregunta) return open({ title: npc.nombre, npc: id, beats: [...npc.dialogo.map(l => ({ t: 'line' as const, ...l })), ...noEs] });
     open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...(npc.gracias ?? npc.dialogo[npc.dialogo.length - 1]) }] });
@@ -501,7 +504,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
       } else if (goal.fallos >= goal.vidas) {
         rest = [];
         more.push(
-          goal.k === 'voz' ? { t: 'line', es: 'Hmm… Vuelve más tarde, por favor.', fr: 'Hmm… Reviens plus tard, s’il te plaît.' } : { t: 'line', es: 'Shhh… Vuelve cuando sepas más.', fr: 'Chut… Reviens quand tu en sauras plus.' },
+          { t: 'line', ...(goal.k === 'voz' ? VUELVE : VUELVE_SILENCIO) },
           { t: 'totopo', text: 'Plus de PV : on bat en retraite. Révise un peu et reviens, les questions ratées reviendront.' },
         );
       }
@@ -511,7 +514,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
       if (ok && p?.tipo === 'responder') {
         const m = quartier.misiones.find(x => x.id === mision)!;
         more.push({ t: 'line', ...p.gracias }, ...said(prog.resuelto(m), talk.npc));
-      } else more.push({ t: 'line', es: 'Perdona, no te entiendo. ¿Lo intentas otra vez?', fr: 'Pardon, je ne te comprends pas. Tu réessaies ?' });
+      } else more.push({ t: 'line', ...NO_ENTIENDO });
     } else if (!ok) more.push({ t: 'totopo', text: 'Pas grave : cette question reviendra plus tard.' });
     save();
     const beats = [...talk.beats.slice(0, talk.i + 1), ...more, ...rest];
@@ -553,6 +556,8 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
   };
 
   const beat = talk?.beats[talk.i];
+  // qui parle : l'habitant, sauf si la réplique dit autre chose
+  const voz = beat?.t === 'line' ? (beat.voz === undefined && talk!.npc ? quartier.npcs[talk!.npc].voz : beat.voz) : null;
   const q = talk?.quiz ? bank.question(talk.quiz.asked) : null;
   const total = Object.values(quartier.npcs).filter(n => n.pregunta).length;
   const almas = bank.missed.length;
@@ -619,6 +624,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
           {beat.t === 'line' && (
             <>
               <p class="replica" lang="es" aria-live="polite">{beat.es}</p>
+              {voz && talk.picked === null && <Oir fichero={archivoDicho(voz, beat.es)} />}
               {fr && <p class="traduccion">{beat.fr}</p>}
               {choosing && (
                 <div class="opciones-dialogo" role="group" aria-label="Que réponds-tu ?">
@@ -634,6 +640,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
                 <>
                   <p class="tu-respuesta" lang="es">— {beat.opciones[talk.picked].es}</p>
                   <p class="replica" lang="es">{beat.opciones[talk.picked].respuesta.es}</p>
+                  {voz && <Oir fichero={archivoDicho(voz, beat.opciones[talk.picked].respuesta.es)} />}
                   {fr && <p class="traduccion">{beat.opciones[talk.picked].respuesta.fr}</p>}
                 </>
               )}

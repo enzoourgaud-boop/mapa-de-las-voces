@@ -80,6 +80,7 @@
     "florista": {
       "nombre": "Lola, la florista",
       "sprite": "florista",
+      "voz": "mujer",
       "dialogo": [
         {
           "es": "¡Hola! Me llamo Lola. Mi puesto de flores está al lado de la fuente.",
@@ -104,6 +105,7 @@
     "guia": {
       "nombre": "Paco, el guía",
       "sprite": "guia",
+      "voz": "hombre",
       "dialogo": [
         {
           "es": "¡Buenos días! Soy guía turístico. Normalmente, los turistas me hacen muchas preguntas.",
@@ -127,6 +129,7 @@
     "abuelo": {
       "nombre": "Don Manuel",
       "sprite": "abuelo",
+      "voz": "abuelo",
       "dialogo": [
         {
           "es": "¡Buenos días! ¿Eres nuevo en el barrio?",
@@ -181,6 +184,7 @@
     "turista": {
       "nombre": "Hans, el turista",
       "sprite": "turista",
+      "voz": "hombre",
       "dialogo": [
         {
           "es": "¡Hola! Soy turista. Es mi primer día en Sevilla.",
@@ -191,6 +195,7 @@
     "taquillera": {
       "nombre": "Carmen, la taquillera",
       "sprite": "taquillera",
+      "voz": "mujer",
       "dialogo": [
         {
           "es": "¡Socorro! El Silencio está delante de la puerta de la estación. No puedo vender billetes.",
@@ -205,6 +210,7 @@
     "silencio-estacion": {
       "nombre": "El Silencio",
       "sprite": "silencio",
+      "voz": "silencio",
       "dialogo": [
         {
           "es": "Shhh…",
@@ -215,6 +221,7 @@
     "vecina": {
       "nombre": "Rafaela, la vecina",
       "sprite": "vecina",
+      "voz": "mujer",
       "mapa": "cordoba",
       "dialogo": [
         {
@@ -240,6 +247,7 @@
     "jardinero": {
       "nombre": "Lucas, el jardinero",
       "sprite": "jardinero",
+      "voz": "hombre",
       "mapa": "granada",
       "dialogo": [
         {

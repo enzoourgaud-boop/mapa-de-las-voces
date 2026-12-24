@@ -1,8 +1,9 @@
-"""Enregistre les phrases des questions d'écoute : public/voces/<phrase>.mp3.
+"""Enregistre les phrases des questions d'écoute (public/voces/<phrase>.mp3) et les répliques des habitants (public/voces/<voix>/<phrase>.mp3).
 
     pip install "sherpa-onnx<2" numpy        (la version 2 ne sait plus prononcer un texte)
-    python3 scripts/voces.py <dossier vits-piper-es_ES-sharvard-medium> <dossier sherpa-onnx-whisper-small>
+    python3 scripts/voces.py <dossier vits-piper-es_ES-sharvard-medium> <dossier sherpa-onnx-whisper-small> [1/2]
 
+Le dernier argument partage le travail : 1/2 dans un terminal, 2/2 dans un autre.
 Plusieurs prises par phrase : on garde celle que la reconnaissance vocale (Whisper) comprend le mieux.
 Seules les phrases qui n'ont pas encore de fichier sont enregistrées ; efface un fichier pour le refaire.
 Les deux dossiers : github.com/k2-fsa/sherpa-onnx, versions « tts-models » et « asr-models ».
@@ -18,7 +19,12 @@ RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / 'public' / 'voces'
 PAUSA = 0.25  # secondes ajoutées entre deux lettres d'un mot épelé
 TOMAS = 40
-CIFRAS = {'14': 'catorce', '43': 'cuarenta y tres'}  # Whisper écrit les nombres en chiffres
+TOMAS_DICHO = 6
+CIFRAS = {'2': 'dos', '6': 'seis', '12': 'doce', '13': 'trece', '14': 'catorce', '15': 'quince', '22': 'veintidós', '38': 'treinta y ocho', '40': 'cuarenta', '43': 'cuarenta y tres'}  # Whisper écrit les nombres en chiffres
+
+# voix des habitants : locuteur du modèle (0 homme, 1 femme), hauteur, vitesse
+VOCES = {'hombre': (0, 1, 0.9), 'mujer': (1, 1, 0.9), 'abuelo': (0, 0.9, 0.8), 'abuela': (1, 0.9, 0.8),
+         'chico': (1, 0.85, 0.92), 'chica': (1, 1.1, 0.92), 'nina': (1, 1.24, 0.92), 'silencio': (0, 0.78, 0.8)}
 
 
 def nombre(texto):
@@ -38,15 +44,33 @@ def letras(x, sr):
     return np.split(x, [(fuerte[i] + fuerte[i + 1]) // 2 for i in np.flatnonzero(np.diff(fuerte) > sr * 0.07)])
 
 
-def main(voz, oido):
-    tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(num_threads=4, vits=so.OfflineTtsVitsModelConfig(
+def pronunciable(es):
+    """Ce que la voix doit lire : sans guillemets, lettres épelées séparées par des virgules, sans « Mmm… » ni « Shhh… »."""
+    t = re.sub(r'[«»]', '', es).replace(' – ', ', ').replace('Karol G', 'Karol Ge')
+    return re.sub(r'^(Mmm|Shhh|Hmm)…\s*', '', t)
+
+
+def chis(sr):
+    """« Shhh… » : un souffle, que la voix de synthèse ne sait pas faire."""
+    n = int(sr * 0.9)
+    e = np.fft.rfft(np.random.default_rng(1).standard_normal(n))
+    f = np.fft.rfftfreq(n, 1 / sr)
+    x = np.fft.irfft(e * np.exp(-((f - 3800) / 1500) ** 2), n) * np.sin(np.pi * np.arange(n) / n) ** 0.6
+    return (x * 0.07 / np.sqrt(np.mean(x ** 2))).astype('f')
+
+
+def main(voz, oido, parte='1/1'):
+    tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(num_threads=2, vits=so.OfflineTtsVitsModelConfig(
         model=str(next(Path(voz).glob('*.onnx'))), tokens=f'{voz}/tokens.txt', data_dir=f'{voz}/espeak-ng-data'))))
     asr = so.OfflineRecognizer.from_whisper(f'{oido}/small-encoder.int8.onnx', f'{oido}/small-decoder.int8.onnx',
-                                            f'{oido}/small-tokens.txt', language='es', num_threads=4)
+                                            f'{oido}/small-tokens.txt', language='es', num_threads=2)
 
-    def toma(texto, deletreo, k):
-        a = tts.generate(texto if texto[-1] in '.?!' else texto + '.', sid=0, speed=0.6 - 0.01 * (k % 20) if deletreo else 0.9)
+    def toma(texto, deletreo, k, quien='hombre'):
+        sid, tono, vel = VOCES[quien]
+        a = tts.generate(texto if texto[-1] in '.?!…' else texto + '.', sid=sid, speed=0.6 - 0.01 * (k % 20) if deletreo else vel / tono)
         x, sr = np.array(a.samples, 'f'), a.sample_rate
+        if tono != 1:  # lu plus vite, donc plus aigu : la durée reste la même
+            x = np.interp(np.arange(0, len(x) - 1, tono), np.arange(len(x)), x).astype('f')
         if deletreo:
             trozos = letras(x, sr)
             if len(trozos) != len(texto.split(', ')):
@@ -64,6 +88,39 @@ def main(voz, oido):
         asr.decode_stream(s)
         return re.sub(r'\d+', lambda m: CIFRAS.get(m[0], m[0]), s.result.text.strip())
 
+    def mejor_toma(texto, deletreo, meta, tomas, quien='hombre'):
+        mejor = (-1, '', None, 0)
+        for k in range(tomas):
+            t = toma(texto, deletreo, k, quien)
+            if not t:
+                continue
+            oido_ = oir(*t)
+            nota = SequenceMatcher(None, meta, oido_exacto(oido_)).ratio()
+            mejor = max(mejor, (nota, oido_, *t), key=lambda m: m[0])
+            if nota == 1:
+                break
+        return mejor
+
+    def guardar(mp3, x, sr, calidad):
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-',
+                        '-b:a', calidad, '-map_metadata', '-1', str(mp3)], input=x.astype('<f4').tobytes(), check=True)
+
+    parte, partes = map(int, parte.split('/'))
+    lista = subprocess.run(['npx', 'tsx', 'scripts/dichos.ts'], cwd=RAIZ, capture_output=True, text=True, check=True).stdout
+    dichos = sorted({d['mp3']: d for d in json.loads(lista)}.items())
+    for mp3, d in dichos[parte - 1::partes]:
+        mp3 = SALIDA / mp3
+        if mp3.exists():
+            continue
+        texto = pronunciable(d['es'])
+        nota, oido_, x, sr = mejor_toma(texto, False, oido_exacto(texto), TOMAS_DICHO, d['voz']) if texto else (1, '', np.zeros(0, 'f'), 22050)
+        if d['es'].startswith('Shhh'):
+            x = np.concatenate([chis(sr), x])
+        mp3.parent.mkdir(parents=True, exist_ok=True)
+        guardar(mp3, x, sr, '32k')
+        print(f"{nota:.0%}  {d['voz']} : {d['es']}  →  entendu : {oido_}  ({len(x) / sr:.1f} s)", flush=True)
+    if parte != 1:
+        return
     SALIDA.mkdir(parents=True, exist_ok=True)
     for f in sorted((RAIZ / 'content').glob('*/*/questions.json')):
         for q in json.loads(f.read_text('utf8')):
@@ -73,23 +130,12 @@ def main(voz, oido):
                 continue
             deletreo = 'abecedario' in q['notions']
             meta = oido_exacto(q['answer'] if deletreo else texto)
-            mejor = (-1, '', None, 0)
-            for k in range(TOMAS):
-                t = toma(texto, deletreo, k)
-                if not t:
-                    continue
-                oido_ = oir(*t)
-                nota = SequenceMatcher(None, meta, oido_exacto(oido_)).ratio()
-                mejor = max(mejor, (nota, oido_, *t), key=lambda m: m[0])
-                if nota == 1:
-                    break
-            nota, oido_, x, sr = mejor
+            nota, oido_, x, sr = mejor_toma(texto, deletreo, meta, TOMAS)
             if x is None:
                 sys.exit(f'lettres jamais séparées : {texto}')
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-',
-                            '-b:a', '48k', '-map_metadata', '-1', str(mp3)], input=x.astype('<f4').tobytes(), check=True)
+            guardar(mp3, x, sr, '48k')
             print(f'{nota:.0%}  {texto}  →  entendu : {oido_}  ({len(x) / sr:.1f} s)', flush=True)
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

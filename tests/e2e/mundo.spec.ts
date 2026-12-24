@@ -5,7 +5,14 @@ test.beforeEach(async ({ page }) => {
   await page.goto('./');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+  // dans toutes les parties jouées ici, une réplique sans enregistrement est une erreur (le serveur renvoie alors une page)
+  sinVoz.length = 0;
+  page.on('response', r => {
+    if (r.url().includes('/voces/') && (!r.ok() || r.headers()['content-type']?.includes('html'))) sinVoz.push(decodeURI(r.url()));
+  });
 });
+const sinVoz: string[] = [];
+test.afterEach(() => expect(sinVoz).toEqual([]));
 
 test('mission complète : rendre sa voix à Lola, trouver le bon panier, le lui rapporter ; tout est sauvegardé', async ({ page }) => {
   const errors: string[] = [];
@@ -104,6 +111,26 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) test(`dernier 
   await expect(page.locator('.cb-accion')).toHaveText('¡Lola recupera su voz!');
   await expect(lola).toHaveCSS('filter', /^(none|grayscale\(0\) brightness\(1\))$/);
   await expect(page.locator('.cb-fantasma')).toHaveCSS('opacity', '0');
+});
+
+test('un habitant se fait entendre, normalement ou plus lentement', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { oido: number[] };
+    w.oido = [];
+    HTMLMediaElement.prototype.play = function () { w.oido.push(this.playbackRate); return Promise.resolve(); };
+  });
+  await page.reload();
+  await start(page);
+  await walkTo(page, 'florista');
+  const son = page.waitForResponse(r => r.url().includes('/voces/mujer/hola-me-llamo-lola'));
+  await page.keyboard.press('Space');
+  expect((await son).headers()['content-type']).toContain('audio');
+  await page.getByRole('button', { name: 'Écouter', exact: true }).click();
+  await page.getByRole('button', { name: 'Écouter plus lentement' }).click();
+  expect(await page.evaluate(() => (window as unknown as { oido: number[] }).oido)).toEqual([1, 0.65]);
+  await expect(page.locator('.replica')).toContainText('Me llamo Lola');
+  await page.getByRole('button', { name: /Siguiente/ }).click();
+  await expect(page.locator('.replica')).toContainText('El Silencio está borrando');
 });
 
 test('les flèches ne servent plus à marcher quand un dialogue est ouvert', async ({ page }) => {

@@ -104,6 +104,7 @@
     "lucia": {
       "nombre": "Lucía",
       "sprite": "lucia",
+      "voz": "chica",
       "dialogo": [
         {
           "es": "¡Hola! Me llamo Lucía, tengo doce años y vivo en Valencia, en España.",
@@ -128,6 +129,7 @@
       "nombre": "Carmen, la madre",
       "desconocido": "Una señora",
       "sprite": "carmen",
+      "voz": "mujer",
       "dialogo": [
         {
           "es": "Soy Carmen. Tengo treinta y ocho años y soy profesora en el colegio.",
@@ -149,6 +151,7 @@
       "nombre": "Javier, el padre",
       "desconocido": "Un señor",
       "sprite": "javier",
+      "voz": "hombre",
       "dialogo": [
         {
           "es": "Me llamo Javier, tengo cuarenta años y soy cocinero. ¡Hoy cocino para toda la familia!",
@@ -169,6 +172,7 @@
       "nombre": "Pablo, el hermano",
       "desconocido": "Un chico",
       "sprite": "pablo",
+      "voz": "chico",
       "dialogo": [
         {
           "es": "Soy Pablo, el hermano de Lucía. Tengo quince años.",
@@ -190,6 +194,7 @@
       "nombre": "Sara, la hermana",
       "desconocido": "Una niña",
       "sprite": "sara",
+      "voz": "nina",
       "dialogo": [
         {
           "es": "Me llamo Sara y tengo seis años. ¡Toby es nuestro perro!",
@@ -220,6 +225,7 @@
       "nombre": "Antonio, el abuelo",
       "desconocido": "Un señor mayor",
       "sprite": "antonio",
+      "voz": "abuelo",
       "dialogo": [
         {
           "es": "Soy Antonio, el abuelo de Lucía. Vivo cerca de su casa con mi mujer, Rosa.",
@@ -240,6 +246,7 @@
       "nombre": "Rosa, la abuela",
       "desconocido": "Una señora mayor",
       "sprite": "rosa",
+      "voz": "abuela",
       "dialogo": [
         {
           "es": "Soy Rosa, la abuela de Lucía. ¡Me encanta comer con mi familia los domingos!",
@@ -259,6 +266,7 @@
     "silencio-mesa": {
       "nombre": "El Silencio",
       "sprite": "silencio",
+      "voz": "silencio",
       "dialogo": [
         {
           "es": "Shhh… Aquí no se habla.",
@@ -269,6 +277,7 @@
     "elena": {
       "nombre": "Elena",
       "sprite": "elena",
+      "voz": "mujer",
       "dialogo": [
         {
           "es": "Hola, me llamo Elena. Tengo el pelo largo y castaño, pero no llevo gafas.",
@@ -279,6 +288,7 @@
     "marta": {
       "nombre": "Marta",
       "sprite": "marta",
+      "voz": "mujer",
       "dialogo": [
         {
           "es": "Me llamo Marta. Llevo gafas, pero tengo el pelo corto.",
@@ -289,6 +299,7 @@
     "luis": {
       "nombre": "Luis",
       "sprite": "luis",
+      "voz": "hombre",
       "dialogo": [
         {
           "es": "Soy Luis. Tengo el pelo negro, pero no llevo barba.",
@@ -299,6 +310,7 @@
     "miguel": {
       "nombre": "Miguel",
       "sprite": "miguel",
+      "voz": "hombre",
       "dialogo": [
         {
           "es": "Me llamo Miguel. Llevo barba, pero tengo el pelo castaño.",
@@ -309,6 +321,7 @@
     "diego": {
       "nombre": "Diego",
       "sprite": "diego",
+      "voz": "chico",
       "dialogo": [
         {
           "es": "Soy Diego. Tengo el pelo rubio, pero no llevo gorra.",
@@ -319,6 +332,7 @@
     "hugo": {
       "nombre": "Hugo",
       "sprite": "hugo",
+      "voz": "chico",
       "dialogo": [
         {
           "es": "Me llamo Hugo. Llevo una gorra azul, pero tengo el pelo moreno.",
@@ -329,6 +343,7 @@
     "ines": {
       "nombre": "Inés",
       "sprite": "ines",
+      "voz": "nina",
       "dialogo": [
         {
           "es": "Me llamo Inés. Tengo el pelo rubio, pero no llevo trenzas.",
@@ -339,6 +354,7 @@
     "nuria": {
       "nombre": "Nuria",
       "sprite": "nuria",
+      "voz": "nina",
       "dialogo": [
         {
           "es": "Soy Nuria. Llevo trenzas, pero soy pelirroja.",
@@ -349,6 +365,7 @@
     "ramon": {
       "nombre": "Ramón",
       "sprite": "ramon",
+      "voz": "abuelo",
       "dialogo": [
         {
           "es": "Soy Ramón. Tengo el pelo gris y llevo barba.",
@@ -359,6 +376,7 @@
     "pilar": {
       "nombre": "Pilar",
       "sprite": "pilar",
+      "voz": "abuela",
       "dialogo": [
         {
           "es": "Me llamo Pilar. Tengo el pelo blanco, pero no llevo gafas.",
@@ -369,6 +387,7 @@
     "mercedes": {
       "nombre": "Mercedes",
       "sprite": "mercedes",
+      "voz": "abuela",
       "dialogo": [
         {
           "es": "Soy Mercedes. Llevo gafas, pero tengo el pelo gris.",
@@ -540,6 +559,7 @@
           "preguntas": 6,
           "aciertos": 4,
           "victoria": {
+            "voz": "chica",
             "es": "¡El Silencio se va! Ahora podemos comer todos juntos.",
             "fr": "Le Silencio s’en va ! Maintenant, nous pouvons manger tous ensemble."
           }

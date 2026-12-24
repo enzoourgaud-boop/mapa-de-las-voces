@@ -109,6 +109,7 @@
     "sara": {
       "nombre": "Sara",
       "sprite": "sara",
+      "voz": "chica",
       "dialogo": [
         {
           "es": "¡Hola! ¿Qué tal? Me llamo Sara. Tengo doce años y soy española.",
@@ -132,6 +133,7 @@
     "profesora": {
       "nombre": "La señora Ruiz, la profesora",
       "sprite": "marta",
+      "voz": "mujer",
       "dialogo": [
         {
           "es": "¡Buenos días! Soy la señora Ruiz, la profesora de español.",
@@ -156,6 +158,7 @@
       "nombre": "Hugo",
       "desconocido": "Un alumno",
       "sprite": "hugo",
+      "voz": "chico",
       "dialogo": [
         {
           "es": "Me llamo Hugo: hache – u – ge – o. Tengo trece años y mi cumpleaños es el doce de marzo.",
@@ -176,6 +179,7 @@
       "nombre": "Nina",
       "desconocido": "Una alumna",
       "sprite": "lucia",
+      "voz": "chica",
       "dialogo": [
         {
           "es": "Mi semana tiene colores: el lunes es negro, el martes es azul, el miércoles es verde, el jueves es rosa y el viernes es amarillo.",
@@ -201,6 +205,7 @@
       "nombre": "Diego",
       "desconocido": "Un alumno",
       "sprite": "diego",
+      "voz": "chico",
       "dialogo": [
         {
           "es": "Me llamo Diego. Tengo doce años y mi cumpleaños es el veintidós de marzo, ¡en primavera!",
@@ -221,6 +226,7 @@
     "conserje": {
       "nombre": "El señor Gómez, el conserje",
       "sprite": "antonio",
+      "voz": "hombre",
       "dialogo": [
         {
           "es": "Buenos días. Soy el conserje del colegio. Miro el cielo todos los días.",
@@ -240,6 +246,7 @@
     "musica": {
       "nombre": "La señora Vega, la profesora de música",
       "sprite": "elena",
+      "voz": "mujer",
       "dialogo": [
         {
           "es": "¡Hola! Soy la profesora de música. Me encanta Karol G, una cantante colombiana.",
@@ -263,6 +270,7 @@
     "silencio-patio": {
       "nombre": "El Silencio",
       "sprite": "silencio",
+      "voz": "silencio",
       "dialogo": [
         {
           "es": "Shhh… En clase no se habla.",
@@ -273,6 +281,7 @@
     "luis": {
       "nombre": "Luis",
       "sprite": "luis",
+      "voz": "chico",
       "dialogo": [
         {
           "es": "Hola, me llamo Luis: ele – u – i – ese. Tengo trece años y mi cumpleaños es el dos de marzo.",
@@ -283,6 +292,7 @@
     "pablo": {
       "nombre": "Pablo",
       "sprite": "pablo",
+      "voz": "chico",
       "dialogo": [
         {
           "es": "¡Hola! Me llamo Pablo: pe – a – be – ele – o. Tengo doce años y mi cumpleaños es el veintidós de mayo.",
@@ -293,6 +303,7 @@
     "ines": {
       "nombre": "Inés",
       "sprite": "ines",
+      "voz": "chica",
       "dialogo": [
         {
           "es": "Hola, me llamo Inés. Hoy estoy triste, pero mi color preferido es el verde.",
@@ -303,6 +314,7 @@
     "nuria": {
       "nombre": "Nuria",
       "sprite": "nuria",
+      "voz": "chica",
       "dialogo": [
         {
           "es": "¡Hola! Me llamo Nuria. Mi color preferido es el azul y hoy estoy muy contenta.",
@@ -473,6 +485,7 @@
           "preguntas": 6,
           "aciertos": 4,
           "victoria": {
+            "voz": "mujer",
             "es": "¡El Silencio se va! El colegio tiene voz otra vez.",
             "fr": "Le Silencio s’en va ! Le collège a retrouvé sa voix."
           }

@@ -11,10 +11,10 @@ export const archivo = (text: string) =>
 
 let audio: HTMLAudioElement | null = null;
 
-/** Charge la phrase. En blob : Safari refuse un son servi par le cache hors ligne (requêtes partielles). */
-export async function cargar(text: string): Promise<string> {
-  const r = await fetch(`voces/${archivo(text)}`);
-  if (!r.ok || r.headers.get('content-type')?.includes('html')) throw new Error(`voix absente : ${text}`);
+/** Charge un fichier de public/voces. En blob : Safari refuse un son servi par le cache hors ligne (requêtes partielles). */
+export async function cargar(fichero: string): Promise<string> {
+  const r = await fetch(`voces/${fichero}`);
+  if (!r.ok || r.headers.get('content-type')?.includes('html')) throw new Error(`voix absente : ${fichero}`);
   return URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'audio/mpeg' }));
 }
 

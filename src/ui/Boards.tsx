@@ -3,7 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Asked } from '../engine/bank';
 import type { Question, SceneRef, Scenes } from '../engine/schema';
 import { pointerDrag } from './drag';
-import { cargar, speak, stopSpeaking } from './speech';
+import { archivo, cargar, speak, stopSpeaking } from './speech';
 
 const FR_POS: Record<string, string> = {
   arriba: 'en haut', abajo: 'en bas', fondo: 'au fond', segundo: 'au second plan', primero: 'au premier plan',
@@ -341,6 +341,30 @@ export function PlaceBoard({ q, asked, scenes, done, onSubmit }: {
 
 /* ======================= Écoute ======================= */
 
+/** Boutons pour entendre une réplique ; ils disparaissent si le son ne peut pas être chargé. */
+export function Oir({ fichero }: { fichero: string }) {
+  const [url, setUrl] = useState<string | null>('');
+  const fail = () => setUrl(null);
+  useEffect(() => {
+    let alive = true, u = '';
+    cargar(fichero).then(x => (alive ? setUrl((u = x)) : URL.revokeObjectURL(x))).catch(() => alive && fail());
+    return () => {
+      alive = false;
+      stopSpeaking();
+      setUrl('');
+      if (u) URL.revokeObjectURL(u);
+    };
+  }, [fichero]);
+  if (url === null) return null;
+  // la place des boutons est gardée pendant le chargement : le dialogue ne saute pas
+  return (
+    <span class="oir" role="group" aria-label="Écouter la réplique">
+      <button class="btn sec" disabled={!url} aria-label="Écouter" title="Écouter" onClick={() => speak(url, 1, fail)}>🔊</button>
+      <button class="btn sec" disabled={!url} aria-label="Écouter plus lentement" title="Plus lentement" onClick={() => speak(url, 0.65, fail)}>🐢</button>
+    </span>
+  );
+}
+
 /** Phrase enregistrée ; si le son ne peut pas être chargé, elle s'affiche quelques secondes. */
 export function ListenBar({ text, auto }: { text: string; auto: boolean }) {
   const [state, setState] = useState<'wait' | 'voice' | 'flash' | 'hidden'>('wait');
@@ -351,7 +375,7 @@ export function ListenBar({ text, auto }: { text: string; auto: boolean }) {
     let alive = true, u = '';
     setState('wait');
     setShown(0);
-    cargar(text).then(x => {
+    cargar(archivo(text)).then(x => {
       u = x;
       if (!alive) return URL.revokeObjectURL(u);
       setUrl(u);

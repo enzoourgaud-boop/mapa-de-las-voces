@@ -68,6 +68,7 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 ## Les voix enregistrées (questions d'écoute)
 
 - ☐ **29 phrases à écouter** (`public/voces/`) : voix de synthèse d'homme, accent d'Espagne. Une reconnaissance vocale les a toutes bien réécrites, mais aucune oreille humaine ne les a validées, surtout les six mots épelés (jardín, helado, zorro, uva, España, guitarra).
+- ☐ **169 répliques d'habitants à écouter** (`public/voces/hombre/`, `mujer/`…) : mêmes voix de synthèse d'Espagne, rendues plus graves ou plus aiguës selon l'âge. Contrôlées par reconnaissance vocale, pas par une oreille humaine ; surtout les prénoms épelés (Hugo, Luis, Pablo), « Karol G » et le « Shhh… » du Silencio.
 
 ## Les musiques
 
@@ -76,6 +77,6 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 ## Du QCM à l'écrit
 
 - ☐ **Réponses acceptées à l'écrit** (champ `escribir` de `questions.json`) : choisies par moi. Par exemple *debes* pour *tienes que*, *cogen* pour *toman*, *mientras* pour *mientras que*, *mayor* pour *vieja*, *feliz* pour *contento*, *Hay sol* pour *Hace sol*, *Hay nubes* pour *Está nublado*, *Soy Sara* pour *Me llamo Sara*. Les filles peuvent écrire *contenta*, *cansada*…
-- ☐ **Une faute de lettre compte comme une erreur** ; seuls les accents, les majuscules, la ponctuation et, pour le vocabulaire, les articles sont pardonnés.
+- ☐ **Une seule lettre fausse donne « ¡Casi! »** (mots d'au moins 5 lettres), sauf si elle change le genre, le nombre, la conjugaison ou le mot. Règle et liste de mots choisies par moi (`src/engine/answer.ts`).
 - ☐ **Restent en QCM** : les questions à réponse trop ouverte (qu'est-ce que l'Alhambra, le Guggenheim…, que mange l'ours, où vivent les grands-parents) et ce que l'élève doit surtout comprendre (*¡Abrid los libros!*, *¡Sentaos!*, *¡Cerrad los cuadernos!*, *Graniza*).
 - ☐ **10 écoutes nouvelles à Sevilla** (`sev-eco-…`) : phrases de moi avec le vocabulaire de la séquence (*Gira a la izquierda*, *Cruza el puente*, *Hay que tomar el tren*…).

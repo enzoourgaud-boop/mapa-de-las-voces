@@ -8,6 +8,10 @@ import { isChoice } from './questions';
 import { CheckSchema, type Question, QuestionSchema } from './schema';
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "l'identifiant ne doit contenir que des minuscules, chiffres et tirets");
+/** Type de voix d'un habitant : le dossier de public/voces où ses répliques sont enregistrées. */
+export const VOCES = ['hombre', 'mujer', 'abuelo', 'abuela', 'chico', 'chica', 'nina', 'silencio'] as const;
+const Voz = z.enum(VOCES);
+export type Voz = z.infer<typeof Voz>;
 /** Une réplique : l'espagnol est affiché, le français sert d'aide (Totopo traduit). */
 const Texto = z.object({ es: z.string().min(1), fr: z.string().min(1) }).strict();
 /** Une réplique peut proposer des réponses à choisir : pas de bonne ou de mauvaise, l'habitant réagit à ce qu'on dit. */
@@ -30,7 +34,9 @@ const Paso = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('responder'), npc: z.string(), texto: Texto, pregunta: z.string(), gracias: Texto }).strict(),
   z.object({
     tipo: z.literal('prueba'), npc: z.string(), texto: Texto, notions: z.array(z.string()).min(1),
-    preguntas: z.number().int().min(1).max(10), aciertos: z.number().int().min(1), victoria: Texto,
+    preguntas: z.number().int().min(1).max(10), aciertos: z.number().int().min(1),
+    /** voz : si ce n'est pas le Silencio qui parle. */
+    victoria: Texto.extend({ voz: Voz.optional() }).strict(),
   }).strict(),
 ]);
 export type Paso = z.infer<typeof Paso>;
@@ -71,6 +77,8 @@ export const QuartierSchema = z
           /** Carte où se trouve l'habitant (par défaut la première). */
           mapa: z.string().optional(),
           sprite: z.string().min(1),
+          /** Absent : ses répliques n'ont pas de bouton 🔊. */
+          voz: Voz.optional(),
           dialogo: z.array(Linea).min(1),
           /** L'habitant pose une question sur ces notions ; réussie, il retrouve sa voix. */
           pregunta: z.object({ notions: z.array(z.string()).min(1) }).strict().optional(),

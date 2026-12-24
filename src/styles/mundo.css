@@ -40,6 +40,9 @@
 }
 .panel h2 { font-size: 1.3rem; }
 .replica { font-size: clamp(1.1rem, 3.4vw, 1.35rem); font-weight: 700; line-height: 1.35; }
+.oir { display: flex; gap: 8px; }
+.oir .btn { padding: 6px 14px; font-size: 1.1rem; min-height: 44px; }
+.oir .btn:disabled { opacity: .45; }
 .traduccion { color: var(--texto-2); border-left: 4px solid var(--turquesa); padding-left: 10px; }
 .panel .quiz { padding: 0; background: transparent; }
 .check { display: flex; gap: 10px; align-items: center; }
