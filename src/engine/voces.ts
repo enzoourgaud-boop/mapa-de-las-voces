@@ -13,7 +13,7 @@ export const NO_ENTIENDO = { es: 'Perdona, no te entiendo. ¿Lo intentas otra ve
 
 /** Fichier d'une réplique dans public/voces. */
 export const archivoDicho = (voz: Voz, es: string) =>
-  `${voz}/${es.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-/, '').slice(0, 60).replace(/-$/, '')}.mp3`;
+  `${voz}/${es.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-/, '').slice(0, 28).replace(/-$/, '')}.mp3`;
 
 const npcsDe = (m: Mision | undefined) => (m?.pasos ?? []).flatMap(p => ('npc' in p ? [p.npc] : []));
 
