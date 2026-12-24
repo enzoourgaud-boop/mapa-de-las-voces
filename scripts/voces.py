@@ -22,6 +22,9 @@ TOMAS = 40
 TOMAS_DICHO = 6
 CIFRAS = {'2': 'dos', '6': 'seis', '12': 'doce', '13': 'trece', '14': 'catorce', '15': 'quince', '22': 'veintidós', '38': 'treinta y ocho', '40': 'cuarenta', '43': 'cuarenta y tres'}  # Whisper écrit les nombres en chiffres
 
+# lettres dont le nom ne commence pas par elles-mêmes
+LETRAS = {'hache': 'h', 'efe': 'f', 'ele': 'l', 'eme': 'm', 'ene': 'n', 'eñe': 'ñ', 'erre': 'r', 'ese': 's', 'equis': 'x'}
+
 # voix des habitants : locuteur du modèle (0 homme, 1 femme), hauteur, vitesse
 VOCES = {'hombre': (0, 1, 0.9), 'mujer': (1, 1, 0.9), 'abuelo': (0, 0.9, 0.8), 'abuela': (1, 0.9, 0.8),
          'chico': (1, 0.85, 0.92), 'chica': (1, 1.1, 0.92), 'nina': (1, 1.24, 0.92), 'silencio': (0, 0.78, 0.8)}
@@ -67,7 +70,9 @@ def main(voz, oido, parte='1/1'):
 
     def toma(texto, deletreo, k, quien='hombre'):
         sid, tono, vel = VOCES[quien]
-        a = tts.generate(texto if texto[-1] in '.?!…' else texto + '.', sid=sid, speed=0.6 - 0.01 * (k % 20) if deletreo else vel / tono)
+        if deletreo:
+            texto = 'ele, ' + texto  # lettre d'amorce, coupée ensuite : sans elle, un P initial sonne comme un B
+        a = tts.generate(texto if texto[-1] in '.?!…' else texto + '.', sid=sid, speed=(0.6 - 0.01 * (k % 20) if deletreo else vel) / tono)
         x, sr = np.array(a.samples, 'f'), a.sample_rate
         if tono != 1:  # lu plus vite, donc plus aigu : la durée reste la même
             x = np.interp(np.arange(0, len(x) - 1, tono), np.arange(len(x)), x).astype('f')
@@ -76,7 +81,7 @@ def main(voz, oido, parte='1/1'):
             if len(trozos) != len(texto.split(', ')):
                 return None  # deux lettres collées
             hueco = np.zeros(int(sr * PAUSA), 'f')
-            x = np.concatenate([y for t in trozos for y in (t, hueco)][:-1])
+            x = np.concatenate([y for t in trozos[1:] for y in (t, hueco)][:-1])
         fuerte = np.flatnonzero(np.abs(x) > 0.01)
         x = x[max(0, fuerte[0] - sr // 25):fuerte[-1] + sr // 25]
         x = x * 0.12 / np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2))  # même volume partout
@@ -101,6 +106,28 @@ def main(voz, oido, parte='1/1'):
                 break
         return mejor
 
+    def con_deletreo(es, quien):
+        """« Me llamo Pablo: pe – a – be – ele – o. Tengo… » : les lettres sont dites à part, lentement et bien séparées."""
+        antes, nombre_, despues = re.fullmatch(r'(.*: )(\w+(?: – \w+)+)(\..*)', es).groups()
+        meta = ''.join(LETRAS.get(n, n[0]) for n in nombre_.split(' – '))
+        a, z = (mejor_toma(pronunciable(t).strip(' :.'), False, oido_exacto(pronunciable(t)), TOMAS_DICHO, quien) for t in (antes, despues))
+        meta = oido_exacto(pronunciable(antes)) + meta + oido_exacto(despues)
+        mejor = (-1, '', None, 0)
+        for k in range(TOMAS):
+            t = toma(nombre_.replace(' – ', ', '), True, k, quien)
+            if not t:
+                continue
+            x, sr = np.concatenate([a[2], t[0], z[2]]), t[1]
+            # écoutées dans la réplique entière et à trois moments : P et B se confondent facilement
+            oidos = [oir(np.concatenate([np.zeros(int(sr * p), 'f'), x]), sr) for p in (0, 0.3, 0.7)]
+            nota = sum(SequenceMatcher(None, meta, oido_exacto(o)).ratio() for o in oidos) / 3
+            mejor = max(mejor, (nota, ' | '.join(oidos), x, sr), key=lambda m: m[0])
+            if nota == 1:
+                break
+        if mejor[2] is None:
+            sys.exit(f'lettres jamais séparées : {es}')
+        return mejor
+
     def guardar(mp3, x, sr, calidad):
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-',
                         '-b:a', calidad, '-map_metadata', '-1', str(mp3)], input=x.astype('<f4').tobytes(), check=True)
@@ -113,7 +140,12 @@ def main(voz, oido, parte='1/1'):
         if mp3.exists():
             continue
         texto = pronunciable(d['es'])
-        nota, oido_, x, sr = mejor_toma(texto, False, oido_exacto(texto), TOMAS_DICHO, d['voz']) if texto else (1, '', np.zeros(0, 'f'), 22050)
+        if ' – ' in d['es']:
+            nota, oido_, x, sr = con_deletreo(d['es'], d['voz'])
+        elif texto:
+            nota, oido_, x, sr = mejor_toma(texto, False, oido_exacto(texto), TOMAS_DICHO, d['voz'])
+        else:
+            nota, oido_, x, sr = 1, '', np.zeros(0, 'f'), 22050
         if d['es'].startswith('Shhh'):
             x = np.concatenate([chis(sr), x])
         mp3.parent.mkdir(parents=True, exist_ok=True)
