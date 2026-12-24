@@ -25,6 +25,7 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 - ☐ **70 questions nouvelles** (`sev-…` dans `questions.json`) : lieux de la ville d'après le plan d'Eval-2, itinéraire, prépositions et *estar* pour situer, obligation (*tener que* / *hay que*), comparaison (*más… que*, *mucho*, *poco*, *mientras que*), futur proche (*ir a* + infinitif, tâche finale), monuments. La source « progression » (ta Progression 2026-27) est indiquée quand la notion vient de là sans phrase de tes documents : ces phrases sont les miennes.
 - ☐ **Images des associations** (🏊 🥖 📚 🌳 🏦 🛒 🍽️ 💇 🏫) : emoji choisis par moi.
 - ☐ **Nouveaux habitants** inventés : Hans le touriste, Carmen la taquillera, Rafaela la voisine (Córdoba), Lucas le jardinier (Granada), le Silencio.
+- ☐ **Mission « Hans visita Sevilla »** (inventée) : consignes *Sigue todo recto*, *Gira a la izquierda / a la derecha*, *Cruza el puente* (déjà dans les questions). Règle du jeu : *Gira* fait tourner Hans sur place, *Sigue* le fait avancer jusqu’au point suivant. Phrases de Hans hors documents : « siempre me pierdo », « ¡Estoy perdido! », « Por aquí no puedo pasar », « Mi tren sale más tarde », « ¿Cómo vuelvo a la plaza? », « voy a descansar ».
 
 ## 5e · Presentarse (El colegio)
 
@@ -70,7 +71,7 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 ## Les voix enregistrées (questions d'écoute)
 
 - ☐ **29 phrases à écouter** (`public/voces/`) : voix de synthèse d'homme, accent d'Espagne. Une reconnaissance vocale les a toutes bien réécrites, mais aucune oreille humaine ne les a validées, surtout les six mots épelés (jardín, helado, zorro, uva, España, guitarra).
-- ☐ **182 répliques d'habitants à écouter** (`public/voces/hombre/`, `mujer/`…) : mêmes voix de synthèse d'Espagne, rendues plus graves ou plus aiguës selon l'âge. Contrôlées par reconnaissance vocale, pas par une oreille humaine ; surtout les prénoms épelés (Hugo, Luis, Pablo), « Karol G » et le « Shhh… » du Silencio.
+- ☐ **193 répliques d'habitants à écouter** (`public/voces/hombre/`, `mujer/`…) : mêmes voix de synthèse d'Espagne, rendues plus graves ou plus aiguës selon l'âge. Contrôlées par reconnaissance vocale, pas par une oreille humaine ; surtout les prénoms épelés (Hugo, Luis, Pablo), « Karol G » et le « Shhh… » du Silencio.
 
 ## Les musiques
 

@@ -52,7 +52,7 @@
 @media (max-width: 640px) {
   .lienzo { --hmax: 52vh; }
   .panel { max-height: 62vh; padding: 12px; }
-  .panel:has(.foto, .clase) { max-height: 92vh; }
+  .panel:has(.foto, .clase, .guiar) { max-height: 92vh; }
   .panel:has(.escr):not(.combate) { max-height: 88vh; } /* le champ, « Valider » et les accents tiennent sans défiler */
 }
 
@@ -255,7 +255,7 @@ html.reduit :is(.cb-bandas, .cb-numero, .cb-shh, .cb-ambiente) { display: none; 
 }
 
 /* --- la photo de famille --- */
-.panel:has(.foto, .clase) { max-height: 92vh; }
+.panel:has(.foto, .clase, .guiar) { max-height: 92vh; }
 .foto { display: flex; flex-direction: column; gap: 10px; --s: 3; }
 .cb-sprite.foto-sprite { position: static; display: block; }
 .foto-pistas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px; }
@@ -307,4 +307,51 @@ html.reduit :is(.cb-bandas, .cb-numero, .cb-shh, .cb-ambiente) { display: none; 
   .clase-sala { grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; }
   .clase-pizarra { height: 54px; font-size: 1rem; }
   .clase-objeto { min-height: 78px; }
+}
+
+/* --- guider un habitant sur le plan --- */
+.guiar { display: grid; grid-template: 'plano dicho' auto 'plano frases' auto 'lista frases' 1fr / minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px 14px; align-items: start; }
+.guiar-plano { grid-area: plano; position: relative; border: 3px solid var(--noche); border-radius: 10px; overflow: hidden; --s: 2; }
+.guiar-plano img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.guiar-punto { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #ffd23f; border: 2px solid #1a0f2b; }
+.guiar-punto.meta { background: #ff5fa2; }
+.guiar-punto b { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); white-space: nowrap; background: rgba(26, 15, 43, .88); color: #fff; font-size: .74rem; line-height: 1; padding: 3px 6px; border-radius: 6px; }
+.guiar-punto.meta b { background: #1a0f2b; outline: 2px solid #ff5fa2; }
+.guiar-quien { position: absolute; width: 0; height: 0; }
+.guiar-quien.anda { transition: left .11s linear, top .11s linear; }
+.guiar-quien .cb-sprite { left: -16px; top: -24px; }
+.guiar-quien i { position: absolute; font-style: normal; font-size: 13px; line-height: 16px; width: 16px; text-align: center; color: #ffd23f; text-shadow: 0 0 2px #1a0f2b, 0 0 2px #1a0f2b, 0 0 3px #1a0f2b; }
+.guiar-quien .arriba { left: -8px; top: -40px; }
+.guiar-quien .abajo { left: -8px; top: 9px; transform: rotate(180deg); }
+.guiar-quien .izquierda { left: -32px; top: -14px; transform: rotate(-90deg); }
+.guiar-quien .derecha { left: 16px; top: -14px; transform: rotate(90deg); }
+.guiar-punto b.encima { top: auto; bottom: 10px; }
+.guiar-punto b.borde { transform: translateX(-80%); }
+.guiar-dicho { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.guiar-dicho .oir { flex: none; }
+.guiar-dicho .oir .btn { padding: 6px 11px; }
+.guiar-lado { grid-area: dicho; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.guiar-frases { grid-area: frases; }
+.guiar-lado p { margin: 0; }
+.guiar-lista { grid-area: lista; position: relative; margin: 0; padding: 0; list-style: none; counter-reset: n; display: flex; flex-wrap: wrap; gap: 5px; }
+.guiar-lista li { counter-increment: n; display: flex; align-items: center; background: var(--noche); border: 2px solid transparent; border-radius: 8px; padding: 0 8px; min-height: 32px; font-weight: 700; font-size: .92rem; }
+.guiar-lista small { display: block; font-weight: 400; opacity: .85; }
+.guiar-lista li::before { content: counter(n) '.'; opacity: .7; margin-right: 5px; }
+.guiar-lista li.ahora { border-color: var(--cempa); }
+.guiar-lista li.nueva { border: 2px dashed rgba(255, 255, 255, .35); background: none; }
+.guiar-lista button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; min-width: 30px; min-height: 30px; margin-right: -8px; }
+.guiar-palabras { display: flex; flex-wrap: wrap; gap: 6px; }
+.guiar-palabras .btn { padding: 7px 12px; }
+.guiar-palabras .btn.on { background: var(--cempa); color: #1a0f2b; }
+@media (max-width: 640px) {
+  .guiar { grid-template: 'plano' auto 'dicho' auto 'lista' auto 'frases' auto / minmax(0, 1fr); gap: 7px; }
+  .guiar-plano { position: sticky; top: -12px; z-index: 2; width: min(100%, 300px); justify-self: center; }
+  .guiar-dicho .replica { font-size: 1rem; }
+  .guiar-lista { flex-wrap: nowrap; overflow-x: auto; }
+  .guiar-lista li { flex: none; white-space: nowrap; }
+  .guiar-lado { gap: 6px; }
+  .guiar-lado > .muted, .guiar-lado > .pista { font-size: .85rem; }
+  .guiar-palabras { gap: 5px; }
+  .guiar-palabras .btn, .guiar-frases .fila .btn { padding: 6px 11px; font-size: .92rem; }
+  .guiar-frases .fila { flex-wrap: nowrap; gap: 6px; }
 }

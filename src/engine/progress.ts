@@ -39,8 +39,11 @@ export function readSave(raw: unknown): Save {
 }
 
 /** Étape où un habitant attend l'élève pour une épreuve : question, combat, photo ou consignes. */
-type Espera = Extract<Paso, { tipo: 'responder' | 'prueba' | 'foto' | 'ordenes' }>;
-const espera = (p: Paso | null): p is Espera => p?.tipo === 'responder' || p?.tipo === 'prueba' || p?.tipo === 'foto' || p?.tipo === 'ordenes';
+/** Étape qui se joue dans son propre panneau. */
+export type Taller = Extract<Paso, { tipo: 'foto' | 'ordenes' | 'ruta' }>;
+export const esTaller = (p: Paso | null | undefined): p is Taller => p?.tipo === 'foto' || p?.tipo === 'ordenes' || p?.tipo === 'ruta';
+type Espera = Extract<Paso, { tipo: 'responder' | 'prueba' }> | Taller;
+const espera = (p: Paso | null): p is Espera => p?.tipo === 'responder' || p?.tipo === 'prueba' || esTaller(p);
 
 /** Photo : les personnes attendues dont la place est mal remplie. */
 export const fotoMal = (p: Extract<Paso, { tipo: 'foto' }>, puestos: (string | null)[]) => p.sitios.filter((s, k) => puestos[k] !== s.npc).map(s => s.npc);
@@ -61,7 +64,7 @@ export interface Avance {
   mision: Mision;
   /** Indice de l'étape suivante (buscar ou ir), à faire dire à l'habitant. */
   pista: { es: string; fr: string } | null;
-  /** Habitant qui attend la suite (étape responder, prueba, foto ou ordenes), sinon null. */
+  /** Habitant qui attend la suite (étape responder, prueba, foto, ordenes ou ruta), sinon null. */
   quien: string | null;
   fin: boolean;
   huesos: number;
@@ -193,7 +196,7 @@ export class Progress {
     return null;
   }
 
-  /** Étape « responder », « prueba », « foto » ou « ordenes » qui attend cet habitant. */
+  /** Étape « responder », « prueba », « foto », « ordenes » ou « ruta » qui attend cet habitant. */
   pendiente(npc: string): { m: Mision; paso: Espera } | null {
     const m = this.find(p => espera(p) && p.npc === npc);
     return m ? { m, paso: this.paso(m) as Espera } : null;

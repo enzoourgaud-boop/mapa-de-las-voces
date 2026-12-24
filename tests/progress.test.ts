@@ -39,7 +39,7 @@ describe('missions', () => {
     expect(pend.paso.tipo).toBe('responder');
     expect(pend.paso.tipo === 'responder' && pend.paso.pregunta).toBe('sev-dar-itinerario');
     expect(p.resuelto(pend.m).fin).toBe(true);
-    expect(p.pendiente('turista')).toBeNull();
+    expect(p.pendiente('turista')?.m.id).toBe('guiar'); // il a encore besoin d'aide, sans obligation
   });
   it('le train : vaincre le Silencio, répondre à la guichetière, et Córdoba et Granada s’ouvrent', () => {
     const p = new Progress(q, freshSave());

@@ -479,6 +479,62 @@ test('5e Presentarse : le cours d’espagnol, suivre les consignes dans l’ordr
   await expect(page.locator('.misiones li.hecha')).toHaveCount(8);
 });
 
+test('4e Sevilla : guider Hans, qui suit les consignes sur la carte et peut se perdre', async ({ page }) => {
+  await start(page, 'Guia');
+  await position(page);
+  await page.evaluate(() => {
+    const k = Object.keys(localStorage).find(x => x.startsWith('mapa:save:') && x.endsWith(':sevilla'))!;
+    localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)!), misiones: { turista: 1 } }));
+  });
+  await page.reload();
+  await walkTo(page, 'turista');
+  await page.keyboard.press('Space');
+  const dlg = page.locator('.dialogo-mundo');
+  await expect(dlg.locator('.replica')).toContainText('Quiero visitar Sevilla');
+  await page.keyboard.press('Enter');
+  const di = async (v: string, c: string) => {
+    await dlg.getByRole('button', { name: v, exact: true }).click();
+    await dlg.getByRole('button', { name: c, exact: true }).click();
+  };
+  const recto = () => di('Sigue', 'todo recto'), izquierda = () => di('Gira', 'a la izquierda'), derecha = () => di('Gira', 'a la derecha'), puente = () => di('Cruza', 'el puente');
+  const vamos = () => dlg.getByRole('button', { name: '¡Vamos!' }).click();
+  // un verbe avec le mauvais complément n'est pas compris, et ne s'ajoute pas
+  await di('Gira', 'el puente');
+  await expect(dlg.locator('.pista')).toContainText('ne comprend pas');
+  await expect(dlg.locator('.guiar-lista li:not(.nueva)')).toHaveCount(0);
+  // tourner du mauvais côté : il va au bout de ce qui est possible, puis s'arrête
+  await recto();
+  await derecha();
+  await recto();
+  await vamos();
+  await expect(dlg.locator('.replica')).toContainText('no puedo pasar');
+  await expect(dlg.locator('.guiar-plano')).toHaveAttribute('data-en', '8,13,arriba');
+  for (let k = 0; k < 2; k++) await dlg.getByRole('button', { name: /^Enlever/ }).last().click();
+  await expect(dlg.locator('.guiar-plano')).toHaveAttribute('data-en', '12,13,izquierda');
+  await izquierda();
+  await recto();
+  await vamos();
+  await expect(dlg.locator('.replica')).toContainText('Estoy perdido');
+  await puente();
+  await vamos();
+  await expect(dlg.locator('.replica')).toContainText('Qué torre tan bonita');
+  await page.keyboard.press('Enter');
+  await puente();
+  await derecha();
+  await recto();
+  await recto();
+  await vamos();
+  await expect(dlg.locator('.replica')).toContainText('Ya estoy en la estación', { timeout: 15000 });
+  await page.keyboard.press('Enter');
+  for (const paso of [recto, derecha, recto, izquierda, recto, derecha, recto]) await paso();
+  await vamos();
+  await expect(dlg.locator('.replica')).toContainText('La plaza', { timeout: 15000 });
+  await page.keyboard.press('Enter');
+  await expect(dlg.locator('.replica')).toContainText('Ahora conozco toda la ciudad');
+  await page.keyboard.press('Enter');
+  await expect(dlg.locator('.totopo')).toContainText('Mission accomplie');
+});
+
 test('question d’écoute : la phrase enregistrée se lit, même hors ligne, sans jamais afficher la réponse', async ({ page, context }) => {
   await page.addInitScript(() => {
     const play = HTMLMediaElement.prototype.play;

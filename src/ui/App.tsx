@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { autoHint, type Verdict } from '../engine/answer';
 import { type Asked, Bank } from '../engine/bank';
 import { decodeCodigo, encodeCodigo, saveFromBilan } from '../engine/codigo';
-import { type Avance, Progress, readSave } from '../engine/progress';
+import { type Avance, esTaller, Progress, readSave, type Taller } from '../engine/progress';
 import { isChoice } from '../engine/questions';
 import { type Linea, type Loaded, objetoIds, parseQuartier, type Voz } from '../engine/quartier';
 import { Rng } from '../engine/rng';
@@ -18,6 +18,7 @@ import { Oir } from './Boards';
 import { Clase } from './Clase';
 import { Escena, type Lucha, palabra } from './Combate';
 import { Foto } from './Foto';
+import { Guiar } from './Guiar';
 import { Profesor } from './Profesor';
 import { efecto, musica, setSonido } from './sonido';
 
@@ -189,7 +190,7 @@ type Beat =
   | ({ t: 'line'; voz?: Voz | null } & Linea)
   | { t: 'totopo'; text: string }
   | { t: 'combate'; text: string }
-  | { t: 'foto' | 'ordenes'; mision: string }
+  | { t: Taller['tipo']; mision: string }
   | { t: 'quiz'; notions: string[]; review?: boolean; id?: string };
 
 /** Ce que la conversation fait avancer : rendre une voix, résoudre une étape « responder », gagner une épreuve. */
@@ -423,7 +424,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
     if (pend?.paso.tipo === 'responder') {
       return open({ title: npc.nombre, npc: id, goal: { k: 'responder', mision: pend.m.id }, beats: [{ t: 'line', ...pend.paso.texto }, { t: 'quiz', notions: [], id: pend.paso.pregunta }] });
     }
-    if (pend?.paso.tipo === 'foto' || pend?.paso.tipo === 'ordenes') return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...pend.paso.texto }, { t: pend.paso.tipo, mision: pend.m.id }] });
+    if (pend && esTaller(pend.paso)) return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...pend.paso.texto }, { t: pend.paso.tipo, mision: pend.m.id }] });
     if (pend?.paso.tipo === 'prueba') {
       const p = pend.paso;
       return open({
@@ -560,10 +561,10 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
   };
 
   const beat = talk?.beats[talk.i];
-  const mTaller = beat?.t === 'foto' || beat?.t === 'ordenes' ? quartier.misiones.find(m => m.id === beat.mision)! : null;
+  const mTaller = beat && 'mision' in beat && (beat.t === 'foto' || beat.t === 'ordenes' || beat.t === 'ruta') ? quartier.misiones.find(m => m.id === beat.mision)! : null;
   const taller = mTaller && prog.paso(mTaller);
   const tallerHecho = () => {
-    if (!talk || !mTaller || (taller?.tipo !== 'foto' && taller?.tipo !== 'ordenes')) return;
+    if (!talk || !mTaller || !esTaller(taller)) return;
     const av = prog.resuelto(mTaller);
     efecto('victoria');
     save();
@@ -680,6 +681,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
           )}
           {taller?.tipo === 'foto' && <Foto quartier={quartier} paso={taller} fr={fr} frBtn={frBtn} onDone={tallerHecho} onClose={close} />}
           {taller?.tipo === 'ordenes' && <Clase quartier={quartier} paso={taller} fr={fr} frBtn={frBtn} onDone={tallerHecho} onClose={close} />}
+          {taller?.tipo === 'ruta' && <Guiar quartier={quartier} map={data.maps[taller.mapa]} paso={taller} fr={fr} frBtn={frBtn} onDone={tallerHecho} onClose={close} />}
           {!talk.quiz && !taller && (
             <div class="fila">
               {beat.t === 'line' && frBtn}
@@ -710,7 +712,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
                 )}
                 {paso?.tipo === 'volver' && <p>Rapporte-le à {nombre(paso.npc)}.</p>}
                 {paso?.tipo === 'hablar' && <p>Rends sa voix à {nombre(paso.npc)} ({quartier.mapas.find(x => x.id === (quartier.npcs[paso.npc].mapa ?? quartier.mapas[0].id))!.nombre}).</p>}
-                {(paso?.tipo === 'responder' || paso?.tipo === 'prueba' || paso?.tipo === 'foto' || paso?.tipo === 'ordenes') && <p>Parle à {nombre(paso.npc)}.</p>}
+                {(paso?.tipo === 'responder' || paso?.tipo === 'prueba' || esTaller(paso)) && <p>Parle à {nombre(paso.npc)}.</p>}
               </li>
             ))}
           </ul>

@@ -2,6 +2,7 @@
  * Qui dit quoi, avec quelle voix. Le jeu, l'enregistrement (scripts/voces.py, par scripts/dichos.ts) et les tests
  * partent d'ici : une réplique ajoutée au contenu apparaît dans la liste, et un test signale qu'il faut l'enregistrer.
  */
+import { FALLOS } from './ruta';
 import type { Mision, Quartier, Voz } from './quartier';
 
 /** Répliques communes à tous les habitants. */
@@ -41,6 +42,7 @@ export function dichos(q: Quartier): { voz: Voz; es: string }[] {
     if (p.tipo === 'encontrar') di(voz, p.hallado);
     if (p.tipo === 'foto') di(voz, p.texto, ...p.pistas, p.hecha);
     if (p.tipo === 'ordenes') di(voz, p.texto, ...p.rondas, p.hecha);
+    if (p.tipo === 'ruta') di(voz, p.texto, ...p.rondas, ...p.rondas.map(r => r.llegada), ...Object.values(FALLOS), p.hecha);
     if (p.tipo === 'ir') di(vozDeMision(q, m), p.llegada);
     if (p.tipo !== 'buscar' && p.tipo !== 'ir' && p.tipo !== 'encontrar') return;
     // un indice est donné par un habitant de cette mission ou de la précédente ; pour retrouver quelqu'un, tous ceux

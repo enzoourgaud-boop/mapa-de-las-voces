@@ -483,6 +483,183 @@
       "premio": {
         "huesos": 2
       }
+    },
+    {
+      "id": "guiar",
+      "titulo": "Hans visita Sevilla",
+      "tras": "turista",
+      "extra": true,
+      "pasos": [
+        {
+          "tipo": "ruta",
+          "npc": "turista",
+          "mapa": "sevilla",
+          "texto": {
+            "es": "Quiero visitar Sevilla, pero siempre me pierdo. ¿Me indicas el camino?",
+            "fr": "Je veux visiter Séville, mais je me perds toujours. Tu m’indiques le chemin ?"
+          },
+          "cruces": [
+            {
+              "id": "plaza",
+              "x": 12,
+              "y": 11,
+              "nombre": "la plaza"
+            },
+            {
+              "id": "paso",
+              "x": 12,
+              "y": 13
+            },
+            {
+              "id": "camino",
+              "x": 8,
+              "y": 13
+            },
+            {
+              "id": "oeste",
+              "x": 1,
+              "y": 13
+            },
+            {
+              "id": "orilla",
+              "x": 8,
+              "y": 17
+            },
+            {
+              "id": "torre",
+              "x": 8,
+              "y": 21,
+              "nombre": "la torre"
+            },
+            {
+              "id": "sol",
+              "x": 24,
+              "y": 13
+            },
+            {
+              "id": "norte",
+              "x": 24,
+              "y": 3
+            },
+            {
+              "id": "este",
+              "x": 30,
+              "y": 13
+            },
+            {
+              "id": "final",
+              "x": 24,
+              "y": 17
+            },
+            {
+              "id": "estacion",
+              "x": 29,
+              "y": 18,
+              "nombre": "la estación"
+            }
+          ],
+          "calles": [
+            {
+              "de": "plaza",
+              "a": "paso",
+              "dir": "abajo"
+            },
+            {
+              "de": "paso",
+              "a": "camino",
+              "dir": "izquierda"
+            },
+            {
+              "de": "camino",
+              "a": "oeste",
+              "dir": "izquierda"
+            },
+            {
+              "de": "camino",
+              "a": "orilla",
+              "dir": "abajo"
+            },
+            {
+              "de": "orilla",
+              "a": "torre",
+              "dir": "abajo",
+              "puente": true
+            },
+            {
+              "de": "paso",
+              "a": "sol",
+              "dir": "derecha"
+            },
+            {
+              "de": "sol",
+              "a": "norte",
+              "dir": "arriba"
+            },
+            {
+              "de": "sol",
+              "a": "este",
+              "dir": "derecha"
+            },
+            {
+              "de": "sol",
+              "a": "final",
+              "dir": "abajo"
+            },
+            {
+              "de": "final",
+              "a": "estacion",
+              "dir": "derecha"
+            },
+            {
+              "de": "orilla",
+              "a": "final",
+              "dir": "derecha"
+            }
+          ],
+          "rondas": [
+            {
+              "es": "Perdona, ¿cómo voy a la torre?",
+              "fr": "Pardon, comment je vais à la tour ?",
+              "desde": "paso",
+              "mira": "izquierda",
+              "hasta": "torre",
+              "llegada": {
+                "es": "¡Qué torre tan bonita! Gracias.",
+                "fr": "Quelle jolie tour ! Merci."
+              }
+            },
+            {
+              "es": "Ahora, ¿cómo voy a la estación?",
+              "fr": "Maintenant, comment je vais à la gare ?",
+              "desde": "torre",
+              "mira": "arriba",
+              "hasta": "estacion",
+              "llegada": {
+                "es": "¡Ya estoy en la estación! Gracias.",
+                "fr": "Me voilà à la gare ! Merci."
+              }
+            },
+            {
+              "es": "Mi tren sale más tarde. ¿Cómo vuelvo a la plaza?",
+              "fr": "Mon train part plus tard. Comment je retourne à la place ?",
+              "desde": "estacion",
+              "mira": "izquierda",
+              "hasta": "plaza",
+              "llegada": {
+                "es": "¡La plaza! Ahora voy a descansar.",
+                "fr": "La place ! Maintenant, je vais me reposer."
+              }
+            }
+          ],
+          "hecha": {
+            "es": "¡Muchas gracias! Explicas muy bien. Ahora conozco toda la ciudad.",
+            "fr": "Merci beaucoup ! Tu expliques très bien. Maintenant, je connais toute la ville."
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 3
+      }
     }
   ],
   "mapas": [

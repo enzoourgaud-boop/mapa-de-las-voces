@@ -18,6 +18,8 @@ const Texto = z.object({ es: z.string().min(1), fr: z.string().min(1) }).strict(
 const Linea = Texto.extend({ opciones: z.array(Texto.extend({ respuesta: Texto }).strict()).min(2).max(4).optional() }).strict();
 export type Linea = z.infer<typeof Linea>;
 
+const Hacia = z.enum(['arriba', 'derecha', 'abajo', 'izquierda']);
+
 /**
  * Étapes de quête :
  * hablar : rendre sa voix à un habitant · buscar : trouver un objet d'après un indice (avec des leurres) ·
@@ -25,6 +27,7 @@ export type Linea = z.infer<typeof Linea>;
  * (donner un itinéraire, dire ce qu'on va faire) · prueba : l'épreuve du Silencio, plusieurs questions d'affilée ·
  * foto : placer plusieurs personnes sur une photo, chacune décrite par une phrase (avec des personnes en trop) ·
  * ordenes : faire ce que disent des consignes, dans l'ordre, dans une salle de classe ·
+ * ruta : construire un itinéraire que l'habitant suit sur la carte ·
  * encontrar : reconnaître un habitant d'après sa description (avec des sosies) ; avant, il ne fait que marmonner.
  */
 const Paso = z.discriminatedUnion('tipo', [
@@ -59,6 +62,16 @@ const Paso = z.discriminatedUnion('tipo', [
     }).strict()).min(2),
     /** toca : les objets à toucher, dans l'ordre. oido : la consigne s'écoute, son texte est caché. */
     rondas: z.array(Texto.extend({ toca: z.array(z.string()).min(1), oido: z.boolean().optional() }).strict()).min(1),
+    hecha: Texto,
+  }).strict(),
+  z.object({
+    tipo: z.literal('ruta'), npc: z.string(), mapa: z.string(), texto: Texto,
+    /** Carrefours où il s'arrête (cases de la carte) ; nombre : écrit sur le plan. */
+    cruces: z.array(z.object({ id, x: z.number().int(), y: z.number().int(), nombre: z.string().optional() }).strict()).min(2),
+    /** Rues entre deux carrefours, dans les deux sens ; dir : le sens de « de » vers « a ». */
+    calles: z.array(z.object({ de: z.string(), a: z.string(), dir: Hacia, puente: z.boolean().optional() }).strict()).min(1),
+    /** mira : vers où il regarde au départ. */
+    rondas: z.array(Texto.extend({ desde: z.string(), mira: Hacia, hasta: z.string(), llegada: Texto }).strict()).min(1),
     hecha: Texto,
   }).strict(),
 ]);
@@ -224,6 +237,11 @@ export function coherence({ quartier, questions, maps }: Loaded): string[] {
       if (p.tipo === 'ordenes') {
         for (const o of p.objetos) if ((o.tipo === 'libro' || o.tipo === 'cuaderno') && !o.color) out.push(`mission ${m.id} : « ${o.id} » n'a pas de couleur`);
         for (const t of p.rondas.flatMap(r => r.toca)) if (!p.objetos.some(o => o.id === t)) out.push(`mission ${m.id} : objet « ${t} » absent de la classe`);
+      }
+      if (p.tipo === 'ruta') {
+        if (!mapIds.has(p.mapa)) out.push(`mission ${m.id} : carte « ${p.mapa} » inconnue`);
+        for (const c of [...p.calles.flatMap(x => [x.de, x.a]), ...p.rondas.flatMap(x => [x.desde, x.hasta])]) if (!p.cruces.some(x => x.id === c)) out.push(`mission ${m.id} : carrefour « ${c} » inconnu`);
+        for (const x of p.rondas) if (!p.cruces.find(c => c.id === x.hasta)?.nombre) out.push(`mission ${m.id} : l'arrivée « ${x.hasta} » n'a pas de nom`);
       }
       if (p.tipo === 'prueba') {
         if (p.aciertos > p.preguntas) out.push(`mission ${m.id} : l'épreuve demande plus de bonnes réponses que de questions`);
