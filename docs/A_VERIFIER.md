@@ -36,6 +36,7 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 - ☐ **L'alphabet** : je suis la fiche « El abecedario » (27 lettres, Q = cu, W = uve doble). La fiche « Spanish » ajoute CH, LL et RR, qui ne sont plus des lettres depuis 2010 : je ne les mets pas dans les questions.
 - ☑ **Phrases de présentation** (« Me llamo… », « Tengo doce años », « Soy española », « ¿Qué tal? », « Mi color preferido es… », se llama / tiene) : tirées de la progression — **confirmées par le professeur** (vues en classe).
 - ☐ **Nombre 31** (« treinta y uno ») : seulement dans l'évaluation, pas sur la fiche (qui s'arrête à 30).
+- ☐ **Mission « La clase de español »** (inventée) : trois consignes à exécuter dans l’ordre. *Abrid*, *cerrad*, *sentaos*, *libro*, *cuaderno* viennent de l’évaluation et les couleurs de ta fiche. Hors documents : « escribid la fecha en la pizarra », « sigue las instrucciones, en orden », « ¡Hasta mañana! ».
 - ☐ **Pas encore dans le jeu** : le matériel scolaire et « comida hispana, ciudades, famosos » (dans la progression, absents des documents reçus) ; *hay* et *estar* hors émotions.
 
 ## 5e · La familia (El barrio de Lucía)
@@ -69,7 +70,7 @@ Tout ce qui ne vient pas directement de tes documents est listé ici. Coche ☑ 
 ## Les voix enregistrées (questions d'écoute)
 
 - ☐ **29 phrases à écouter** (`public/voces/`) : voix de synthèse d'homme, accent d'Espagne. Une reconnaissance vocale les a toutes bien réécrites, mais aucune oreille humaine ne les a validées, surtout les six mots épelés (jardín, helado, zorro, uva, España, guitarra).
-- ☐ **177 répliques d'habitants à écouter** (`public/voces/hombre/`, `mujer/`…) : mêmes voix de synthèse d'Espagne, rendues plus graves ou plus aiguës selon l'âge. Contrôlées par reconnaissance vocale, pas par une oreille humaine ; surtout les prénoms épelés (Hugo, Luis, Pablo), « Karol G » et le « Shhh… » du Silencio.
+- ☐ **182 répliques d'habitants à écouter** (`public/voces/hombre/`, `mujer/`…) : mêmes voix de synthèse d'Espagne, rendues plus graves ou plus aiguës selon l'âge. Contrôlées par reconnaissance vocale, pas par une oreille humaine ; surtout les prénoms épelés (Hugo, Luis, Pablo), « Karol G » et le « Shhh… » du Silencio.
 
 ## Les musiques
 

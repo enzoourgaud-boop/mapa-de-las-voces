@@ -52,7 +52,7 @@
 @media (max-width: 640px) {
   .lienzo { --hmax: 52vh; }
   .panel { max-height: 62vh; padding: 12px; }
-  .panel:has(.foto) { max-height: 92vh; }
+  .panel:has(.foto, .clase) { max-height: 92vh; }
   .panel:has(.escr):not(.combate) { max-height: 88vh; } /* le champ, « Valider » et les accents tiennent sans défiler */
 }
 
@@ -255,7 +255,7 @@ html.reduit :is(.cb-bandas, .cb-numero, .cb-shh, .cb-ambiente) { display: none; 
 }
 
 /* --- la photo de famille --- */
-.panel:has(.foto) { max-height: 92vh; }
+.panel:has(.foto, .clase) { max-height: 92vh; }
 .foto { display: flex; flex-direction: column; gap: 10px; --s: 3; }
 .cb-sprite.foto-sprite { position: static; display: block; }
 .foto-pistas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px; }
@@ -285,4 +285,26 @@ html.reduit :is(.cb-bandas, .cb-numero, .cb-shh, .cb-ambiente) { display: none; 
   .foto-sitio, .foto-persona { padding: 3px; gap: 2px; }
   .foto-sitios { grid-template-columns: repeat(3, 1fr); }
   .foto-gente { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* --- la salle de classe --- */
+.clase { display: flex; flex-direction: column; gap: 8px; --s: 3; }
+.clase .fila { align-items: center; }
+.clase-sala { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 10px; border-radius: 12px; border: 3px solid var(--noche); background: linear-gradient(#ffe3b0 46%, #c98a55 46%); }
+.clase-objeto { background: none; border: 3px solid transparent; border-radius: 10px; padding: 4px; cursor: pointer; display: grid; place-items: center; min-height: 84px; }
+.clase-objeto:hover { border-color: rgba(26, 15, 43, .35); }
+.clase-objeto:focus-visible { border-color: #1a0f2b; }
+.clase-objeto > svg { width: 100%; max-width: 104px; }
+.clase-objeto.pizarra { grid-column: 1 / -1; }
+.clase-pizarra { width: min(100%, 420px); height: 78px; display: grid; place-items: center; background: #1f5a48; color: #fff; border: 6px solid #7a4a2a; border-radius: 4px; font: 700 1.15rem var(--body); }
+.clase-silla { position: relative; width: 100px; height: 78px; }
+.clase-silla svg { position: absolute; left: 0; bottom: 0; width: 66px; }
+.clase-silla .cb-sprite { left: 56px; bottom: 0; }
+.clase-silla .sentado { left: 9px; bottom: 16px; }
+.clase-objeto.mal { border-color: #d8344a; animation: clase-no .3s; }
+@keyframes clase-no { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@media (max-width: 640px) {
+  .clase-sala { grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; }
+  .clase-pizarra { height: 54px; font-size: 1rem; }
+  .clase-objeto { min-height: 78px; }
 }

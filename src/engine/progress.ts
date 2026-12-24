@@ -38,19 +38,30 @@ export function readSave(raw: unknown): Save {
   return { ...freshSave(), ...(s ?? {}) };
 }
 
-/** Étape où un habitant attend l'élève pour une épreuve : question, combat ou photo. */
-type Espera = Extract<Paso, { tipo: 'responder' | 'prueba' | 'foto' }>;
-const espera = (p: Paso | null): p is Espera => p?.tipo === 'responder' || p?.tipo === 'prueba' || p?.tipo === 'foto';
+/** Étape où un habitant attend l'élève pour une épreuve : question, combat, photo ou consignes. */
+type Espera = Extract<Paso, { tipo: 'responder' | 'prueba' | 'foto' | 'ordenes' }>;
+const espera = (p: Paso | null): p is Espera => p?.tipo === 'responder' || p?.tipo === 'prueba' || p?.tipo === 'foto' || p?.tipo === 'ordenes';
 
 /** Photo : les personnes attendues dont la place est mal remplie. */
 export const fotoMal = (p: Extract<Paso, { tipo: 'foto' }>, puestos: (string | null)[]) => p.sitios.filter((s, k) => puestos[k] !== s.npc).map(s => s.npc);
+
+/** Salle de classe : ce qui est ouvert, assis ou écrit après les consignes d'avant et `n` gestes de celle-ci. */
+export function estadoClase(p: Extract<Paso, { tipo: 'ordenes' }>, ronda: number, n: number): Record<string, boolean> {
+  const on = Object.fromEntries(p.objetos.map(o => [o.id, o.on]));
+  const gestos = [...p.rondas.slice(0, ronda).flatMap(r => r.toca), ...p.rondas[ronda].toca.slice(0, n)];
+  for (const id of gestos) {
+    on[id] = !on[id];
+    if (p.objetos.find(o => o.id === id)?.tipo === 'pizarra') for (const o of p.objetos) if (o.tipo === 'silla') on[o.id] = false;
+  }
+  return on;
+}
 
 /** Ce qu'une étape franchie apporte : la réplique suivante à dire, et la récompense si la mission est finie. */
 export interface Avance {
   mision: Mision;
   /** Indice de l'étape suivante (buscar ou ir), à faire dire à l'habitant. */
   pista: { es: string; fr: string } | null;
-  /** Habitant qui attend la suite (étape responder, prueba ou foto), sinon null. */
+  /** Habitant qui attend la suite (étape responder, prueba, foto ou ordenes), sinon null. */
   quien: string | null;
   fin: boolean;
   huesos: number;
@@ -182,13 +193,13 @@ export class Progress {
     return null;
   }
 
-  /** Étape « responder », « prueba » ou « foto » qui attend cet habitant. */
+  /** Étape « responder », « prueba », « foto » ou « ordenes » qui attend cet habitant. */
   pendiente(npc: string): { m: Mision; paso: Espera } | null {
     const m = this.find(p => espera(p) && p.npc === npc);
     return m ? { m, paso: this.paso(m) as Espera } : null;
   }
 
-  /** La question demandée (responder) est réussie, ou l'épreuve (prueba) gagnée, ou la photo réussie. */
+  /** La question demandée (responder) est réussie, ou l'épreuve (prueba) gagnée, ou la photo ou les consignes réussies. */
   resuelto(m: Mision): Avance {
     const p = this.paso(m);
     if (p?.tipo === 'prueba') this.s.cogidos.push(p.npc);

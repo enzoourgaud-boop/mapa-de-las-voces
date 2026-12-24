@@ -24,6 +24,7 @@ export type Linea = z.infer<typeof Linea>;
  * volver : rapporter l'objet · ir : suivre un itinéraire jusqu'à un lieu · responder : répondre à une question précise
  * (donner un itinéraire, dire ce qu'on va faire) · prueba : l'épreuve du Silencio, plusieurs questions d'affilée ·
  * foto : placer plusieurs personnes sur une photo, chacune décrite par une phrase (avec des personnes en trop) ·
+ * ordenes : faire ce que disent des consignes, dans l'ordre, dans une salle de classe ·
  * encontrar : reconnaître un habitant d'après sa description (avec des sosies) ; avant, il ne fait que marmonner.
  */
 const Paso = z.discriminatedUnion('tipo', [
@@ -47,6 +48,17 @@ const Paso = z.discriminatedUnion('tipo', [
     pistas: z.array(Texto.extend({ npc: z.string() }).strict()),
     /** Personnes en trop, et personnes déjà sur la photo. */
     otros: z.array(z.string()), ya: z.array(z.string()),
+    hecha: Texto,
+  }).strict(),
+  z.object({
+    tipo: z.literal('ordenes'), npc: z.string(), texto: Texto,
+    /** on : ouvert, assis ou écrit au départ. Toucher un objet change son état ; aller au tableau fait se lever. */
+    objetos: z.array(z.object({
+      id, tipo: z.enum(['libro', 'cuaderno', 'silla', 'pizarra']), color: z.enum(['rojo', 'azul', 'verde', 'amarillo']).optional(),
+      on: z.boolean().default(false), escribe: z.string().optional(),
+    }).strict()).min(2),
+    /** toca : les objets à toucher, dans l'ordre. oido : la consigne s'écoute, son texte est caché. */
+    rondas: z.array(Texto.extend({ toca: z.array(z.string()).min(1), oido: z.boolean().optional() }).strict()).min(1),
     hecha: Texto,
   }).strict(),
 ]);
@@ -208,6 +220,10 @@ export function coherence({ quartier, questions, maps }: Loaded): string[] {
         for (const n of gente) if (!quartier.npcs[n]) out.push(`mission ${m.id} : habitant « ${n} » inconnu`);
         if (new Set(gente).size !== gente.length) out.push(`mission ${m.id} : une personne est deux fois sur la photo`);
         if (p.sitios.map(s => s.npc).sort().join() !== p.pistas.map(s => s.npc).sort().join()) out.push(`mission ${m.id} : il faut une phrase (pistas) par personne à placer (sitios)`);
+      }
+      if (p.tipo === 'ordenes') {
+        for (const o of p.objetos) if ((o.tipo === 'libro' || o.tipo === 'cuaderno') && !o.color) out.push(`mission ${m.id} : « ${o.id} » n'a pas de couleur`);
+        for (const t of p.rondas.flatMap(r => r.toca)) if (!p.objetos.some(o => o.id === t)) out.push(`mission ${m.id} : objet « ${t} » absent de la classe`);
       }
       if (p.tipo === 'prueba') {
         if (p.aciertos > p.preguntas) out.push(`mission ${m.id} : l'épreuve demande plus de bonnes réponses que de questions`);

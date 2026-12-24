@@ -40,6 +40,7 @@ export function dichos(q: Quartier): { voz: Voz; es: string }[] {
     if (p.tipo === 'prueba') di(voz, p.texto, VUELVE_SILENCIO), di(p.victoria.voz ?? voz, p.victoria);
     if (p.tipo === 'encontrar') di(voz, p.hallado);
     if (p.tipo === 'foto') di(voz, p.texto, ...p.pistas, p.hecha);
+    if (p.tipo === 'ordenes') di(voz, p.texto, ...p.rondas, p.hecha);
     if (p.tipo === 'ir') di(vozDeMision(q, m), p.llegada);
     if (p.tipo !== 'buscar' && p.tipo !== 'ir' && p.tipo !== 'encontrar') return;
     // un indice est donné par un habitant de cette mission ou de la précédente ; pour retrouver quelqu'un, tous ceux

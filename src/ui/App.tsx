@@ -15,6 +15,7 @@ import { Grid, type Dir } from '../world/grid';
 import type { Controls, WorldApi } from '../world/World';
 import { QuizView } from './Answer';
 import { Oir } from './Boards';
+import { Clase } from './Clase';
 import { Escena, type Lucha, palabra } from './Combate';
 import { Foto } from './Foto';
 import { Profesor } from './Profesor';
@@ -188,7 +189,7 @@ type Beat =
   | ({ t: 'line'; voz?: Voz | null } & Linea)
   | { t: 'totopo'; text: string }
   | { t: 'combate'; text: string }
-  | { t: 'foto'; mision: string }
+  | { t: 'foto' | 'ordenes'; mision: string }
   | { t: 'quiz'; notions: string[]; review?: boolean; id?: string };
 
 /** Ce que la conversation fait avancer : rendre une voix, résoudre une étape « responder », gagner une épreuve. */
@@ -422,7 +423,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
     if (pend?.paso.tipo === 'responder') {
       return open({ title: npc.nombre, npc: id, goal: { k: 'responder', mision: pend.m.id }, beats: [{ t: 'line', ...pend.paso.texto }, { t: 'quiz', notions: [], id: pend.paso.pregunta }] });
     }
-    if (pend?.paso.tipo === 'foto') return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...pend.paso.texto }, { t: 'foto', mision: pend.m.id }] });
+    if (pend?.paso.tipo === 'foto' || pend?.paso.tipo === 'ordenes') return open({ title: npc.nombre, npc: id, beats: [{ t: 'line', ...pend.paso.texto }, { t: pend.paso.tipo, mision: pend.m.id }] });
     if (pend?.paso.tipo === 'prueba') {
       const p = pend.paso;
       return open({
@@ -559,14 +560,14 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
   };
 
   const beat = talk?.beats[talk.i];
-  const mFoto = beat?.t === 'foto' ? quartier.misiones.find(m => m.id === beat.mision)! : null;
-  const pFoto = mFoto && prog.paso(mFoto);
-  const fotoHecha = () => {
-    if (!talk || !mFoto || pFoto?.tipo !== 'foto') return;
-    const av = prog.resuelto(mFoto);
+  const mTaller = beat?.t === 'foto' || beat?.t === 'ordenes' ? quartier.misiones.find(m => m.id === beat.mision)! : null;
+  const taller = mTaller && prog.paso(mTaller);
+  const tallerHecho = () => {
+    if (!talk || !mTaller || (taller?.tipo !== 'foto' && taller?.tipo !== 'ordenes')) return;
+    const av = prog.resuelto(mTaller);
     efecto('victoria');
     save();
-    setTalk(enter({ ...talk, beats: [...talk.beats, { t: 'line', ...pFoto.hecha }, ...said(av, talk.npc)], i: talk.i + 1 }));
+    setTalk(enter({ ...talk, beats: [...talk.beats, { t: 'line', ...taller.hecha }, ...said(av, talk.npc)], i: talk.i + 1 }));
   };
   // qui parle : l'habitant, sauf si la réplique dit autre chose
   const voz = beat?.t === 'line' ? (beat.voz === undefined && talk!.npc ? quartier.npcs[talk!.npc].voz : beat.voz) : null;
@@ -677,8 +678,9 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
               </QuizView>
             </>
           )}
-          {pFoto?.tipo === 'foto' && <Foto quartier={quartier} paso={pFoto} fr={fr} frBtn={frBtn} onDone={fotoHecha} onClose={close} />}
-          {!talk.quiz && beat.t !== 'foto' && (
+          {taller?.tipo === 'foto' && <Foto quartier={quartier} paso={taller} fr={fr} frBtn={frBtn} onDone={tallerHecho} onClose={close} />}
+          {taller?.tipo === 'ordenes' && <Clase quartier={quartier} paso={taller} fr={fr} frBtn={frBtn} onDone={tallerHecho} onClose={close} />}
+          {!talk.quiz && !taller && (
             <div class="fila">
               {beat.t === 'line' && frBtn}
               {!choosing && (
@@ -708,7 +710,7 @@ function Mundo({ data, perfil, onSalir, onCambiar, onIr, adelante }: {
                 )}
                 {paso?.tipo === 'volver' && <p>Rapporte-le à {nombre(paso.npc)}.</p>}
                 {paso?.tipo === 'hablar' && <p>Rends sa voix à {nombre(paso.npc)} ({quartier.mapas.find(x => x.id === (quartier.npcs[paso.npc].mapa ?? quartier.mapas[0].id))!.nombre}).</p>}
-                {(paso?.tipo === 'responder' || paso?.tipo === 'prueba' || paso?.tipo === 'foto') && <p>Parle à {nombre(paso.npc)}.</p>}
+                {(paso?.tipo === 'responder' || paso?.tipo === 'prueba' || paso?.tipo === 'foto' || paso?.tipo === 'ordenes') && <p>Parle à {nombre(paso.npc)}.</p>}
               </li>
             ))}
           </ul>

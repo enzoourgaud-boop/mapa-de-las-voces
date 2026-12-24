@@ -14,6 +14,7 @@ Le quartier « El colegio » reprend tes séquences 0 et 1 de 5e : l'alphabet, l
 5. Le concierge parle de la **météo** ; puis l'élève aide la professeure à écrire la **date au tableau** (*Hoy es jueves quince de octubre*, comme dans l'évaluation).
 6. La professeure de musique montre la pochette de **Karol G** (animaux et objets).
 7. Pour finir, le Silencio s'est installé dans la cour : un combat plus dur qui mélange tout (6 questions, 4 bonnes réponses). La professeure invite alors l'élève à se présenter à la classe : c'est le pont vers ta tâche finale orale. Le chemin de la rue (à droite, après le portail) mène ensuite au quartier de Lucía, la séquence suivante.
+8. En plus, pour les plus rapides : **le cours d’espagnol**. La professeure donne trois consignes et l’élève les exécute dans l’ordre en touchant les objets de la classe (livres, cahiers, chaise, tableau). La dernière est à l’écoute.
 
 110 questions, toutes reliées à tes documents (ce qui vient de moi est listé dans `docs/A_VERIFIER.md`).
 

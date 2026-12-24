@@ -438,6 +438,47 @@ test('5e La familia : la photo, placer chacun d’après les phrases d’Elena ;
   await expect(page.locator('.misiones li.hecha')).toHaveCount(7);
 });
 
+test('5e Presentarse : le cours d’espagnol, suivre les consignes dans l’ordre', async ({ page }) => {
+  await start(page, 'Clase', 'presentarse');
+  await page.evaluate(() => {
+    const k = `mapa:save:${JSON.parse(localStorage.getItem('mapa:perfil')!)}:presentarse`;
+    const s = JSON.parse(localStorage.getItem(k)!);
+    s.misiones = { llegada: 2, hugo: 2, nina: 2, diego: 2, fecha: 2, musica: 1, patio: 2 };
+    s.voces = ['sara', 'profesora', 'hugo', 'nina', 'diego', 'conserje', 'musica'];
+    s.cogidos = ['silencio-patio'];
+    localStorage.setItem(k, JSON.stringify(s));
+  });
+  await page.reload();
+  await walkTo(page, 'profesora', ['silencio-patio']);
+  await page.keyboard.press('Space');
+  const dlg = page.locator('.dialogo-mundo');
+  await expect(dlg.locator('.replica')).toContainText('Empieza la clase');
+  await page.keyboard.press('Enter');
+  const toca = (id: string) => dlg.locator(`.clase-objeto[data-id="${id}"]`).click();
+  await toca('silla');
+  await toca('libro-azul'); // la consigne dit rojo : on la reprend au début
+  await expect(dlg.locator('.pista')).toContainText('on reprend');
+  await expect(dlg.getByRole('button', { name: 'ta chaise, tu es debout' })).toBeVisible();
+  for (const id of ['silla', 'libro-rojo', 'cuaderno-verde']) await toca(id);
+  await page.keyboard.press('Enter');
+  for (const id of ['libro-rojo', 'cuaderno-amarillo', 'pizarra']) await toca(id);
+  await expect(dlg.locator('.clase-pizarra')).toHaveText('jueves, 15 de octubre');
+  await page.keyboard.press('Enter');
+  // la dernière s'écoute : le texte est caché, mais on peut le demander
+  await expect(dlg.locator('.replica')).not.toContainText('Abrid');
+  await dlg.getByRole('button', { name: /Lire la consigne/ }).click();
+  await expect(dlg.locator('.replica')).toContainText('Abrid el libro azul');
+  for (const id of ['libro-azul', 'cuaderno-amarillo', 'silla']) await toca(id);
+  await page.keyboard.press('Enter');
+  await expect(dlg.locator('.replica')).toContainText('Ahora entiendes');
+  await page.keyboard.press('Enter');
+  await expect(dlg.locator('.totopo')).toContainText('Mission accomplie');
+  await page.keyboard.press('Enter');
+  await expect(dlg).toHaveCount(0);
+  await page.getByRole('button', { name: /Misiones/ }).click();
+  await expect(page.locator('.misiones li.hecha')).toHaveCount(8);
+});
+
 test('question d’écoute : la phrase enregistrée se lit, même hors ligne, sans jamais afficher la réponse', async ({ page, context }) => {
   await page.addInitScript(() => {
     const play = HTMLMediaElement.prototype.play;

@@ -502,6 +502,91 @@
       "premio": {
         "huesos": 3
       }
+    },
+    {
+      "id": "clase",
+      "titulo": "La clase de español",
+      "tras": "patio",
+      "extra": true,
+      "pasos": [
+        {
+          "tipo": "ordenes",
+          "npc": "profesora",
+          "texto": {
+            "es": "¡Empieza la clase de español! Escucha bien y sigue las instrucciones, en orden.",
+            "fr": "Le cours d’espagnol commence ! Écoute bien et suis les consignes, dans l’ordre."
+          },
+          "objetos": [
+            {
+              "id": "pizarra",
+              "tipo": "pizarra",
+              "escribe": "jueves, 15 de octubre"
+            },
+            {
+              "id": "libro-rojo",
+              "tipo": "libro",
+              "color": "rojo"
+            },
+            {
+              "id": "cuaderno-verde",
+              "tipo": "cuaderno",
+              "color": "verde",
+              "on": true
+            },
+            {
+              "id": "silla",
+              "tipo": "silla"
+            },
+            {
+              "id": "libro-azul",
+              "tipo": "libro",
+              "color": "azul"
+            },
+            {
+              "id": "cuaderno-amarillo",
+              "tipo": "cuaderno",
+              "color": "amarillo"
+            }
+          ],
+          "rondas": [
+            {
+              "es": "¡Sentaos! Abrid el libro rojo y cerrad el cuaderno.",
+              "fr": "Asseyez-vous ! Ouvrez le livre rouge et fermez le cahier.",
+              "toca": [
+                "silla",
+                "libro-rojo",
+                "cuaderno-verde"
+              ]
+            },
+            {
+              "es": "Cerrad el libro, abrid el cuaderno amarillo y escribid la fecha en la pizarra.",
+              "fr": "Fermez le livre, ouvrez le cahier jaune et écrivez la date au tableau.",
+              "toca": [
+                "libro-rojo",
+                "cuaderno-amarillo",
+                "pizarra"
+              ]
+            },
+            {
+              "es": "Abrid el libro azul, cerrad el cuaderno y sentaos.",
+              "fr": "Ouvrez le livre bleu, fermez le cahier et asseyez-vous.",
+              "toca": [
+                "libro-azul",
+                "cuaderno-amarillo",
+                "silla"
+              ],
+              "oido": true
+            }
+          ],
+          "hecha": {
+            "es": "¡Muy bien! Ahora entiendes todas las instrucciones. ¡Hasta mañana!",
+            "fr": "Très bien ! Maintenant, tu comprends toutes les consignes. À demain !"
+          }
+        }
+      ],
+      "premio": {
+        "huesos": 3
+      }
     }
   ]
 }
